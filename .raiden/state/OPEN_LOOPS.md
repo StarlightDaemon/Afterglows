@@ -5,7 +5,6 @@
 ## Active
 
 - **LOOP-011 · held: owner** · Confirm the intended GitHub publication permissions and record the owner’s decision. The December 3 workspace handoff holds the evidence.
-- **LOOP-010 · held: owner** · December repository maintenance. The maintenance branch contains the browser-tooling update, workflow pin refresh, preview hardening and gallery repairs. Publication is approved through normal rules. The active ruleset restricts branch creation and updates. Close after the changes reach Pages. See the December 3 audit for verification and follow-up.
 
 - **LOOP-009 · open · gate: owner** · Visual-standard campaign remainder. Restarted
   2026-11-24 with the nocturnal dial. Its v2 is rewritten (D-018).
@@ -22,6 +21,8 @@
 ---
 
 ## Closed
+
+- **2026-12-03 — LOOP-010 · closed.** The browser-tooling update, workflow pin refresh, preview hardening and gallery repairs reached Pages at `57b1b8a`. All four PR checks passed. The live homepage and gallery script matched the reviewed files byte-for-byte. [PR #7](https://github.com/StarlightDaemon/Afterglows/pull/7) · [Pages deployment](https://github.com/StarlightDaemon/Afterglows/actions/runs/47277991501).
 
 - **2026-11-10 — LOOP-008, D-015 publication:** pushed
   `2d9db686b6eb4680ae000a742fc38de0c31e1491` to main; Pages run `42884423764`
