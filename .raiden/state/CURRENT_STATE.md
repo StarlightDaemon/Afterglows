@@ -6,7 +6,7 @@ Current facts only. Dated history is in `WORK_LOG.md`; decisions in `DECISIONS.m
 
 - **Release:** v2.0.0 (2026-11-10), annotated tag on `ad75ba9`, published as the GitHub Release "v2.0.0 — Unified 1,000-study gallery" (marked Latest).
 - **Live site:** https://afterglows.starlightdaemon.dev/, deployed by the allowlisted GitHub Actions Pages workflow. **Every push to `main` deploys.** HTTPS is enforced on the custom domain.
-- **Latest deploy:** The changelog and sitemap refresh in PR #6 reached Pages on 2026-12-03 at `4163486`. [Deployment run](https://github.com/StarlightDaemon/Afterglows/actions/runs/47081291088).
+- **Latest deploy:** The December maintenance reached Pages on 2026-12-03 at `57b1b8a`. [PR #7](https://github.com/StarlightDaemon/Afterglows/pull/7) · [Deployment run](https://github.com/StarlightDaemon/Afterglows/actions/runs/47277991501).
 - **Evidence:** release and closeout reports in `SNAPSHOTS/gallery-live-release/report.md` and `SNAPSHOTS/gallery-final-thousand/closeout-report.md`, the GitHub Release, and the dated entries in `WORK_LOG.md` (the 2.0 closeout audit, production health and GitHub checks are in its 2026-11-10 and 2026-11-23 entries).
 - **Engagement:** the 2.0 work is closed out. LOOP-009 (visual-standard remainder) restarted 2026-11-24 with the nocturnal dial: a rewritten v2, owner-approved, is live (D-018). Octant, heliograph and six others stay deferred.
 
@@ -23,7 +23,7 @@ Current facts only. Dated history is in `WORK_LOG.md`; decisions in `DECISIONS.m
 - **Publishing:** the build ships an explicit allowlist (`scripts/build-site.js`); repository-only paths return 404 in production. Workflow actions are pinned to commit SHAs and kept current by Dependabot.
 - **Dependencies (D-017):** the root site has no npm dependencies. `npm start` builds and serves `dist/` through the loopback-only `scripts/serve-site.js`. Core fonts are vendored under `assets/fonts/` with their licences.
 - **Checks:** `npm test` (13 suites, including a 150 KB gzip budget per concept module with two hash-pinned exemptions), `npm run security:check`, `npm run test:browser` and `npm run site:check`, all run in CI before every deploy.
-- **Security (D-019):** The 2026-12-03 review found a high-severity advisory in the development-only browser tooling. LOOP-010 tracks remediation and publication. LOOP-011 tracks the publication credential review. `scripts/workflow-policy.js` (run by `npm test` and `security:check`) pins actions to SHAs and limits workflow permissions. CodeQL runs on push, pull request and weekly. Actions are restricted to GitHub-owned with SHA pinning required; private vulnerability reporting is on (`.github/SECURITY.md`). Pages cannot send headers, so CSP is by meta tag (no `frame-ancestors`; accepted).
+- **Security (D-019):** The 2026-12-03 review found a high-severity advisory in the development-only browser tooling. PR #7 shipped the fix. Both dependency audits passed with zero findings. LOOP-011 tracks the publication credential review. `scripts/workflow-policy.js` (run by `npm test` and `security:check`) pins actions to SHAs and limits workflow permissions. CodeQL runs on push, pull request and weekly. Actions are restricted to GitHub-owned with SHA pinning required; private vulnerability reporting is on (`.github/SECURITY.md`). Pages cannot send headers, so CSP is by meta tag (no `frame-ancestors`; accepted).
 
 ## Constraints
 
