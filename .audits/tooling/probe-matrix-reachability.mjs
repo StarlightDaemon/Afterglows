@@ -1,23 +1,12 @@
 // Probe: at 320x568, can every matrix control (incl. the ones below the
 // panel fold) be scrolled into view inside the .controls panel, clear of
 // the header and viewport, with nothing intercepting its hit point?
-import http from "node:http";
-import fs from "node:fs";
-import path from "node:path";
+import { createSiteServer, HOST } from "../../scripts/serve-site.js";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
-const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" };
-const srv = http.createServer((req, res) => {
-  let u = decodeURIComponent(req.url.split("?")[0]);
-  if (u.endsWith("/")) u += "index.html";
-  fs.readFile(path.join(ROOT, u.replace(/^\//, "")), (e, d) => {
-    if (e) { res.writeHead(404).end(); return; }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(u)] || "application/octet-stream" });
-    res.end(d);
-  });
-});
-await new Promise((r) => srv.listen(3194, "127.0.0.1", r));
+const srv = createSiteServer(ROOT);
+await new Promise((r) => srv.listen(3194, HOST, r));
 const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
 const p = await b.newPage();
 await p.setViewport({ width: 320, height: 568 });

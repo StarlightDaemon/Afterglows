@@ -17,7 +17,7 @@ This repository welcomes:
 ### Adding a New Prototype
 
 1. Copy `_templates/prototype-template/` to a descriptive folder such as `pixel-rain/`. Keep the HTML, CSS and JavaScript together and document the demo using `_templates/README_TEMPLATE.md`.
-2. For a new top-level folder, add its name to `publicDirectories` in `scripts/build-site.js` so it reaches Pages. Include its HTML files in the `htmlFiles` scan in `scripts/validate-security.js` so CI checks their content-security policies.
+2. For a new top-level folder, add its name to `publicDirectories` in `scripts/public-files.js`. The Pages build and the HTML security check both use this list.
 3. Link the homepage card to the actual entry file, for example `pixel-rain/demo.html`.
 4. Run `npm run build`, `npm run security:check` and `npm run site:check`. Run `npm start` and follow the homepage link in the local preview to confirm the published layout works.
 

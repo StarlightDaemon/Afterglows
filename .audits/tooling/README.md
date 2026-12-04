@@ -26,7 +26,10 @@ Run `npm run test:browser` from the repository root. It builds once and serves
 pagination, Matrix motion preferences, and Retro keyboard controls
 each get a fresh browser context. Pull requests and
 Pages deployments run this same command. Individual gallery tests below use
-the existing build. The older visual captures serve the source tree directly.
+the existing build. Run `npm run build` before using `verify-capture.mjs` or `snap-viewport.mjs`.
+These tools serve the built artifact on loopback. Historical capture harnesses
+that start their own server serve the source tree on loopback using the same
+path and dotfile protections as the preview server.
 
 ## Startup and search profiling
 

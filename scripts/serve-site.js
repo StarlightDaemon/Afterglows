@@ -46,10 +46,9 @@ async function statOrNull(file) {
 
 export function createSiteServer(root) {
   const base = path.resolve(root);
-  const realBase = fs.realpath(base);
 
   // Returns a servable file path, a redirect target, or null for "not found".
-  async function resolveRequest(pathname, search) {
+  async function resolveRequest(pathname) {
     if (!pathname.startsWith("/") || pathname.startsWith("//")) return null;
     if (pathname.includes("\0") || pathname.includes("\\")) return null;
     if (pathname.split("/").some((part) => part.startsWith("."))) return null;
@@ -69,7 +68,7 @@ export function createSiteServer(root) {
 
     // Symlinks must not lead out of the artifact.
     const realFile = await fs.realpath(file);
-    const realRelative = path.relative(await realBase, realFile);
+    const realRelative = path.relative(await fs.realpath(base), realFile);
     if (realRelative.startsWith("..") || path.isAbsolute(realRelative)) return null;
     return { file };
   }
@@ -85,8 +84,8 @@ export function createSiteServer(root) {
   }
 
   async function notFound(response, method) {
-    const page = path.join(base, "404.html");
-    if (await statOrNull(page)) return send(response, method, 404, page);
+    const page = await resolveRequest("/404.html");
+    if (page?.file) return send(response, method, 404, page.file);
     response.writeHead(404, { ...BASE_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
     response.end(method === "HEAD" ? undefined : "Not found");
   }
@@ -112,7 +111,7 @@ export function createSiteServer(root) {
         response.writeHead(400, BASE_HEADERS).end();
         return;
       }
-      const resolved = await resolveRequest(pathname, url.search);
+      const resolved = await resolveRequest(pathname);
       if (resolved?.redirect) {
         // Built from the original, still-encoded path (never the decoded one) and kept
         // on this origin: one leading slash, then a path segment, so it cannot become

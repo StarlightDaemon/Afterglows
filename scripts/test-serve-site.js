@@ -98,6 +98,11 @@ try {
   for (const probe of ["/", "/missing", "/sub"]) {
     assert.equal((await request(probe)).headers["access-control-allow-origin"], undefined, "No CORS headers");
   }
+
+  fs.renameSync(path.join(root, "404.html"), path.join(root, "branded.html"));
+  assert.equal((await request("/missing")).body, "Not found", "A missing branded 404 falls back to plain text");
+  fs.mkdirSync(path.join(root, "404.html"));
+  assert.equal((await request("/missing")).status, 404, "An unusable branded page still returns 404");
 } finally {
   server.close();
   fs.rmSync(sandbox, { recursive: true, force: true });

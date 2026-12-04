@@ -7,7 +7,7 @@
 //   e.g. node verify-capture.mjs matrix 320x568 1280x900 --tag=fix1
 // Page keys: hub concepts physics matrix retro (same as the audit harness).
 // Output: .audits/tooling/captures/verify/<tag-><page>-<w>.png + metrics JSON.
-import http from "node:http";
+import { createSiteServer, HOST } from "../../scripts/serve-site.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,24 +45,10 @@ if (!url || !widths.length) {
 }
 const MAX_STITCH = 30000;
 
-const MIME = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
-  ".ico": "image/x-icon", ".woff2": "font/woff2",
-};
-const server = http.createServer((req, res) => {
-  let urlPath = decodeURIComponent(req.url.split("?")[0]);
-  if (urlPath.endsWith("/")) urlPath += "index.html";
-  const file = path.join(REPO_ROOT, urlPath.replace(/^\//, ""));
-  if (!file.startsWith(path.resolve(REPO_ROOT))) { res.writeHead(403).end(); return; }
-  fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404).end("not found"); return; }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
-    res.end(data);
-  });
-});
-await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
+const build = path.join(REPO_ROOT, "dist");
+if (!fs.existsSync(path.join(build, "index.html"))) throw new Error("Run npm run build before capturing the site.");
+const server = createSiteServer(build);
+await new Promise((r) => server.listen(PORT, HOST, r));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
