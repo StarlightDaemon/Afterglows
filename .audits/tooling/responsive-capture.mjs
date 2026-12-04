@@ -6,7 +6,7 @@
 // screenshots into one full-height PNG per page/width. Scroll-and-stitch (not
 // captureBeyondViewport clips) so 100vh / fixed chrome render exactly as on a
 // real device.
-import http from "node:http";
+import { createSiteServer, HOST } from "../../scripts/serve-site.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,24 +36,8 @@ const WIDTHS = [
 const MAX_STITCH = 30000; // canvas safety cap
 
 // --- static server (same shape as .audits/tooling/capture.mjs) --------------
-const MIME = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
-  ".ico": "image/x-icon", ".woff2": "font/woff2",
-};
-const server = http.createServer((req, res) => {
-  let urlPath = decodeURIComponent(req.url.split("?")[0]);
-  if (urlPath.endsWith("/")) urlPath += "index.html";
-  const file = path.join(REPO_ROOT, urlPath.replace(/^\//, ""));
-  if (!file.startsWith(path.resolve(REPO_ROOT))) { res.writeHead(403).end(); return; }
-  fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404).end("not found"); return; }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
-    res.end(data);
-  });
-});
-await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
+const server = createSiteServer(REPO_ROOT);
+await new Promise((r) => server.listen(PORT, HOST, r));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

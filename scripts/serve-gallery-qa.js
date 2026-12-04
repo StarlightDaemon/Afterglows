@@ -43,7 +43,8 @@ http.createServer(async (request, response) => {
     if (!file) {
       if (pathname.split("/").some((part) => part.startsWith("."))) throw new Error("hidden path");
       file = path.resolve(dist, `.${pathname}`, pathname.endsWith("/") ? "index.html" : "");
-      const relative = path.relative(dist, file);
+      file = fs.realpathSync(file);
+      const relative = path.relative(fs.realpathSync(dist), file);
       if (relative.startsWith("..") || path.isAbsolute(relative)) throw new Error("outside artifact");
     }
     if (moduleDelay && request.method === "GET" &&

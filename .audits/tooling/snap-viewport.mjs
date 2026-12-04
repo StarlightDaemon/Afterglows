@@ -2,7 +2,7 @@
 // scrolls to the bottom). Companion to verify-capture.mjs for eyeballing a
 // specific region without a 30k-px stitched image.
 // Usage: node snap-viewport.mjs <pageKey|urlPath> <WxH> [scrollY|end] [--tag=name]
-import http from "node:http";
+import { createSiteServer, HOST } from "../../scripts/serve-site.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,19 +31,10 @@ const url = PAGE_KEYS[pos[0]] || pos[0];
 const [w, h] = pos[1].split("x").map(Number);
 const scrollArg = pos[2] || "0";
 
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
-const server = http.createServer((req, res) => {
-  let u = decodeURIComponent(req.url.split("?")[0]);
-  if (u.endsWith("/")) u += "index.html";
-  const file = path.join(REPO_ROOT, u.replace(/^\//, ""));
-  if (!file.startsWith(path.resolve(REPO_ROOT))) { res.writeHead(403).end(); return; }
-  fs.readFile(file, (e, d) => {
-    if (e) { res.writeHead(404).end(); return; }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
-    res.end(d);
-  });
-});
-await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
+const build = path.join(REPO_ROOT, "dist");
+if (!fs.existsSync(path.join(build, "index.html"))) throw new Error("Run npm run build before capturing the site.");
+const server = createSiteServer(build);
+await new Promise((r) => server.listen(PORT, HOST, r));
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--force-device-scale-factor=1"] });
 const p = await browser.newPage();

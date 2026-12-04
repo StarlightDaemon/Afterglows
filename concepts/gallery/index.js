@@ -520,8 +520,13 @@ function enterBrowseForNarrowing() {
   }
 }
 
-function clearFilters({ keepView = true } = {}) {
+function clearSearch() {
   filterState.query = "";
+  searchInput.value = "";
+}
+
+function clearFilters({ keepView = true } = {}) {
+  clearSearch();
   filterState.section = "";
   filterState.category = "";
   filterState.statuses.clear();
@@ -767,7 +772,6 @@ function updateActiveFilters() {
 }
 
 function syncControls() {
-  if (searchInput) searchInput.value = filterState.query;
   recentTab?.setAttribute("aria-pressed", filterState.view === "recent" ? "true" : "false");
   browseTab?.setAttribute("aria-pressed", filterState.view === "browse" ? "true" : "false");
   if (sectionSelect) sectionSelect.value = filterState.section;
@@ -845,6 +849,7 @@ function initToolbar() {
 
   searchInput = document.createElement("input");
   searchInput.type = "search";
+  searchInput.value = filterState.query;
   searchInput.className = "concept-search";
   searchInput.maxLength = 120;
   searchInput.placeholder = `Search all ${CONCEPTS.length.toLocaleString()} concepts…`;
@@ -910,13 +915,14 @@ function initToolbar() {
   });
   filterButton.addEventListener("click", openFilterPanel);
   activeFilterRow.addEventListener("click", (event) => {
+    const restoreFocus = activeFilterRow.contains(document.activeElement);
     if (event.target.closest(".active-filter-clear")) {
       clearFilters();
     } else {
       const button = event.target.closest(".active-filter");
       if (!button) return;
       const key = button.dataset.clear;
-      if (key === "query") filterState.query = "";
+      if (key === "query") clearSearch();
       else if (key === "section") filterState.section = "";
       else if (key === "category") {
         filterState.category = "";
@@ -924,6 +930,7 @@ function initToolbar() {
       } else filterState[key].delete(button.dataset.value);
     }
     applyFilters();
+    if (restoreFocus) (activeFilterRow.querySelector("button") || filterButton).focus();
   });
 }
 

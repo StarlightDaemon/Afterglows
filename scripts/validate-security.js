@@ -1,3 +1,4 @@
+import { publicDirectories, publicRootFiles } from './public-files.js';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,14 +23,11 @@ function attribute(tag, name) {
     return match ? (match[1] ?? match[2]) : null;
 }
 
-const htmlFiles = [
-    path.join(projectRoot, 'index.html'),
-    path.join(projectRoot, '404.html'),
-    ...walk(path.join(projectRoot, '_templates')).filter((file) => file.endsWith('.html')),
-    ...walk(path.join(projectRoot, 'concepts')).filter((file) => file.endsWith('.html')),
-    ...walk(path.join(projectRoot, 'matrix_code')).filter((file) => file.endsWith('.html')),
-    ...walk(path.join(projectRoot, 'retro')).filter((file) => file.endsWith('.html'))
+const publicFiles = [
+    ...publicRootFiles.map((file) => path.join(projectRoot, file)),
+    ...publicDirectories.flatMap((directory) => walk(path.join(projectRoot, directory)))
 ];
+const htmlFiles = publicFiles.filter((file) => /\.html?$/i.test(file));
 
 for (const file of htmlFiles) {
     const relative = path.relative(projectRoot, file);
@@ -78,10 +76,7 @@ for (const file of walk(path.join(projectRoot, 'assets', 'js')).filter((entry) =
     }
 }
 
-const publicCssRoots = ['assets', 'concepts', 'matrix_code', 'retro'];
-const cssFiles = publicCssRoots.flatMap((directory) =>
-    walk(path.join(projectRoot, directory)).filter((entry) => entry.endsWith('.css'))
-);
+const cssFiles = publicFiles.filter((file) => /\.css$/i.test(file));
 for (const file of cssFiles) {
     const relative = path.relative(projectRoot, file);
     const source = fs.readFileSync(file, 'utf8');

@@ -45,6 +45,16 @@ export async function testGallerySearch(context, url) {
   assert.deepEqual(await page.evaluate(() => window.searchUpdates), ["archimedes trammel"]);
   assert.equal(await page.$eval(".concept-card", el => el.dataset.concept), "concept-archimedes-trammel");
   assert.equal(await page.$eval(".concept-search", el => el === document.activeElement), true);
+  await page.focus(".active-filter");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.$eval(".filter-button", el => el === document.activeElement), true);
+  await page.focus(".concept-search");
+  await page.keyboard.type("archimedes ");
+  await page.waitForFunction(() => new URLSearchParams(location.search).get("q") === "archimedes");
+  assert.equal(await page.$eval(".concept-search", el => el.value), "archimedes ");
+  await page.keyboard.type("trammel");
+  await page.waitForFunction(() => new URLSearchParams(location.search).get("q") === "archimedes trammel");
+  assert.equal(await page.$eval(".concept-card", el => el.dataset.concept), "concept-archimedes-trammel");
   assert.deepEqual(errors, []);
   console.log("PASS: single built catalog request, filtered deep link, scoped category choices, focus, and latest-input search.");
 }

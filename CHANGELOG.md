@@ -15,6 +15,10 @@ trail some of these entries reference.
 
 ## [Unreleased]
 
+- Gallery search preserves spaces while typing. Removing an active filter with the keyboard keeps focus in the filter controls.
+- The Pages build and the HTML/CSS security checks share their publication list. Preview and capture tools use stricter file handling, and `npm start -- --port <n>` honors the requested port.
+- Updated the isolated browser tooling to Puppeteer Core 26.0.0 and ws 8.23.1, and the pinned setup-node action to v7.2.0.
+
 - The Concepts gallery preloads nearby studies, plays only visible previews, and appends the next 60 cards while preserving playback, version selection and focus.
 - The Pages build emits a single active card catalog. Search reuses its index and avoids redundant sorting and filter updates.
 - Matrix canvas modes respond to live reduced-motion changes and resume a single animation loop when motion is enabled in a visible tab.

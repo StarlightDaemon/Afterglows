@@ -32,7 +32,7 @@ Before every deploy, CI (`.github/workflows/deploy-pages.yml`) runs `npm ci`, `n
 - **Every push to `main` deploys the live site** through GitHub Actions Pages. Pushing is a deployment. See Standing delegation v1 in AGENTS.md.
 - No `Co-Authored-By` or other agent attribution lines in commits; the `commit-msg` hook enforces this. Never bypass it.
 - Keep the root site dependency-free (D-017). Don't add npm packages to the root `package.json`.
-- A new top-level folder reaches Pages only if it's added to `publicDirectories` in `scripts/build-site.js`, and its HTML files must be added to the scan in `scripts/validate-security.js`.
+- A new top-level folder reaches Pages only if it's added to `publicDirectories` in `scripts/public-files.js`. The security check scans HTML in every listed folder.
 - Concept sources in the preserved baselines are byte-hash protected. Change them only in a visual-standard wave the owner has approved.
 - Audit output (`audit-reports/`, `.raiden/state/AUDIT_LOG.md`, `.raiden/state/last-audit.md`) is gitignored. Older reports are kept outside the repo in the workspace `evidence\audit-reports` folder.
 - Don't edit `.raiden/writ/` or `.raiden/instance/`. They're historical RAIDEN v2 text kept for the old tooling. Where they, `.raiden/README.md` or `.raiden/local/` disagree with this file, this file wins.
@@ -44,7 +44,7 @@ This file and `.raiden/state/` are authoritative for this repo. Read in this ord
 2. The `## Active` section at the top of `.raiden/state/OPEN_LOOPS.md`: open, deferred and held items (statuses: `open`, `deferred`, `held: <who>`, `no-action`, `accepted`, `closed`).
 3. Only when needed: `DECISIONS.md` (why things are the way they are; IDs `D-0xx`), `WORK_LOG.md` and `SNAPSHOTS/` (history and evidence).
 
-Current picture: one open loop, the visual-standard campaign remainder (LOOP-009), restarted with the nocturnal dial; the other subjects stay deferred until the owner names the next one. Release and publication evidence is linked from `CURRENT_STATE.md` and the closed entries in `OPEN_LOOPS.md`.
+LOOP-009 tracks the visual-standard campaign. The remaining subjects stay deferred until the owner names the next one. See the active loops for maintenance decisions. Release and publication evidence is linked from `CURRENT_STATE.md` and the closed entries in `OPEN_LOOPS.md`.
 
 Update `CURRENT_STATE.md` and `OPEN_LOOPS.md` when you finish or pause work. Keep one home per fact and link evidence; don't paste it in. Never renumber or reuse a loop or decision ID. Medium+ audit findings become loops.
 

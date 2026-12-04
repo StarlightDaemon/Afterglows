@@ -1,3 +1,4 @@
+import { publicDirectories, publicRootFiles } from './public-files.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -5,29 +6,6 @@ import { CARDS, CATEGORIES, SECTIONS } from '../concepts/gallery/card-catalog.js
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const outputRoot = path.join(projectRoot, 'dist');
-
-// The live site is an explicit product, not a mirror of the working copy.
-const publicDirectories = [
-    '_templates',
-    'assets',
-    'concepts',
-    'docs',
-    'matrix_code',
-    'retro'
-];
-
-const publicRootFiles = [
-    '.nojekyll',
-    '404.html',
-    'CHANGELOG.md',
-    'CNAME',
-    'CONTRIBUTING.md',
-    'LICENSE',
-    'README.md',
-    'index.html',
-    'robots.txt',
-    'sitemap.xml'
-];
 
 const forbiddenArtifactEntries = new Set([
     '.audits',
