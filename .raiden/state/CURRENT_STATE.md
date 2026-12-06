@@ -4,9 +4,9 @@ Current facts only. Dated history is in `WORK_LOG.md`; decisions in `DECISIONS.m
 
 ## Release and deployment
 
-- **Release:** v2.0.0 (2026-11-10), annotated tag on `ad75ba9`, published as the GitHub Release "v2.0.0 — Unified 1,000-study gallery" (marked Latest).
+- **Release:** v2.0.1 (2026-12-06), a maintenance release of work already live (see `CHANGELOG.md`). Its tag and GitHub Release follow the release PR's merge; confirm with `git tag`. Previous: v2.0.0 (2026-11-10), tag on `ad75ba9`.
 - **Live site:** https://afterglows.starlightdaemon.dev/, deployed by the allowlisted GitHub Actions Pages workflow. **Every push to `main` deploys.** HTTPS is enforced on the custom domain.
-- **Latest deploy:** The December maintenance reached Pages on 2026-12-03 at `57b1b8a`. [PR #7](https://github.com/StarlightDaemon/Afterglows/pull/7) · [Deployment run](https://github.com/StarlightDaemon/Afterglows/actions/runs/47277991501).
+- **Latest deploy:** The December maintenance reached Pages on 2026-12-03 at `57b1b8a`. [PR #7](https://github.com/StarlightDaemon/Afterglows/pull/7) · [Deployment run](https://github.com/StarlightDaemon/Afterglows/actions/runs/47277991501). Records-only PR #8 followed at `758c1f5`.
 - **Evidence:** release and closeout reports in `SNAPSHOTS/gallery-live-release/report.md` and `SNAPSHOTS/gallery-final-thousand/closeout-report.md`, the GitHub Release, and the dated entries in `WORK_LOG.md` (the 2.0 closeout audit, production health and GitHub checks are in its 2026-11-10 and 2026-11-23 entries).
 - **Engagement:** the 2.0 work is closed out. LOOP-009 (visual-standard remainder) restarted 2026-11-24 with the nocturnal dial: a rewritten v2, owner-approved, is live (D-018). Octant, heliograph and six others stay deferred.
 

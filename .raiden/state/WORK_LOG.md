@@ -1,5 +1,21 @@
 # Work Log
 
+## 2026-12-06 — Release v2.0.1 prepared
+
+Owner asked for a release of everything since v2.0.0 and left the version number to the agent. Chosen: **2.0.1**, a patch release, because the work is fixes, hardening, performance and one owner-approved motion rewrite, with no new studies, no URL changes and no new public interface.
+
+Before writing the entry, `[Unreleased]` was checked against `git log v2.0.0..main`, this log, `CURRENT_STATE.md` and the 2026-12-03 audit report. Every item was already live: the gallery and Matrix work on 2026-11-22 (PRs #3 and #4 and `c7dea21`, Pages run 44998769775), the nocturnal dial and the security maintenance on 2026-11-24 (runs 45461039931 and 45464999669), and the search fixes, tooling update and preview hardening on 2026-12-03 (PR #7, run 47277991501). No deploy run was written down for the two CodeQL follow-up commits `adb3374` and `13464f3`; both were pushed to `main` on 2026-11-24.
+
+Changes in the release commit:
+- `CHANGELOG.md`: `[Unreleased]` became `[2.0.1] - 2026-12-06`, regrouped into four sections dated by deploy. The 2026-11-22 section is new text for bullets that had no heading. The `puppeteer-core` 25.18.1 line was dropped because 26.0.0 replaced it. Added the `[2.0.1]` link reference.
+- `package.json` and `package-lock.json`: version 2.0.1.
+- `sitemap.xml`: `/concepts/` `lastmod` set to 2026-12-03, the date the gallery script last changed. The other three URLs last changed on or before 2026-11-24.
+- `CURRENT_STATE.md`: release line, and the latest-deploy line now mentions the PR #8 closeout.
+
+Verified locally at the release commit: `npm audit --audit-level=high` on both lockfiles (0), `npm test` (13 suites), `npm run security:check`, `npm run build` (1,120 files), `npm run site:check` and `npm run test:browser` (six scenarios, Chrome for Testing 158).
+
+Not done in this commit: the annotated tag `v2.0.1` and the GitHub Release, which follow the merge. LOOP-011 (publication permissions) is unchanged.
+
 ## 2026-11-24 — Security maintenance audit and fixes
 
 Audit of `6fd4c72` by protocol (gitleaks on the tree and all 336 commits, `npm audit` on both lockfiles, workflow and GitHub settings review, live probes of hidden paths and headers, manual review of the shipped JavaScript). Result: no Critical, High or Medium findings; five Low (no security policy, no code scanning, Actions policy not enforced and no CI check of workflows, tooling one release behind, meta-tag CSP limits). Decisions and the CodeQL follow-ups are in D-019.
