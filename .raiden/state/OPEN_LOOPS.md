@@ -9,10 +9,17 @@
   recorded in `SNAPSHOTS/gallery-audit-2026-12/` and checked by rendering each
   changed version before and after. **Next:** the owner reviews the before and
   after frames and merges (merging deploys). Still open after that: Slinky
-  v2/v3 redesign and ASCII v1 (owner decisions); about 110 low-severity
-  findings; the reviewer pass on the remaining 785 modules; the decision on a
-  single wrapper standard; adding the audit's three mechanical checks to
-  `npm test`. The full report is kept outside the repository in the workspace
+  v2/v3 redesign and ASCII v1 (owner decisions); the decision on a single
+  wrapper standard; adding the audit's mechanical checks to the test scripts.
+  **Reviewer pass finished 2026-12-10** (all 1,005 modules read): the 785
+  modules of the second pass have 11 high and 88 medium findings in 96
+  animations, none fixed yet. Two thirds come from four repeated mistakes: an
+  `offset-path` element displaced by its resting position (25), a CSS
+  transform animation replacing an SVG `transform` attribute (6), SVG parts
+  turning about the drawing origin (15), and still frames whose colour or
+  position exists only in keyframes (22). The other 31 are one-off errors.
+  About 420 low-severity findings are also open. Fixing any of these is a
+  further owner-approved wave. The full report is kept outside the repository in the workspace
   `docs/audit-reports/animation-audit-2026-12-09/`.
 
 - **LOOP-011 · held: owner** · Confirm the intended GitHub publication permissions and record the owner’s decision. The December 3 workspace handoff holds the evidence.

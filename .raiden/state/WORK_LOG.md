@@ -8,6 +8,8 @@ Fixed on `claude/audit-fixes`: 37 sources (40 findings fixed, 3 judged not defec
 
 Verified locally: `npm test` (13 suites), the eight extra gallery validators, `security:check`, `build`, `site:check`, `npm run test:browser` in Chrome for Testing, both `npm audit` runs (0). Not verified: any browser other than Chrome. The Hologram, Neuron, Beaker and Hex fixes use the individual `translate`, `rotate` and `scale` properties.
 
+Reviewer pass finished 2026-12-10: the remaining 785 modules were read against their contact sheets (24 reviewers, read-only, source at `758c1f5`). Result: 11 high, 88 medium, 305 low, 43 info; totals for the whole gallery are 12 high, 122 medium, 416 low, 55 info, no critical and no security finding. A gallery-wide sweep measured three of the repeated causes in Chrome: 28 modules with a displaced `offset-path` element, 6 with a part drawn 10 to 69 px from its place, 23 with a part that drifts while scaling or turning. The newest generated lineage (342 modules) has two medium findings. None of the second-pass findings is fixed; they are recorded in LOOP-012.
+
 ## 2026-11-24 — Security maintenance audit and fixes
 
 Audit of `6fd4c72` by protocol (gitleaks on the tree and all 336 commits, `npm audit` on both lockfiles, workflow and GitHub settings review, live probes of hidden paths and headers, manual review of the shipped JavaScript). Result: no Critical, High or Medium findings; five Low (no security policy, no code scanning, Actions policy not enforced and no CI check of workflows, tooling one release behind, meta-tag CSP limits). Decisions and the CodeQL follow-ups are in D-019.
