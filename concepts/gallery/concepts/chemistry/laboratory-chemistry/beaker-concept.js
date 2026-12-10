@@ -158,8 +158,8 @@ const beakerStyles = `
   }
 
   @keyframes bk-flick {
-    0% { transform: scaleX(1); }
-    100% { transform: scaleX(0.85); }
+    0% { scale: 1 1; }
+    100% { scale: 0.85 1; }
   }
 
   .bk-stand {
@@ -346,8 +346,8 @@ const beakerStyles = `
   }
 
   @keyframes bkc-flick {
-    0% { transform: scaleX(1); }
-    100% { transform: scaleX(0.85); }
+    0% { scale: 1 1; }
+    100% { scale: 0.85 1; }
   }
 
   /* Tripod stand */

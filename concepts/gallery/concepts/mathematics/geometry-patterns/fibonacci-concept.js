@@ -19,7 +19,7 @@ const fibonacciStyles = `
     width: 107px;
     height: 66px;
     position: relative;
-    transform-origin: 77px 47px;
+    transform-origin: 53.5px 33px;
     animation: fib-geometry-spin 14s linear infinite, fib-geometry-breathe 3.6s ease-in-out infinite alternate;
   }
 

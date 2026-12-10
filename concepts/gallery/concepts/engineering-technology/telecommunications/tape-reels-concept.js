@@ -188,6 +188,7 @@ const tapeReelsStyles = {
     height: 8px;
     border: 1px solid rgba(170, 255, 170, 0.35);
     background: rgba(0, 204, 0, 0.1);
+    overflow: hidden;
     z-index: 2;
   }
 

@@ -9,6 +9,7 @@ Current facts only. Dated history is in `WORK_LOG.md`; decisions in `DECISIONS.m
 - **Latest deploy:** The December maintenance reached Pages on 2026-12-03 at `57b1b8a`. [PR #7](https://github.com/StarlightDaemon/Afterglows/pull/7) · [Deployment run](https://github.com/StarlightDaemon/Afterglows/actions/runs/47277991501).
 - **Evidence:** release and closeout reports in `SNAPSHOTS/gallery-live-release/report.md` and `SNAPSHOTS/gallery-final-thousand/closeout-report.md`, the GitHub Release, and the dated entries in `WORK_LOG.md` (the 2.0 closeout audit, production health and GitHub checks are in its 2026-11-10 and 2026-11-23 entries).
 - **Engagement:** the 2.0 work is closed out. LOOP-009 (visual-standard remainder) restarted 2026-11-24 with the nocturnal dial: a rewritten v2, owner-approved, is live (D-018). Octant, heliograph and six others stay deferred.
+- **Audit fix wave (LOOP-012, D-020):** the 2026-12-09 animation audit's confirmed high and medium defects are fixed in 37 sources on branch `claude/audit-fixes`. Not merged or deployed; the owner reviews the frames first.
 
 ## Collections
 

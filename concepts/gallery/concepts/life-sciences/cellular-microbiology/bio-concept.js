@@ -71,9 +71,9 @@ const bioStyles = `
     animation: bio-scroll linear infinite;
   }
 
-  .bio-wave.physical { animation-duration: 7s; }
+  .bio-wave.physical { animation-name: bio-scroll-physical; animation-duration: 7s; }
   .bio-wave.emotional { animation-duration: 9.5s; }
-  .bio-wave.mental { animation-duration: 12.5s; }
+  .bio-wave.mental { width: 276px; animation-name: bio-scroll-mental; animation-duration: 12.5s; }
 
   .bio-wave svg {
     width: 100%;
@@ -139,6 +139,18 @@ const bioStyles = `
     to { transform: translateX(-104px); }
   }
 
+  /* Each wave scrolls by exactly one period of its own path so the loop
+     is seamless: physical 78px, emotional 104px, mental 138px. */
+  @keyframes bio-scroll-physical {
+    from { transform: translateX(0); }
+    to { transform: translateX(-78px); }
+  }
+
+  @keyframes bio-scroll-mental {
+    from { transform: translateX(0); }
+    to { transform: translateX(-138px); }
+  }
+
   /* Rides the physical wave's height at the centerline (approximation). */
   @keyframes bio-ride {
     0%, 100% { transform: translateY(0); }
@@ -169,7 +181,7 @@ const bioMarkup = {
         </svg>
       </div>
       <div class="bio-wave mental">
-        <svg viewBox="0 0 208 104" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox="0 0 276 104" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 52 C 23 32, 46 32, 69 52 S 115 72, 138 52 S 184 32, 207 52 S 253 72, 276 52"></path>
         </svg>
       </div>

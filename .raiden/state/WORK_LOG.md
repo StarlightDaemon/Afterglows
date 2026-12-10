@@ -1,5 +1,13 @@
 # Work Log
 
+## 2026-12-10 — Animation audit fix wave (LOOP-012, D-020)
+
+Audit of `758c1f5` on 2026-12-09: every concept module and version mounted in headless Chrome (1,575 renders, normal and reduced motion), with checks for load errors, invalid CSS, keyframes used but not defined, same-property animation conflicts, markup references, blank or motionless tiles and version defaults. Reviewers then read 220 modules against four-frame contact sheets. Result: no Critical; one High (Sonar's default sweep never moved); 34 Medium; 111 Low. No security finding.
+
+Fixed on `claude/audit-fixes`: 37 sources (40 findings fixed, 3 judged not defects, 2 left for the owner: Slinky v2/v3 and ASCII v1). Each changed version was rendered before and after: every targeted issue is gone, no new issue appeared, and versions that were not meant to change render the same.
+
+Verified locally: `npm test` (13 suites), the eight extra gallery validators, `security:check`, `build`, `site:check`, `npm run test:browser` in Chrome for Testing, both `npm audit` runs (0). Not verified: any browser other than Chrome. The Hologram, Neuron, Beaker and Hex fixes use the individual `translate`, `rotate` and `scale` properties.
+
 ## 2026-11-24 — Security maintenance audit and fixes
 
 Audit of `6fd4c72` by protocol (gitleaks on the tree and all 336 commits, `npm audit` on both lockfiles, workflow and GitHub settings review, live probes of hidden paths and headers, manual review of the shipped JavaScript). Result: no Critical, High or Medium findings; five Low (no security policy, no code scanning, Actions policy not enforced and no CI check of workflows, tooling one release behind, meta-tag CSP limits). Decisions and the CodeQL follow-ups are in D-019.

@@ -97,6 +97,11 @@ const cursorPromptStyles = {
     z-index: 3;
   }
 
+  @keyframes prompt-float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-4px); }
+  }
+
   @keyframes crt-scan-beam {
     0% { transform: translateY(-44px); }
     100% { transform: translateY(44px); }

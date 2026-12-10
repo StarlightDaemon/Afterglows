@@ -112,7 +112,7 @@ class ConceptTorricelliBarometer extends HTMLElement {
 
             <!-- Atmospheric Pressure Downward Vectors (P_atm) -->
             <g class="tb-pressure-vector" stroke="#60a5fa" stroke-width="0.8">
-              <line x1="28" y1="46" x2="28" y2="53" marker-end="url(#tb-arrow)" />
+              <line x1="28" y1="46" x2="28" y2="53" />
               <path d="M 27 51 L 28 54 L 29 51" fill="none" />
               <line x1="48" y1="46" x2="48" y2="53" />
               <path d="M 47 51 L 48 54 L 49 51" fill="none" />

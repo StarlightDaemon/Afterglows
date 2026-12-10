@@ -56,11 +56,11 @@ const billiardsStyles = {
     background: rgba(255, 255, 255, 0.55);
   }
 
-  .bl-ball.r1 { left: 76px; top: 36px; background: radial-gradient(circle at 35% 30%, #d6ffe0, #2a8a3e); --sx: 22px; --sy: -22px; }
-  .bl-ball.r2 { left: 84px; top: 31px; background: radial-gradient(circle at 35% 30%, #baffc9, #0a7a2a); --sx: 26px; --sy: -8px; }
-  .bl-ball.r3 { left: 84px; top: 41px; background: radial-gradient(circle at 35% 30%, #d6ffe0, #1d6b2a); --sx: 28px; --sy: 12px; }
-  .bl-ball.r4 { left: 92px; top: 26px; background: radial-gradient(circle at 35% 30%, #baffc9, #2a8a3e); --sx: 14px; --sy: -26px; }
-  .bl-ball.r5 { left: 92px; top: 46px; background: radial-gradient(circle at 35% 30%, #d6ffe0, #0a7a2a); --sx: 16px; --sy: 24px; }
+  .bl-ball.r1 { left: 76px; top: 36px; background: radial-gradient(circle at 35% 30%, #d6ffe0, #2a8a3e); --sx: 16px; --sy: -20px; }
+  .bl-ball.r2 { left: 84px; top: 31px; background: radial-gradient(circle at 35% 30%, #baffc9, #0a7a2a); --sx: 16px; --sy: -8px; }
+  .bl-ball.r3 { left: 84px; top: 41px; background: radial-gradient(circle at 35% 30%, #d6ffe0, #1d6b2a); --sx: 16px; --sy: 12px; }
+  .bl-ball.r4 { left: 92px; top: 26px; background: radial-gradient(circle at 35% 30%, #baffc9, #2a8a3e); --sx: 4px; --sy: -16px; }
+  .bl-ball.r5 { left: 92px; top: 46px; background: radial-gradient(circle at 35% 30%, #d6ffe0, #0a7a2a); --sx: 4px; --sy: 14px; }
   .bl-ball.r6 { left: 92px; top: 36px; background: radial-gradient(circle at 35% 30%, #f2ffdd, #4fae4f); --sx: 18px; --sy: 8px; animation-name: bl-sink; }
 
   @keyframes bl-scatter {
@@ -72,8 +72,8 @@ const billiardsStyles = {
 
   @keyframes bl-sink {
     0%, 40% { transform: translate(0, 0) scale(1); opacity: 1; }
-    60% { transform: translate(14px, 14px) scale(1); opacity: 1; }
-    66% { transform: translate(18px, 18px) scale(0.5); opacity: 0; }
+    60% { transform: translate(6px, 24px) scale(1); opacity: 1; }
+    66% { transform: translate(8px, 32px) scale(0.5); opacity: 0; }
     95% { opacity: 0; }
     100% { transform: translate(0, 0) scale(1); opacity: 1; }
   }
@@ -217,11 +217,11 @@ const billiardsStyles = {
   }
 
   /* Ball rack with distinct billiard colors */
-  .blc-ball.r1 { left: 76px; top: 36px; background: radial-gradient(circle at 35% 30%, #fef08a, #eab308 70%, #ca8a04 100%); --sx: 22px; --sy: -22px; }
-  .blc-ball.r2 { left: 84px; top: 31px; background: radial-gradient(circle at 35% 30%, #93c5fd, #2563eb 70%, #1e40af 100%); --sx: 26px; --sy: -8px; }
-  .blc-ball.r3 { left: 84px; top: 41px; background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 70%, #991b1b 100%); --sx: 28px; --sy: 12px; }
-  .blc-ball.r4 { left: 92px; top: 26px; background: radial-gradient(circle at 35% 30%, #d8b4fe, #9333ea 70%, #6b21a8 100%); --sx: 14px; --sy: -26px; }
-  .blc-ball.r5 { left: 92px; top: 46px; background: radial-gradient(circle at 35% 30%, #fdba74, #ea580c 70%, #9a3412 100%); --sx: 16px; --sy: 24px; }
+  .blc-ball.r1 { left: 76px; top: 36px; background: radial-gradient(circle at 35% 30%, #fef08a, #eab308 70%, #ca8a04 100%); --sx: 16px; --sy: -20px; }
+  .blc-ball.r2 { left: 84px; top: 31px; background: radial-gradient(circle at 35% 30%, #93c5fd, #2563eb 70%, #1e40af 100%); --sx: 16px; --sy: -8px; }
+  .blc-ball.r3 { left: 84px; top: 41px; background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 70%, #991b1b 100%); --sx: 16px; --sy: 12px; }
+  .blc-ball.r4 { left: 92px; top: 26px; background: radial-gradient(circle at 35% 30%, #d8b4fe, #9333ea 70%, #6b21a8 100%); --sx: 4px; --sy: -16px; }
+  .blc-ball.r5 { left: 92px; top: 46px; background: radial-gradient(circle at 35% 30%, #fdba74, #ea580c 70%, #9a3412 100%); --sx: 4px; --sy: 14px; }
   /* Solid 8-ball sinks in corner pocket */
   .blc-ball.r6 { left: 92px; top: 36px; background: radial-gradient(circle at 35% 30%, #52525b, #18181b 70%, #09090b 100%); --sx: 18px; --sy: 8px; animation-name: blc-sink; }
 
@@ -234,8 +234,8 @@ const billiardsStyles = {
 
   @keyframes blc-sink {
     0%, 40% { transform: translate(0, 0) scale(1); opacity: 1; }
-    60% { transform: translate(14px, 14px) scale(1); opacity: 1; }
-    66% { transform: translate(18px, 18px) scale(0.5); opacity: 0; }
+    60% { transform: translate(6px, 24px) scale(1); opacity: 1; }
+    66% { transform: translate(8px, 32px) scale(0.5); opacity: 0; }
     95% { opacity: 0; }
     100% { transform: translate(0, 0) scale(1); opacity: 1; }
   }

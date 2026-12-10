@@ -283,9 +283,9 @@ const flytrapStyles = {
   }
 
   .vf-lobe.right {
-    left: 0;
+    left: -22px;
     transform: scaleX(-1);
-    transform-origin: 0% 100%;
+    transform-origin: 100% 100%;
     animation-name: vf-lobe-r;
   }
 
@@ -485,9 +485,9 @@ const flytrapStyles = {
   }
 
   .vfc-lobe.right {
-    left: 0;
+    left: -22px;
     transform: scaleX(-1);
-    transform-origin: 0% 100%;
+    transform-origin: 100% 100%;
     animation-name: vfc-lobe-r;
   }
 

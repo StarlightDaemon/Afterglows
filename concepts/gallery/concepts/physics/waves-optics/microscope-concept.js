@@ -667,6 +667,9 @@ const microscopeStyles = {
     top: 0;
   }
 
+  .mic-mag .m100 { animation: mi2-mag-a 9s infinite; }
+  .mic-mag .m400 { animation: mi2-mag-b 9s infinite; }
+
   @keyframes mi2-obj-a {
     0%, 44% { opacity: 1; }
     46%, 94% { opacity: 0.55; }

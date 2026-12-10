@@ -1,0 +1,562 @@
+{
+  "audit": "2026-12-09 animation gallery audit",
+  "base": "758c1f5",
+  "fixes": [
+    {
+      "tag": "concept-sonar",
+      "file": "physics/acoustics/sonar-concept.js",
+      "versions": [
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "v3 (default) sweep animation has no @keyframes",
+      "change": "Added @keyframes sonar-sweep (0deg to 360deg) to the v3 string, after sonarc-reef-pulse.",
+      "verification": "Before: ISSUES animation-missing-keyframes: sonar-sweep (normal-000 row 6), wedge static in 4 frames. After: no ISSUES; wedge at different angles in all four frames; v1/v2 unchanged.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-cell-cluster",
+      "file": "life-sciences/cellular-microbiology/cell-cluster-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 neighbour cells use cell-drift-1/cell-drift-3 keyframes that exist only in v1",
+      "change": "Added cell-drift-1 and cell-drift-3 keyframes (copied from v1) at end of the v2 string (lines ~206-215).",
+      "verification": "Before ISSUES animation-missing-keyframes: cell-drift-1, cell-drift-3 (normal-001 row 4). After: gone; neighbour cells now at different positions across frames.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-cell-cluster",
+      "file": "life-sciences/cellular-microbiology/cell-cluster-concept.js",
+      "versions": [
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "v3 (default) neighbour cells reference cell-drift-1/cell-drift-3 keyframes that exist only in v1",
+      "change": "Added the same two keyframes at end of the v3 string.",
+      "verification": "Before ISSUES on row 5; after none; neighbours drift in frames.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-microscope",
+      "file": "physics/waves-optics/microscope-concept.js",
+      "versions": [
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "v3 magnification labels overlap permanently because the .m100/.m400 rules are missing",
+      "change": "Added `.mic-mag .m100 { animation: mi2-mag-a 9s infinite; }` and `.mic-mag .m400 { animation: mi2-mag-b 9s infinite; }` after the .mic-mag span rule in v3.",
+      "verification": "normal-001 row 10: garbled overlapped text before; after a single clean x400 / x100 label per frame (x100 in frames 1-2, x400 in 3-4). v1 and v2 unchanged.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-binary-counter",
+      "file": "mathematics/computing-systems/binary-counter-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Unclosed <div class=bc2-cells> puts the hex readout inside the flex row",
+      "change": "Inserted `</div>` after the b0 cell so bc2-cells closes before bc2-foot (line ~199); the final </div> now closes .bc2.",
+      "verification": "normal-000 row 8 and reduced row 8: before the +0x5 readout sat beside the cells with cells squeezed; after it sits right-aligned below the register and the eight cells are full width.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-neuron",
+      "file": "life-sciences/cellular-microbiology/neuron-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Dendrite rotations are overwritten by the scaleX animation",
+      "change": "Lines 46-50 and 210-214: replaced `transform: rotate(Ndeg)` with the individual `rotate: Ndeg` property on .nr-dend.d1-d5 and .nrc-dend.d1-d5, so the keyframe scaleX no longer replaces it.",
+      "verification": "normal-001 rows 6-7: before near-horizontal strokes; after an angled fan matching the reduced-motion pose, scaling in length. Reduced sheet pose is unchanged (same angle).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-fibonacci",
+      "file": "mathematics/geometry-patterns/fibonacci-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Spiral rotates 360deg around an off-centre pivot",
+      "change": "Line 22: transform-origin 77px 47px -> 53.5px 33px (centre of the 107x66 figure). Spin/scale keyframes untouched.",
+      "verification": "normal-000 row 1: before the figure swung off the tile and was clipped in frames 2-3; after it rotates about its centre and stays within the tile in all four frames. Reduced frame unchanged.",
+      "sideEffects": "The phi label still turns upside down during the spin: that is inherent to rotating the whole figure 360deg, and removing it would need a redesign (owner decision). Frame 3 figure comes close to the tile edges at 1.12 scale."
+    },
+    {
+      "tag": "concept-fractal-tree",
+      "file": "mathematics/geometry-patterns/fractal-tree-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "With animations off the tree collapses into a straight stalk",
+      "change": "Added `transform: rotate(var(--lean, 0deg));` to base .ft-seg rule in v1 (line 41) and v2 (line 188).",
+      "verification": "reduced-000 rows 2-3: before single vertical bar; after full forked tree. Normal frames look the same as before.",
+      "sideEffects": "During each segment's animation-delay (up to ~2.1s at cycle start) the not-yet-started segment now rests leaned rather than upright; it was already shown at full height there."
+    },
+    {
+      "tag": "concept-bio",
+      "file": "life-sciences/cellular-microbiology/bio-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Wave scroll distance (104px) is not a period of the physical and mental curves",
+      "change": "Added keyframes bio-scroll-physical (-78px) and bio-scroll-mental (-138px); .bio-wave.physical and .mental use them via animation-name; .mental width 276px and its svg viewBox widened to 0 0 276 104 so the full 138px period plus the 104px frame is drawn (path already extends to 276). Emotional keeps bio-scroll (-104px, its period). Durations unchanged.",
+      "verification": "normal-001 row 2: after render shows normal waves, no new ISSUES. The loop-wrap jump is not visible in four frames; justified by arithmetic: physical path period 78 (two 39px segments, path to 234 covers 104+78=182), mental period 138 (path to 276 covers 104+138=242), so translating by exactly one period gives an identical image at wrap.",
+      "sideEffects": "Physical wave scrolls ~11px/s (was ~15) and mental ~11px/s (was ~8) because durations were kept; mental wave is drawn at the same 1:1 scale as before."
+    },
+    {
+      "tag": "concept-pulse",
+      "file": "life-sciences/cellular-microbiology/pulse-concept.js",
+      "versions": [
+        "v2",
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "Whole bar row slides 24px and snaps back every cycle",
+      "change": "Removed the `animation: pulse-stream` line from .pulse-wrap (v2) and .pulse-basic-wrap (v1, same defect, cited in the finding's evidence) and the then-unused @keyframes pulse-stream. Per-bar pulse-wave kept.",
+      "verification": "normal-000 rows 11-12: before bars cut at the left edge and an empty right side in frame 3; after the full bar row stays centred in every frame, wave still travels along the bars. Chose dropping the shift because a one-pitch translate cannot fix the clipping for a centred row.",
+      "sideEffects": "v1 changed as well as v2 (the module has one shared CSS string)."
+    },
+    {
+      "tag": "concept-ascii",
+      "file": "mathematics/computing-systems/ascii-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "needs-owner-decision",
+      "finding": "v1 box carries leaked source indentation and is cut off by the tile edge",
+      "change": "No change. The file comment (lines 10-12) states the ragged indentation is the deliberately preserved original look of v1; fixing would change an archived version.",
+      "verification": "Rendered; v1 is still ragged and clipped; v2 (flush) is correct. Not edited.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-hologram",
+      "file": "imagination-belief/science-fiction/hologram-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Hologram object never bobs: the glitch animation overrides the bob animation",
+      "change": "Lines 139-142 (holo-bob) and 314-317 (holoc-bob): keyframes now animate the independent `translate` property (0 0 to 0 -6px) instead of `transform`, so the glitch's `transform` no longer replaces it. Animation declarations untouched.",
+      "verification": "Before: ISSUES line for this module on normal-000/001 sheets; after: none, no new ISSUES for any module in the group; node --check passed. Before: same-property-animation-conflict on rows 7 and 8 of normal-000; after: gone. Sheet normal-000 rows 7-8 show the sphere at slightly different heights across frames.",
+      "sideEffects": "Glitch frames now also carry the bob offset (intended)."
+    },
+    {
+      "tag": "concept-asteroid",
+      "file": "astronomy-space/astronomy-astrometry/asteroid-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Big rock ends its drift inside the tile and vanishes at the loop wrap",
+      "change": "Lines 136 and 299: end keyframe of ast-drift-big / astc-drift-big changed from translate(96px,104px) to translate(140px,140px), so the rock ends fully past the 104px stage (position 110,110). Start unchanged.",
+      "verification": "normal-000 rows 5-6: frame 4 no longer shows the big rock sitting in the lower right; it has left the tile. Drift speed of the big rock is slightly higher (longer path, same 11s).",
+      "sideEffects": "Big rock drifts a bit faster."
+    },
+    {
+      "tag": "concept-asteroid",
+      "file": "astronomy-space/astronomy-astrometry/asteroid-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Reduced-motion frame stacks the rocks at the top-left corner",
+      "change": "Added a resting `transform: translate(...)` to each carrier rule (v1 lines 58,76,96,115; v2 lines 216,235,256,276): big (67,66), mid (46,41), small (50,59), pebble (53,42), i.e. the midpoint of each drift. Keyframes override it while running.",
+      "verification": "reduced-000 rows 5-6: before a clipped blob in the corner; after, big rock visible mid-tile. Mid/small/pebble rocks sit close together near the centre (small overlaps) but are on-tile and visible.",
+      "sideEffects": "Reduced-motion rocks are clustered near the centre; no change to running animation."
+    },
+    {
+      "tag": "concept-moon-phase",
+      "file": "astronomy-space/astronomy-astrometry/moon-phase-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Reduced-motion frame shows a black disc instead of the moon",
+      "change": "Added `transform: translateX(40px);` to .moon-shadow and .mpc-shadow base rules (keyframes still override).",
+      "verification": "reduced-000 rows 1-2: before black disc; after a waxing crescent/gibbous with craters visible. normal rows 1-2 unchanged.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-comet",
+      "file": "astronomy-space/astronomy-astrometry/comet-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Reduced-motion frame parks the comet in the top-left corner with its tail off-tile",
+      "change": "Added `transform: translate(46px, 44px);` to .comet-body and .cmc-body base rules (the 45% keyframe position).",
+      "verification": "reduced-000 rows 3-4: before a clipped dot in the corner (ink 0.0051/0.0102); after nucleus plus tail mid-tile. normal rows unchanged.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-cursor-prompt",
+      "file": "mathematics/computing-systems/cursor-prompt-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 CRT box uses prompt-float but its keyframes are only in the v1 string",
+      "change": "Added `@keyframes prompt-float` (translateY 0 to -4px, same as v1) to the v2 string, immediately before crt-scan-beam (new lines near 100-103).",
+      "verification": "Before: ISSUES line for this module on normal-000/001 sheets; after: none, no new ISSUES for any module in the group; node --check passed. Before: animation-missing-keyframes: prompt-float on row 12 of normal-000; after: gone. Row 12 frames show the amber box at slightly different heights.",
+      "sideEffects": "The v2 box now floats 4px as the declaration intended."
+    },
+    {
+      "tag": "concept-spirit-box",
+      "file": "imagination-belief/supernatural-folklore/spirit-box-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 'H E L L O' text wraps, leaving a lone O",
+      "change": ".sbc-word: letter-spacing 2px changed to 1px (as v1) and `white-space: nowrap` added (lines ~349-351).",
+      "verification": "normal-000 row 10 and reduced-000 row 10: before 'H E L L' / 'O' on two lines; after a single line 'H E L L O' inside the case.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-polaroid",
+      "file": "arts-culture/optical-media/polaroid-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "Ejected print is visible above the slot and clipped by the tile top",
+      "change": "Added .pol-clip (absolute, inset 16px 0 0 0, overflow hidden) wrapping .pol-wobble in v1 markup (extra div, lines ~307 and ~323); .pol-wobble inset changed from 0 to -16px 0 0 0 so its geometry/rotation centre is unchanged. The print is now only visible below the slot, emerging from it. Animation keyframes unchanged (the start offset still begins above the slot but is hidden).",
+      "verification": "normal-001 row 4: before print cut off at tile top and drawn above/beside the slot; after print appears only below the slot in all four frames, no clipping at the tile top. Reduced frame ink 0.2702 before (printed fully below slot) unchanged in layout. v2 not changed (finding names v1 only); it has the same geometry (normal-001 row 5 still shows the print above the slot).",
+      "sideEffects": "Print now looks like it slides out of the slot; v2 left as is."
+    },
+    {
+      "tag": "concept-tape-reels",
+      "file": "engineering-technology/telecommunications/tape-reels-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 tape window has no overflow:hidden, so the moving stripe layer spills across the cassette",
+      "change": "Added `overflow: hidden;` to the v2 .tape-window rule (line ~188).",
+      "verification": "normal-001 row 2: stripes no longer spread over the reels; contained in the centre window. v1 and v3 rows unchanged.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-flytrap",
+      "file": "life-sciences/terrestrial-ecology/flytrap-concept.js",
+      "versions": [
+        "v2",
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "Right trap lobe is flipped about its left edge, landing on top of the left lobe",
+      "change": ".vf-lobe.right and .vfc-lobe.right: left 0 -> -22px, transform-origin 0% 100% -> 100% 100% (keyframes untouched).",
+      "verification": "Before: no ISSUES line (render-only defect); trap was a single lobe left of the stem. After: normal-000 row 12 and normal-001 row 1 show a symmetric two-lobe trap on the stem, closing in the 3rd frame; reduced still frame ink rose 0.0683->0.0895 (v2) as the second lobe is now visible. v1 unchanged.",
+      "sideEffects": "none beyond the intended trap widening"
+    },
+    {
+      "tag": "concept-ladybug",
+      "file": "life-sciences/terrestrial-ecology/ladybug-concept.js",
+      "versions": [
+        "v2",
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "Walk keyframes do not return: the ladybug teleports 64px back at every wrap",
+      "change": "lb-walk and lbc-walk keyframes (about lines 273-284 and 499-510): added scaleX(1) to every stop for matching transform lists, compressed the outward leg to end at 68% (64px,8px), turn with scaleX(-1) at 70%, walk back to the start at 96%, flip to scaleX(1) at 100% so 100% equals 0%.",
+      "verification": "No ISSUES before or after. normal-000 rows 9/10: after, frame 4 shows the bug flipped, walking back toward the left; reduced unchanged. v1 unchanged.",
+      "sideEffects": "outward walk is slightly faster (72% stop moved to 62%); the bug now visibly turns and walks back"
+    },
+    {
+      "tag": "concept-prism",
+      "file": "physics/waves-optics/prism-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Reduced-motion still frame collapses the dispersion fan into a single horizontal beam",
+      "change": "Added `transform: rotate(var(--a));` to .pr-ray and .prc-ray base rules (before the animation line).",
+      "verification": "No ISSUES before or after. reduced-000 rows 3/4 now show a fan (ink 0.1221->0.1668 v1, 0.1336->0.1783 v2). Running frames normal-000 rows 3/4 unchanged (same ink values).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-yoyo",
+      "file": "physics/mechanics/yoyo-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "SLEEPER label sits on top of the yo-yo disc and the disc is clipped by the stage at the bottom",
+      "change": "Shortened the v2 drop: yyc-carrier 20% and 60% translateY 62px -> 46px (lines 265-266) and .yyc-string height 62px -> 46px (line 234) so the string still meets the disc.",
+      "verification": "No ISSUES before or after. normal-000 row 2 frame 2: disc now fully inside the stage, label sits below it; v1 row unchanged (same ink). Label is close under the disc but does not overprint it.",
+      "sideEffects": "v2 yo-yo travels 16px less far"
+    },
+    {
+      "tag": "concept-weathervane",
+      "file": "earth-sciences/meteorology-atmosphere/weathervane-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "Heading readout (SW/NE/W/N) does not match where the arrow points",
+      "change": "Chose the conservative option (change text, not geometry): wp readout now `NE` base, wv-read keyframes 0% NE, 22% SE, 50% N, 82% E (were 0 SW, 28 NE, 56 W, 88 N), matching the arrow bearing at each stop (rotate 0deg = east).",
+      "verification": "No ISSUES. normal-000 row 5: frame 1 arrow NE label NE, frame 2 SE/SE, frame 3 N/N, frame 4 E/E.",
+      "sideEffects": "readout switch times moved to line up with the swings; the arrow still sweeps through intermediate bearings while a label holds. In-keyframe comments (NE/W/N) are now stale, left as is."
+    },
+    {
+      "tag": "concept-swan",
+      "file": "life-sciences/birds/swan-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 .sw-drop animation uses keyframes that only exist in the v1 string",
+      "change": "Added @keyframes sw-drop (translateY 0->18px, opacity 1->0) to the end of the v2 CSS string.",
+      "verification": "Before: ISSUES animation-missing-keyframes: sw-drop (v2, 6 animations). After: issue gone, v2 reports 7 running animations; the dot now falls and fades.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-bunsen",
+      "file": "chemistry/laboratory-chemistry/bunsen-concept.js",
+      "versions": [
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "v3 (default) flame is invisible when animations are off",
+      "change": "Added base background and box-shadow (0% keyframe values) to .bnc-flame-outer, and base background only to .bnc-flame-inner (a base box-shadow there would have changed the running animation because bnc-inner only sets box-shadow at 50%).",
+      "verification": "No ISSUES. reduced-001 row 4: orange flame visible (ink 0.0549->0.1256). Running normal-001 row 4 ink identical to before.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-woodpecker",
+      "file": "life-sciences/birds/woodpecker-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "v1 bill points away from the trunk",
+      "change": ".wp-bill: left 10px -> -8px, clip-path mirrored to polygon(100% 0, 0 40%, 0 60%, 100% 100%).",
+      "verification": "normal-001 row 7: bill now points left at the trunk in all frames. The pre-existing ISSUES line (wp-hammer + wp-burst both animate transform on .wp-head) is unchanged before and after; it is not part of this finding and I did not touch it.",
+      "sideEffects": "bill tip now overlaps the trunk edge slightly"
+    },
+    {
+      "tag": "concept-billiards",
+      "file": "arts-culture/games-sport/billiards-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Scattered balls come to rest on and beyond the right cushion, outside the table and tile",
+      "change": "--sx/--sy: r1 22,-22 -> 16,-20; r2 26,-8 -> 16,-8; r3 28,12 -> 16,12; r4 14,-26 -> 4,-16; r5 16,24 -> 4,14 (lines 59-63 and 220-224). Sink keyframes bl-sink and blc-sink: 60% translate(14px,14px) -> (6px,24px), 66% (18px,18px) -> (8px,32px) so r6 drops into the bottom-right pocket centre (about 105,73). Pocket centre computed from CSS, not measured.",
+      "verification": "No ISSUES. normal-001 rows 5/6 frames 3-4: all scattered balls rest inside the felt, clear of pockets and rail. r6 sink end only visible mid-fade; justified from arithmetic.",
+      "sideEffects": "scatter is tighter than the original design"
+    },
+    {
+      "tag": "concept-loom",
+      "file": "arts-culture/textiles-craft/loom-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Weft keyframes leave `left` unset at 50%, so the full-width weft slides out of the frame",
+      "change": "Added `left: 12px;` to the 50% stop of lm-weft (line 85) and lmc-weft (line 234); 100% already had left: 12px.",
+      "verification": "No ISSUES. normal-002 rows 1/2: weft stays inside the frame in all four frames. Wrap 76px->0 width jump at 100% is pre-existing and not part of this finding.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-cash-register",
+      "file": "engineering-technology/transport-commerce/cash-register-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 body recoil animation has no keyframes",
+      "change": "Added @keyframes cr-body-punch (copy of v1 block) to the v2 string at lines 251-255, just before .cr-body.",
+      "verification": "Before: no ISSUES line was printed for it by the tool (it flags only same-property/css junk). In the source, v2 declared cr-body-punch with no definition; now defined. Recoil sits at 20-34% of 2.4s so it is not on the 7/31/55/79% frames; normal-001 row 1 unchanged otherwise, no new issues. Justified from keyframe arithmetic.",
+      "sideEffects": "v2 display panel now hops up 4px with a 1.5deg tilt each cycle (intended)."
+    },
+    {
+      "tag": "concept-jackbox",
+      "file": "arts-culture/toys-kinetics/jackbox-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "v1 jack is not clipped, so the clown face shows on the closed box",
+      "change": "v1 only: added overflow: hidden to .jb-jack (line 80); moved .jb-spring top 8px->26px (line 101), .jb-head top -4px->9px (line 112), .jb-hat top -10px->3px (line 153), mirroring v2's offsets so the head/hat stay inside the clipped jack.",
+      "verification": "Before normal-001 row 3 tiles 1,2,4 showed a face on the closed box; after, those tiles show only the closed box, and tile 3 (lid open) shows the head, hat and spring popping out. reduced-001 row 3 ink went to a face-free box. v2/v3 rows unchanged.",
+      "sideEffects": "Hat is offset 6px below head top as in the original relation; head now appears as the jack rises rather than from the start."
+    },
+    {
+      "tag": "concept-slinky",
+      "file": "physics/mechanics/slinky-concept.js",
+      "versions": [
+        "v2",
+        "v3"
+      ],
+      "status": "needs-owner-decision",
+      "finding": "v2/v3 staircase conveyor does not match the stair geometry; slinky floats above the steps and is clipped at the top",
+      "change": "No change.",
+      "verification": "Confirmed from source and normal-001 rows 7-8: stair pitch 42.6x20.1px (percent clip-path) vs conveyor/flip 28x18px, rings float ~55px above the treads and the top ring is cut off at the frame top. A correct fix needs more than a pitch change: the motion model is also inconsistent (rings move 28x18 while stairs convey the opposite 28x18, so relative travel is two steps per cycle), the texture gradient has a 28px vertical period vs 18px step, and shadow/coil/stairs positions would all need to be re-laid out for both versions. That is a redesign; not attempted.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-caterpillar",
+      "file": "life-sciences/terrestrial-ecology/caterpillar-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "v1 feeler loses its crawl translation; eye and feeler do not ride the head hump",
+      "change": "v1 only: moved .ct-eye and .ct-feeler markup inside .ct-seg.head (v1 markup, as v2) and replaced their CSS with the v2 rules (right/top offsets inside head, no ct-crawl, no z-index), feeler keeps only ct-feeler (lines ~111-135).",
+      "verification": "Before: ISSUES same-property-animation-conflict div.ct-feeler (ct-crawl + ct-feeler); after: line gone (v1 now 11 animations, was 13). normal-001 row 11: eye and feeler now travel with the head across all four tiles. v2/v3 rows unchanged.",
+      "sideEffects": "Eye/feeler position is now identical to v2's relative to the head."
+    },
+    {
+      "tag": "concept-mantis",
+      "file": "life-sciences/terrestrial-ecology/mantis-concept.js",
+      "versions": [
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "v3 forearms use the v2 class name, so they are unstyled and invisible",
+      "change": "Changed both v3 markup lines (828-829) from mt-forearm to mtc-forearm.",
+      "verification": "v3 animations 8 -> 10. normal-002 row 4: spiked yellow/green forearms are now visible and swing with the strike in all tiles (they were absent before).",
+      "sideEffects": "v3 mantis now shows forearms (intended)."
+    },
+    {
+      "tag": "concept-music-box",
+      "file": "arts-culture/music-instruments/music-box-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 is completely static (keyframes missing)",
+      "change": "Added copies of mb-lid-rock, mb-glint, mb-cyl, mb-pluck, mb-key, mb-note to the end of the v2 string (after .mb-note.n3). Lid keyframes use skewX(-16deg) (v2's skew) with v1's rock angles and no scaleY, since v2's lid has no scaleY.",
+      "verification": "Before: v2 had 0 animations by the tool's account of keyframes; after: 12 running animations. normal-000 row 6: lid rocks, teeth pluck, key turns, notes rise across tiles. v1/v3 unchanged.",
+      "sideEffects": "v2 is no longer static; this is the intended look."
+    },
+    {
+      "tag": "concept-saussure-hygrometer",
+      "file": "earth-sciences/meteorology-atmosphere/saussure-hygrometer-concept.js",
+      "versions": [
+        "default"
+      ],
+      "status": "fixed",
+      "finding": "Hair strand never stretches (y2 keyframes dropped)",
+      "change": "Replaced y2 keyframes with transform: scaleY(0.9677) -> scaleY(1.0645) (= y2 44 -> 47 on the 14..45 line), kept the stroke colour change; added transform-box: fill-box and transform-origin: 50% 0% to .sh-hair-strand.",
+      "verification": "Before: ISSUES css-junk y2: 44px / y2: 47px (twice); after: none. Stretch is 3px so only barely visible at tile size (normal-002 row 6); justified from the arithmetic.",
+      "sideEffects": "none. Note (not changed): the line has no stroke attribute, so with animation off (reduced motion) it is invisible; outside this finding."
+    },
+    {
+      "tag": "concept-torricelli-barometer",
+      "file": "earth-sciences/meteorology-atmosphere/torricelli-barometer-concept.js",
+      "versions": [
+        "default"
+      ],
+      "status": "fixed",
+      "finding": "Arrowhead missing: marker-end url(#tb-arrow) with no marker",
+      "change": "Removed the dangling marker-end attribute from the first pressure-vector line (line ~115) instead of adding a marker. Both vectors already draw their arrowheads as explicit chevron paths, so a marker would double the head on one arrow only.",
+      "verification": "Before: ISSUES dangling-id-reference tb-arrow; after: none. normal-002 row 5 looks identical to before.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-time-dilation",
+      "file": "physics/relativity/time-dilation-concept.js",
+      "versions": [
+        "default"
+      ],
+      "status": "fixed",
+      "finding": "Arrowhead missing: marker-end url(#arrow) with no marker",
+      "change": "Added <defs><marker id=\"arrow\"> with a #00e5ff triangle at the start of the SVG (lines ~109-113).",
+      "verification": "Before: ISSUES dangling-id-reference arrow; after: none. normal-002 row 7: velocity line now ends in a cyan arrowhead.",
+      "sideEffects": "Arrowhead appears on the v line (intended)."
+    },
+    {
+      "tag": "concept-eclipse",
+      "file": "astronomy-space/astronomy-astrometry/eclipse-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "not-a-defect",
+      "finding": "Two animations on corona both write transform (spin + pulse)",
+      "change": "No change.",
+      "verification": "Confirmed the conflict exists (pulse wins, spin is cancelled), but the corona is a circular radial-gradient with a symmetric circular box-shadow, so rotating it is visually identical to not rotating; only the pulse is perceivable and it runs. The tool's ISSUES line remains by design.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-beaker",
+      "file": "chemistry/laboratory-chemistry/beaker-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Two animations on flame both write transform (flame + flick)",
+      "change": "Changed bk-flick and bkc-flick keyframes to use the individual 'scale' property (scale: 1 1 -> 0.85 1) instead of transform, so they compose with the flame's transform scaleY breathing (lines ~160-163, ~348-351).",
+      "verification": "Before: flicker overrode the scaleY(0.7..1.2) breathing; after: ISSUES line gone for both. normal-000 rows 8-9: flame height now varies across tiles. Flicker look unchanged.",
+      "sideEffects": "Flames now also breathe in height as keyframed."
+    },
+    {
+      "tag": "concept-golf",
+      "file": "arts-culture/games-sport/golf-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "not-a-defect",
+      "finding": "Two animations on ball both write opacity (roll + ballvis)",
+      "change": "No change.",
+      "verification": "ballvis (listed later) wins; roll's opacity track (1 until 70%, 0 from 74% to the end) is covered by ballvis which fades in at 0-6%, stays visible to 73% and hides 75-92%, with a re-appear at 96-100% at the tee. The visible result is the deliberate ballvis behaviour; normal-000 rows 10-11 show the ball rolling and vanishing into the hole as intended.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-grasshopper",
+      "file": "life-sciences/terrestrial-ecology/grasshopper-concept.js",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "status": "not-a-defect",
+      "finding": "Two animations on hopper both write opacity (leap + vis)",
+      "change": "No change.",
+      "verification": "leap's only opacity declaration is '92%,100% { opacity: 1 }', which equals the default; vis (later) controls fade-out at 56-60% and fade-in at 88-92%, hiding the return trip. Sheet normal-001 rows 9-10 tile 3 shows the hopper hidden during reset, as intended.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-hex",
+      "file": "mathematics/geometry-patterns/hex-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "v1: hex-v1-spin and hex-v1-zoom both write transform",
+      "change": "Changed hex-v1-spin keyframes to use the individual 'rotate' property (rotate: 0deg -> 360deg) so it composes with the zoom's scale (lines 20-23).",
+      "verification": "Before: dot field only zoomed in place; after: normal-000 row 1 shows the dot grid at different rotation angles per tile along with the zoom. Tool reports no ISSUES for hex either time (it did not flag it). v2 unchanged.",
+      "sideEffects": "v1 dot field now also rotates, as the 6s spin keyframes intend."
+    },
+    {
+      "tag": "concept-mantis",
+      "file": "life-sciences/terrestrial-ecology/mantis-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "Stray } in the v2 stylesheet",
+      "change": "Changed line 501 '  } }' to '  }' (end of mt-fly keyframes).",
+      "verification": "Before: ISSUES css-junk [top]: } (both modes); after: none. v2 row (normal-002 row 3) unchanged visually.",
+      "sideEffects": "none"
+    }
+  ]
+}

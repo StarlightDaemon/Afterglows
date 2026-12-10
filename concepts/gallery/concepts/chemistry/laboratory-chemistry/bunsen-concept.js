@@ -405,6 +405,8 @@ const bunsenStyles = {
     margin-left: -12px;
     border-radius: 50% 50% 50% 50% / 74% 74% 26% 26%;
     filter: blur(0.5px);
+    background: radial-gradient(ellipse at 50% 85%, #fff2a8, #ff9911 50%, rgba(230, 60, 0, 0.4) 80%, transparent);
+    box-shadow: 0 0 16px rgba(255, 140, 0, 0.6);
     transform-origin: 50% 100%;
     animation: bnc-outer 6s ease-in-out infinite, bnc-flicker 0.18s steps(2) infinite;
   }
@@ -449,6 +451,7 @@ const bunsenStyles = {
     height: 20px;
     margin-left: -4px;
     border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
+    background: radial-gradient(ellipse at 50% 80%, #ffffff, rgba(255, 200, 50, 0.6) 60%, transparent);
     transform-origin: 50% 100%;
     animation: bnc-inner 6s ease-in-out infinite, bnc-flicker 0.15s steps(2) infinite;
   }

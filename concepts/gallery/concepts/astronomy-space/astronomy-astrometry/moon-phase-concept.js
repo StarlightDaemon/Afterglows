@@ -48,6 +48,7 @@ const moonPhaseStyles = `
     position: absolute;
     top: -4px;
     left: -4px;
+    transform: translateX(40px);
     width: 76px;
     height: 76px;
     border-radius: 50%;
@@ -127,6 +128,7 @@ const moonPhaseStyles = `
     position: absolute;
     top: -4px;
     left: -4px;
+    transform: translateX(40px);
     width: 76px;
     height: 76px;
     border-radius: 50%;

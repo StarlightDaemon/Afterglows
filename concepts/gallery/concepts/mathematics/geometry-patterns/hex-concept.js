@@ -18,8 +18,8 @@ const hexStyles = `
   }
 
   @keyframes hex-v1-spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% { rotate: 0deg; }
+    100% { rotate: 360deg; }
   }
 
   @keyframes hex-v1-zoom {

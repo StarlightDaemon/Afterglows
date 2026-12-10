@@ -108,30 +108,29 @@ const caterpillarStyles = {
     50% { transform: translateY(-5px) scale(1.05, 0.95); }
   }
 
-  /* Eye on the head. */
+  /* Eye and feelers live inside the head segment so they ride the crawl
+     and the hump with it. */
   .ct-eye {
     position: absolute;
-    left: 50px;
-    bottom: 10px;
+    right: 2.5px;
+    top: 4px;
     width: 2.5px;
     height: 2.5px;
     border-radius: 50%;
     background: #041a0a;
-    animation: ct-crawl 6s ease-in-out infinite;
-    z-index: 2;
   }
 
   /* Little antennae/feelers on the head. */
   .ct-feeler {
     position: absolute;
-    left: 52px;
-    bottom: 14px;
+    right: -2px;
+    top: -4px;
     width: 4px;
     height: 4px;
     border-top: 1.5px solid rgba(140, 255, 170, 0.8);
     border-right: 1.5px solid rgba(140, 255, 170, 0.8);
-    animation: ct-crawl 6s ease-in-out infinite, ct-feeler 0.5s ease-in-out infinite;
-    z-index: 2;
+    transform-origin: 0 100%;
+    animation: ct-feeler 0.5s ease-in-out infinite;
   }
 
   @keyframes ct-feeler {
@@ -504,10 +503,11 @@ const caterpillarMarkup = {
           <div class="ct-seg s3"></div>
           <div class="ct-seg s4"></div>
           <div class="ct-seg s5"></div>
-          <div class="ct-seg head"></div>
+          <div class="ct-seg head">
+            <div class="ct-eye"></div>
+            <div class="ct-feeler"></div>
+          </div>
         </div>
-        <div class="ct-eye"></div>
-        <div class="ct-feeler"></div>
       </div>
     `,
   v2: `

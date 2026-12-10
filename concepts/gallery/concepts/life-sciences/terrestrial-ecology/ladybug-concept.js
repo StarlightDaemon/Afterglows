@@ -271,11 +271,14 @@ const ladybugStyles = {
   }
 
   @keyframes lb-walk {
-    0% { transform: translate(0, 6px) rotate(8deg); }
-    18% { transform: translate(18px, 0) rotate(4deg); }
-    34%, 52% { transform: translate(32px, -2px) rotate(0deg); }
-    72% { transform: translate(50px, 2px) rotate(-6deg); }
-    100% { transform: translate(64px, 8px) rotate(-10deg); }
+    0% { transform: translate(0, 6px) scaleX(1) rotate(8deg); }
+    18% { transform: translate(18px, 0) scaleX(1) rotate(4deg); }
+    34%, 52% { transform: translate(32px, -2px) scaleX(1) rotate(0deg); }
+    62% { transform: translate(50px, 2px) scaleX(1) rotate(-6deg); }
+    68% { transform: translate(64px, 8px) scaleX(1) rotate(-10deg); }
+    70% { transform: translate(64px, 8px) scaleX(-1) rotate(-10deg); }
+    96% { transform: translate(0, 6px) scaleX(-1) rotate(8deg); }
+    100% { transform: translate(0, 6px) scaleX(1) rotate(8deg); }
   }
 
   .lb-wobble {
@@ -497,11 +500,14 @@ const ladybugStyles = {
   }
 
   @keyframes lbc-walk {
-    0% { transform: translate(0, 6px) rotate(8deg); }
-    18% { transform: translate(18px, 0) rotate(4deg); }
-    34%, 52% { transform: translate(32px, -2px) rotate(0deg); }
-    72% { transform: translate(50px, 2px) rotate(-6deg); }
-    100% { transform: translate(64px, 8px) rotate(-10deg); }
+    0% { transform: translate(0, 6px) scaleX(1) rotate(8deg); }
+    18% { transform: translate(18px, 0) scaleX(1) rotate(4deg); }
+    34%, 52% { transform: translate(32px, -2px) scaleX(1) rotate(0deg); }
+    62% { transform: translate(50px, 2px) scaleX(1) rotate(-6deg); }
+    68% { transform: translate(64px, 8px) scaleX(1) rotate(-10deg); }
+    70% { transform: translate(64px, 8px) scaleX(-1) rotate(-10deg); }
+    96% { transform: translate(0, 6px) scaleX(-1) rotate(8deg); }
+    100% { transform: translate(0, 6px) scaleX(1) rotate(8deg); }
   }
 
   .lbc-wobble {

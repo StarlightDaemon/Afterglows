@@ -107,6 +107,11 @@ class PhysicsTimeDilation extends HTMLElement {
       <style>${timeDilationStyles}</style>
       <div class="canvas-box">
         <svg class="clock-svg" viewBox="0 0 130 130">
+          <defs>
+            <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 0 L 6 3 L 0 6 z" fill="#00e5ff" />
+            </marker>
+          </defs>
           <!-- Mirrors -->
           <rect x="15" y="24" width="20" height="4" rx="1" class="mirror" />
           <rect x="15" y="92" width="20" height="4" rx="1" class="mirror" />

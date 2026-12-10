@@ -248,6 +248,12 @@ const cashRegisterStyles = {
     60%, 100% { opacity: 0; }
   }
 
+  @keyframes cr-body-punch {
+    0%, 20% { transform: translateY(0); }
+    26% { transform: translateY(-4px) rotate(-1.5deg); }
+    34% { transform: translateY(0); }
+  }
+
   /* Body: keypad panel, sloped face. */
   .cr-body {
     position: absolute;

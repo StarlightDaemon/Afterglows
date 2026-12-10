@@ -1,0 +1,415 @@
+{
+  "loop": "LOOP-012",
+  "authorization": "Owner instruction of 2026-12-10 after the 2026-12-09 animation audit: fix the found bugs first.",
+  "note": "Each entry records an audit fix to a concept source whose hash is pinned by an earlier snapshot. pins maps every pinned hash of the previous source (whole file, and the form with visual-standard blocks removed) to the hash the live file must now have. The previous source is kept in previous/. Change a file again and the pin tests fail until this ledger is regenerated.",
+  "revisions": [
+    {
+      "tag": "concept-billiards",
+      "module": "concepts/gallery/concepts/arts-culture/games-sport/billiards-concept.js",
+      "previousSource": "previous/concept-billiards.js",
+      "previousSha256": "ba3d026e65ef3a2723b1eac7b9c31ee0b96babfd6dbb9ac5daebae501d7801f5",
+      "currentSha256": "0cad653be4684af148e9e9bf56985e9f5fe3179f29d10b1426790872f1fd817a",
+      "pins": {
+        "ba3d026e65ef3a2723b1eac7b9c31ee0b96babfd6dbb9ac5daebae501d7801f5": "0cad653be4684af148e9e9bf56985e9f5fe3179f29d10b1426790872f1fd817a"
+      },
+      "change": "v1,v2: Scattered balls come to rest on and beyond the right cushion, outside the table and tile. Fix: --sx/--sy: r1 22,-22 -> 16,-20; r2 26,-8 -> 16,-8; r3 28,12 -> 16,12; r4 14,-26 -> 4,-16; r5 16,24 -> 4,14 (lines 59-63 and 220-224). Sink keyframes bl-sink and blc-sink: 60% translate(14px,14px) -> (6px,24px), 66% (18px,18px) -> (8px,32px) so r6 drops into the bottom-right pocket centre (about 105,73). Pocket centre computed from CSS, not measured."
+    },
+    {
+      "tag": "concept-music-box",
+      "module": "concepts/gallery/concepts/arts-culture/music-instruments/music-box-concept.js",
+      "previousSource": "previous/concept-music-box.js",
+      "previousSha256": "7383ea06e83282b05d3bd2af6586bf18f9afb69a7488de9de00a7752903ec8a8",
+      "currentSha256": "3901c6423079b0d3246ced00f77943650ab5f096febeb0750afb09ac26429e08",
+      "pins": {
+        "7383ea06e83282b05d3bd2af6586bf18f9afb69a7488de9de00a7752903ec8a8": "3901c6423079b0d3246ced00f77943650ab5f096febeb0750afb09ac26429e08"
+      },
+      "change": "v2: v2 is completely static (keyframes missing). Fix: Added copies of mb-lid-rock, mb-glint, mb-cyl, mb-pluck, mb-key, mb-note to the end of the v2 string (after .mb-note.n3). Lid keyframes use skewX(-16deg) (v2's skew) with v1's rock angles and no scaleY, since v2's lid has no scaleY."
+    },
+    {
+      "tag": "concept-polaroid",
+      "module": "concepts/gallery/concepts/arts-culture/optical-media/polaroid-concept.js",
+      "previousSource": "previous/concept-polaroid.js",
+      "previousSha256": "2ea3cc81e38c6cbbb86f4b80a73a1346b514bba084e03c17dcbb2a700bbed32d",
+      "currentSha256": "73c02410a3d0a74b64b3a05c5908a5ad33d22e2b0d4a0e506289ea1338525611",
+      "pins": {
+        "2ea3cc81e38c6cbbb86f4b80a73a1346b514bba084e03c17dcbb2a700bbed32d": "73c02410a3d0a74b64b3a05c5908a5ad33d22e2b0d4a0e506289ea1338525611"
+      },
+      "change": "v1: Ejected print is visible above the slot and clipped by the tile top. Fix: Added .pol-clip (absolute, inset 16px 0 0 0, overflow hidden) wrapping .pol-wobble in v1 markup (extra div, lines ~307 and ~323); .pol-wobble inset changed from 0 to -16px 0 0 0 so its geometry/rotation centre is unchanged. The print is now only visible below the slot, emerging from it. Animation keyframes unchanged (the start offset still begins above the slot but is hidden)."
+    },
+    {
+      "tag": "concept-loom",
+      "module": "concepts/gallery/concepts/arts-culture/textiles-craft/loom-concept.js",
+      "previousSource": "previous/concept-loom.js",
+      "previousSha256": "d4032197ec3eb334b6c125891c90bcbf85e426f18c1c4057b6222f970c0c8b3d",
+      "currentSha256": "209118e3df079d41a20111a74a14c3e37b6fab47a155c2fe7d58dbd5cc51ec65",
+      "pins": {
+        "d4032197ec3eb334b6c125891c90bcbf85e426f18c1c4057b6222f970c0c8b3d": "209118e3df079d41a20111a74a14c3e37b6fab47a155c2fe7d58dbd5cc51ec65"
+      },
+      "change": "v1,v2: Weft keyframes leave `left` unset at 50%, so the full-width weft slides out of the frame. Fix: Added `left: 12px;` to the 50% stop of lm-weft (line 85) and lmc-weft (line 234); 100% already had left: 12px."
+    },
+    {
+      "tag": "concept-jackbox",
+      "module": "concepts/gallery/concepts/arts-culture/toys-kinetics/jackbox-concept.js",
+      "previousSource": "previous/concept-jackbox.js",
+      "previousSha256": "3035692a0bfed662837191c7cb55c74784505aab66537ad289bb33a0d53b9063",
+      "currentSha256": "4ebdbf4513d2e02d2245edb5614a9c5bd44582e384d471ef0f6feff35b179d2e",
+      "pins": {
+        "3035692a0bfed662837191c7cb55c74784505aab66537ad289bb33a0d53b9063": "4ebdbf4513d2e02d2245edb5614a9c5bd44582e384d471ef0f6feff35b179d2e"
+      },
+      "change": "v1: v1 jack is not clipped, so the clown face shows on the closed box. Fix: v1 only: added overflow: hidden to .jb-jack (line 80); moved .jb-spring top 8px->26px (line 101), .jb-head top -4px->9px (line 112), .jb-hat top -10px->3px (line 153), mirroring v2's offsets so the head/hat stay inside the clipped jack."
+    },
+    {
+      "tag": "concept-asteroid",
+      "module": "concepts/gallery/concepts/astronomy-space/astronomy-astrometry/asteroid-concept.js",
+      "previousSource": "previous/concept-asteroid.js",
+      "previousSha256": "efc44155a26d0f33c2f1d728baedfa82b7b54aa56b5293d93ce2731d69096dad",
+      "currentSha256": "bc15848cc0434e75a1e2053dc2d055d8d772b0284d77a1a4ac7b548eff30de08",
+      "pins": {
+        "efc44155a26d0f33c2f1d728baedfa82b7b54aa56b5293d93ce2731d69096dad": "bc15848cc0434e75a1e2053dc2d055d8d772b0284d77a1a4ac7b548eff30de08"
+      },
+      "change": "v1,v2: Big rock ends its drift inside the tile and vanishes at the loop wrap. Fix: Lines 136 and 299: end keyframe of ast-drift-big / astc-drift-big changed from translate(96px,104px) to translate(140px,140px), so the rock ends fully past the 104px stage (position 110,110). Start unchanged. | v1,v2: Reduced-motion frame stacks the rocks at the top-left corner. Fix: Added a resting `transform: translate(...)` to each carrier rule (v1 lines 58,76,96,115; v2 lines 216,235,256,276): big (67,66), mid (46,41), small (50,59), pebble (53,42), i.e. the midpoint of each drift. Keyframes override it while running."
+    },
+    {
+      "tag": "concept-comet",
+      "module": "concepts/gallery/concepts/astronomy-space/astronomy-astrometry/comet-concept.js",
+      "previousSource": "previous/concept-comet.js",
+      "previousSha256": "6d896c63d88e2fe7cb2caa4974040849bbf8b033b1a54d57b4677e8460307867",
+      "currentSha256": "27ab461d6acb5d721ec7eb839eba004fd27e125ed27d031a92e9e2481b1d105e",
+      "pins": {
+        "6d896c63d88e2fe7cb2caa4974040849bbf8b033b1a54d57b4677e8460307867": "27ab461d6acb5d721ec7eb839eba004fd27e125ed27d031a92e9e2481b1d105e"
+      },
+      "change": "v1,v2: Reduced-motion frame parks the comet in the top-left corner with its tail off-tile. Fix: Added `transform: translate(46px, 44px);` to .comet-body and .cmc-body base rules (the 45% keyframe position)."
+    },
+    {
+      "tag": "concept-moon-phase",
+      "module": "concepts/gallery/concepts/astronomy-space/astronomy-astrometry/moon-phase-concept.js",
+      "previousSource": "previous/concept-moon-phase.js",
+      "previousSha256": "be864d9ccf9a340132010626dc10c7fc8e1691a7848a90dc0753d9cfa1f714ac",
+      "currentSha256": "aeb15c6695999dba8868b9b7c99fb46bd85455f364ac9040a7ea1fb64b91583c",
+      "pins": {
+        "be864d9ccf9a340132010626dc10c7fc8e1691a7848a90dc0753d9cfa1f714ac": "aeb15c6695999dba8868b9b7c99fb46bd85455f364ac9040a7ea1fb64b91583c"
+      },
+      "change": "v1,v2: Reduced-motion frame shows a black disc instead of the moon. Fix: Added `transform: translateX(40px);` to .moon-shadow and .mpc-shadow base rules (keyframes still override)."
+    },
+    {
+      "tag": "concept-beaker",
+      "module": "concepts/gallery/concepts/chemistry/laboratory-chemistry/beaker-concept.js",
+      "previousSource": "previous/concept-beaker.js",
+      "previousSha256": "1f21b82ec747889436ce6097cb1b0eea85cebd877ea3ac423002a6c879b4f8f3",
+      "currentSha256": "4d205fda12a77d6084f0d4d2b982ec56f8a8e7846e5e0aa3a26242c23ce893b4",
+      "pins": {
+        "1f21b82ec747889436ce6097cb1b0eea85cebd877ea3ac423002a6c879b4f8f3": "4d205fda12a77d6084f0d4d2b982ec56f8a8e7846e5e0aa3a26242c23ce893b4"
+      },
+      "change": "v1,v2: Two animations on flame both write transform (flame + flick). Fix: Changed bk-flick and bkc-flick keyframes to use the individual 'scale' property (scale: 1 1 -> 0.85 1) instead of transform, so they compose with the flame's transform scaleY breathing (lines ~160-163, ~348-351)."
+    },
+    {
+      "tag": "concept-bunsen",
+      "module": "concepts/gallery/concepts/chemistry/laboratory-chemistry/bunsen-concept.js",
+      "previousSource": "previous/concept-bunsen.js",
+      "previousSha256": "73b21f8031cd9397edb2875c98de55541cce705493d5ddb0950d7fa5278b279b",
+      "currentSha256": "c596c695e527f8849ced8c9dcbac70f1fcd277463181617e81ca333bf2870d51",
+      "pins": {
+        "73b21f8031cd9397edb2875c98de55541cce705493d5ddb0950d7fa5278b279b": "c596c695e527f8849ced8c9dcbac70f1fcd277463181617e81ca333bf2870d51"
+      },
+      "change": "v3: v3 (default) flame is invisible when animations are off. Fix: Added base background and box-shadow (0% keyframe values) to .bnc-flame-outer, and base background only to .bnc-flame-inner (a base box-shadow there would have changed the running animation because bnc-inner only sets box-shadow at 50%)."
+    },
+    {
+      "tag": "concept-saussure-hygrometer",
+      "module": "concepts/gallery/concepts/earth-sciences/meteorology-atmosphere/saussure-hygrometer-concept.js",
+      "previousSource": "previous/concept-saussure-hygrometer.js",
+      "previousSha256": "4de5f0259c3350fe1c5465f5749d79a0c9474839e7dc939e86144456ac91bb84",
+      "currentSha256": "d664f124033c8b9952ec2acec1d3233695b7eef4151374a37166b7ac6927d947",
+      "pins": {
+        "4de5f0259c3350fe1c5465f5749d79a0c9474839e7dc939e86144456ac91bb84": "d664f124033c8b9952ec2acec1d3233695b7eef4151374a37166b7ac6927d947"
+      },
+      "change": "default: Hair strand never stretches (y2 keyframes dropped). Fix: Replaced y2 keyframes with transform: scaleY(0.9677) -> scaleY(1.0645) (= y2 44 -> 47 on the 14..45 line), kept the stroke colour change; added transform-box: fill-box and transform-origin: 50% 0% to .sh-hair-strand."
+    },
+    {
+      "tag": "concept-torricelli-barometer",
+      "module": "concepts/gallery/concepts/earth-sciences/meteorology-atmosphere/torricelli-barometer-concept.js",
+      "previousSource": "previous/concept-torricelli-barometer.js",
+      "previousSha256": "7b4e4837584e5eae92c5d5bf5296d36cdd986c832da34b395d68a3e03b62eb47",
+      "currentSha256": "8def7f454096e3985edd7d68212dbe3aa8f29a5acef528dc1b73626917c0c952",
+      "pins": {
+        "7b4e4837584e5eae92c5d5bf5296d36cdd986c832da34b395d68a3e03b62eb47": "8def7f454096e3985edd7d68212dbe3aa8f29a5acef528dc1b73626917c0c952",
+        "f941b8250fb48becfb4a766e7e12258ccbf51bdbc9aedbf1a3d390ca7e064d05": "894eede3f417007946fe7c5c1e06a2c26340d38fab272aea844e94811517b4ed"
+      },
+      "change": "default: Arrowhead missing: marker-end url(#tb-arrow) with no marker. Fix: Removed the dangling marker-end attribute from the first pressure-vector line (line ~115) instead of adding a marker. Both vectors already draw their arrowheads as explicit chevron paths, so a marker would double the head on one arrow only."
+    },
+    {
+      "tag": "concept-weathervane",
+      "module": "concepts/gallery/concepts/earth-sciences/meteorology-atmosphere/weathervane-concept.js",
+      "previousSource": "previous/concept-weathervane.js",
+      "previousSha256": "64556558fdd0bc36fd2cd82d812305018ea8b5fc8ca963c6c6538d54a9c15655",
+      "currentSha256": "c6b60e203ce940ad0d454a6d778bff7d5d42cfbe62d3e2a8fdf97a0549eca8e4",
+      "pins": {
+        "64556558fdd0bc36fd2cd82d812305018ea8b5fc8ca963c6c6538d54a9c15655": "c6b60e203ce940ad0d454a6d778bff7d5d42cfbe62d3e2a8fdf97a0549eca8e4"
+      },
+      "change": "v1: Heading readout (SW/NE/W/N) does not match where the arrow points. Fix: Chose the conservative option (change text, not geometry): wp readout now `NE` base, wv-read keyframes 0% NE, 22% SE, 50% N, 82% E (were 0 SW, 28 NE, 56 W, 88 N), matching the arrow bearing at each stop (rotate 0deg = east)."
+    },
+    {
+      "tag": "concept-tape-reels",
+      "module": "concepts/gallery/concepts/engineering-technology/telecommunications/tape-reels-concept.js",
+      "previousSource": "previous/concept-tape-reels.js",
+      "previousSha256": "9217921e8a085b7c4c111442bff1d7903d566ef01c630d509b1aa82d5b0d7210",
+      "currentSha256": "4f2193021a6f6c69e3b38b1c76d825c78631ccb6b96dde4a0b60218d5163ca21",
+      "pins": {
+        "9217921e8a085b7c4c111442bff1d7903d566ef01c630d509b1aa82d5b0d7210": "4f2193021a6f6c69e3b38b1c76d825c78631ccb6b96dde4a0b60218d5163ca21"
+      },
+      "change": "v2: v2 tape window has no overflow:hidden, so the moving stripe layer spills across the cassette. Fix: Added `overflow: hidden;` to the v2 .tape-window rule (line ~188)."
+    },
+    {
+      "tag": "concept-cash-register",
+      "module": "concepts/gallery/concepts/engineering-technology/transport-commerce/cash-register-concept.js",
+      "previousSource": "previous/concept-cash-register.js",
+      "previousSha256": "b6b2cf703d3c8ac08c61261f9fab76aaf4c1453d6f73b860e71e50fff0237c98",
+      "currentSha256": "f2aae01cfbe89376972b609f30932adcb3c0fe6a185709f99a938e74f87c429b",
+      "pins": {
+        "b6b2cf703d3c8ac08c61261f9fab76aaf4c1453d6f73b860e71e50fff0237c98": "f2aae01cfbe89376972b609f30932adcb3c0fe6a185709f99a938e74f87c429b"
+      },
+      "change": "v2: v2 body recoil animation has no keyframes. Fix: Added @keyframes cr-body-punch (copy of v1 block) to the v2 string at lines 251-255, just before .cr-body."
+    },
+    {
+      "tag": "concept-hologram",
+      "module": "concepts/gallery/concepts/imagination-belief/science-fiction/hologram-concept.js",
+      "previousSource": "previous/concept-hologram.js",
+      "previousSha256": "9db4dcfb90e8fc9b09f6b02aacf595ef8fe616e820dc4e98b4bcc0d90efee62d",
+      "currentSha256": "e7e689857444b83c0732287def4108ae369dd76b15e7f7aeb5eb1368605c1f32",
+      "pins": {
+        "9db4dcfb90e8fc9b09f6b02aacf595ef8fe616e820dc4e98b4bcc0d90efee62d": "e7e689857444b83c0732287def4108ae369dd76b15e7f7aeb5eb1368605c1f32"
+      },
+      "change": "v1,v2: Hologram object never bobs: the glitch animation overrides the bob animation. Fix: Lines 139-142 (holo-bob) and 314-317 (holoc-bob): keyframes now animate the independent `translate` property (0 0 to 0 -6px) instead of `transform`, so the glitch's `transform` no longer replaces it. Animation declarations untouched."
+    },
+    {
+      "tag": "concept-spirit-box",
+      "module": "concepts/gallery/concepts/imagination-belief/supernatural-folklore/spirit-box-concept.js",
+      "previousSource": "previous/concept-spirit-box.js",
+      "previousSha256": "3d1947088690149708f4290e406cdead6807be35b7598cd8cf370765316452e3",
+      "currentSha256": "e85e3728add9a049c375c9a6d4fcfae9ddb2ee9928eb71aedd90a437d848bbf4",
+      "pins": {
+        "3d1947088690149708f4290e406cdead6807be35b7598cd8cf370765316452e3": "e85e3728add9a049c375c9a6d4fcfae9ddb2ee9928eb71aedd90a437d848bbf4"
+      },
+      "change": "v2: v2 'H E L L O' text wraps, leaving a lone O. Fix: .sbc-word: letter-spacing 2px changed to 1px (as v1) and `white-space: nowrap` added (lines ~349-351)."
+    },
+    {
+      "tag": "concept-swan",
+      "module": "concepts/gallery/concepts/life-sciences/birds/swan-concept.js",
+      "previousSource": "previous/concept-swan.js",
+      "previousSha256": "db6952e3b0f2e7da0668bddc20afa089e644d34a6212e96e4f55d3202951e2f2",
+      "currentSha256": "5f3c9c41073dd914153546528f8261281b3cf0477081814b39255cae497b2a20",
+      "pins": {
+        "db6952e3b0f2e7da0668bddc20afa089e644d34a6212e96e4f55d3202951e2f2": "5f3c9c41073dd914153546528f8261281b3cf0477081814b39255cae497b2a20"
+      },
+      "change": "v2: v2 .sw-drop animation uses keyframes that only exist in the v1 string. Fix: Added @keyframes sw-drop (translateY 0->18px, opacity 1->0) to the end of the v2 CSS string."
+    },
+    {
+      "tag": "concept-woodpecker",
+      "module": "concepts/gallery/concepts/life-sciences/birds/woodpecker-concept.js",
+      "previousSource": "previous/concept-woodpecker.js",
+      "previousSha256": "b26ae74c2feeba22be2ae35924be66562da83b43c09d75015f2324b8c98b6ce6",
+      "currentSha256": "0300b7066c0bcfc90601cf91b063d22d429196769e935a3180110c6326521f17",
+      "pins": {
+        "b26ae74c2feeba22be2ae35924be66562da83b43c09d75015f2324b8c98b6ce6": "0300b7066c0bcfc90601cf91b063d22d429196769e935a3180110c6326521f17"
+      },
+      "change": "v1: v1 bill points away from the trunk. Fix: .wp-bill: left 10px -> -8px, clip-path mirrored to polygon(100% 0, 0 40%, 0 60%, 100% 100%)."
+    },
+    {
+      "tag": "concept-bio",
+      "module": "concepts/gallery/concepts/life-sciences/cellular-microbiology/bio-concept.js",
+      "previousSource": "previous/concept-bio.js",
+      "previousSha256": "3ddb444969fd13d1e6c6499a888502c6951fb1ced4875aa5a230f12dcc5ce947",
+      "currentSha256": "93c0f74d7898da57e1f3c2f6fab7627ce604f7bcfebd5de3f07e4f6cdaceeaa2",
+      "pins": {
+        "3ddb444969fd13d1e6c6499a888502c6951fb1ced4875aa5a230f12dcc5ce947": "93c0f74d7898da57e1f3c2f6fab7627ce604f7bcfebd5de3f07e4f6cdaceeaa2"
+      },
+      "change": "v2: Wave scroll distance (104px) is not a period of the physical and mental curves. Fix: Added keyframes bio-scroll-physical (-78px) and bio-scroll-mental (-138px); .bio-wave.physical and .mental use them via animation-name; .mental width 276px and its svg viewBox widened to 0 0 276 104 so the full 138px period plus the 104px frame is drawn (path already extends to 276). Emotional keeps bio-scroll (-104px, its period). Durations unchanged."
+    },
+    {
+      "tag": "concept-cell-cluster",
+      "module": "concepts/gallery/concepts/life-sciences/cellular-microbiology/cell-cluster-concept.js",
+      "previousSource": "previous/concept-cell-cluster.js",
+      "previousSha256": "f32e49197c8d15c284858122995578fad0271c91b9b6d08922957bc0ce10cc3f",
+      "currentSha256": "55e8dc21ad40d5c47cea020bff037e669f5f2db7a109d2d55e32622dd6413f7c",
+      "pins": {
+        "f32e49197c8d15c284858122995578fad0271c91b9b6d08922957bc0ce10cc3f": "55e8dc21ad40d5c47cea020bff037e669f5f2db7a109d2d55e32622dd6413f7c"
+      },
+      "change": "v2: v2 neighbour cells use cell-drift-1/cell-drift-3 keyframes that exist only in v1. Fix: Added cell-drift-1 and cell-drift-3 keyframes (copied from v1) at end of the v2 string (lines ~206-215). | v3: v3 (default) neighbour cells reference cell-drift-1/cell-drift-3 keyframes that exist only in v1. Fix: Added the same two keyframes at end of the v3 string."
+    },
+    {
+      "tag": "concept-neuron",
+      "module": "concepts/gallery/concepts/life-sciences/cellular-microbiology/neuron-concept.js",
+      "previousSource": "previous/concept-neuron.js",
+      "previousSha256": "519fa25e7e3bd76a5004fa8bdbaf9f30ef2a7575c54b683840a2e0a101686d88",
+      "currentSha256": "fd0bedd9f52257048e260fae1e57ecee53c9f1b874ca0b73185d08de3d1a8bb3",
+      "pins": {
+        "519fa25e7e3bd76a5004fa8bdbaf9f30ef2a7575c54b683840a2e0a101686d88": "fd0bedd9f52257048e260fae1e57ecee53c9f1b874ca0b73185d08de3d1a8bb3"
+      },
+      "change": "v1,v2: Dendrite rotations are overwritten by the scaleX animation. Fix: Lines 46-50 and 210-214: replaced `transform: rotate(Ndeg)` with the individual `rotate: Ndeg` property on .nr-dend.d1-d5 and .nrc-dend.d1-d5, so the keyframe scaleX no longer replaces it."
+    },
+    {
+      "tag": "concept-pulse",
+      "module": "concepts/gallery/concepts/life-sciences/cellular-microbiology/pulse-concept.js",
+      "previousSource": "previous/concept-pulse.js",
+      "previousSha256": "34457a4237b6f39a20373a057986a5a25c55857693f165fa55690f8c15f52046",
+      "currentSha256": "2ff93a26c913a5e62ead714c07ed861ebd54fc26c660673b41842dd4dc2d302a",
+      "pins": {
+        "34457a4237b6f39a20373a057986a5a25c55857693f165fa55690f8c15f52046": "2ff93a26c913a5e62ead714c07ed861ebd54fc26c660673b41842dd4dc2d302a"
+      },
+      "change": "v2,v1: Whole bar row slides 24px and snaps back every cycle. Fix: Removed the `animation: pulse-stream` line from .pulse-wrap (v2) and .pulse-basic-wrap (v1, same defect, cited in the finding's evidence) and the then-unused @keyframes pulse-stream. Per-bar pulse-wave kept."
+    },
+    {
+      "tag": "concept-caterpillar",
+      "module": "concepts/gallery/concepts/life-sciences/terrestrial-ecology/caterpillar-concept.js",
+      "previousSource": "previous/concept-caterpillar.js",
+      "previousSha256": "7a68d0dbc37b00968724aea1da062cfb9ad34795527a390eda9cafe544fd0014",
+      "currentSha256": "d5d5cdcfb216d028d3909b593b1b471be0568cd6edb1aad4667f2f0a63f1aa05",
+      "pins": {
+        "7a68d0dbc37b00968724aea1da062cfb9ad34795527a390eda9cafe544fd0014": "d5d5cdcfb216d028d3909b593b1b471be0568cd6edb1aad4667f2f0a63f1aa05"
+      },
+      "change": "v1: v1 feeler loses its crawl translation; eye and feeler do not ride the head hump. Fix: v1 only: moved .ct-eye and .ct-feeler markup inside .ct-seg.head (v1 markup, as v2) and replaced their CSS with the v2 rules (right/top offsets inside head, no ct-crawl, no z-index), feeler keeps only ct-feeler (lines ~111-135)."
+    },
+    {
+      "tag": "concept-flytrap",
+      "module": "concepts/gallery/concepts/life-sciences/terrestrial-ecology/flytrap-concept.js",
+      "previousSource": "previous/concept-flytrap.js",
+      "previousSha256": "f516bf176a66018417c245fff9736749a05ef55bd8fc1d65918cbd3f7ad0d35f",
+      "currentSha256": "ecfb9520f05df72c5196dcf7436bd9c6b3483f50863465dd98f82bcb3d43e00d",
+      "pins": {
+        "f516bf176a66018417c245fff9736749a05ef55bd8fc1d65918cbd3f7ad0d35f": "ecfb9520f05df72c5196dcf7436bd9c6b3483f50863465dd98f82bcb3d43e00d"
+      },
+      "change": "v2,v3: Right trap lobe is flipped about its left edge, landing on top of the left lobe. Fix: .vf-lobe.right and .vfc-lobe.right: left 0 -> -22px, transform-origin 0% 100% -> 100% 100% (keyframes untouched)."
+    },
+    {
+      "tag": "concept-ladybug",
+      "module": "concepts/gallery/concepts/life-sciences/terrestrial-ecology/ladybug-concept.js",
+      "previousSource": "previous/concept-ladybug.js",
+      "previousSha256": "45e3a90d3d15244e2de945122a480f9127815afe08b82b1be033e0b83472a658",
+      "currentSha256": "6c05060e8d4f0456f383f3a1d9eadc464dfb86b70d4417b46ee500348ed9fbb1",
+      "pins": {
+        "45e3a90d3d15244e2de945122a480f9127815afe08b82b1be033e0b83472a658": "6c05060e8d4f0456f383f3a1d9eadc464dfb86b70d4417b46ee500348ed9fbb1"
+      },
+      "change": "v2,v3: Walk keyframes do not return: the ladybug teleports 64px back at every wrap. Fix: lb-walk and lbc-walk keyframes (about lines 273-284 and 499-510): added scaleX(1) to every stop for matching transform lists, compressed the outward leg to end at 68% (64px,8px), turn with scaleX(-1) at 70%, walk back to the start at 96%, flip to scaleX(1) at 100% so 100% equals 0%."
+    },
+    {
+      "tag": "concept-mantis",
+      "module": "concepts/gallery/concepts/life-sciences/terrestrial-ecology/mantis-concept.js",
+      "previousSource": "previous/concept-mantis.js",
+      "previousSha256": "f3d01ccc315e80d244700347f38b505ae35f3f12cf17c9b59197292544389032",
+      "currentSha256": "9f4460babda91905072534cc55ac03137dedf47f0ecca484fa59d4881e320e6f",
+      "pins": {
+        "f3d01ccc315e80d244700347f38b505ae35f3f12cf17c9b59197292544389032": "9f4460babda91905072534cc55ac03137dedf47f0ecca484fa59d4881e320e6f"
+      },
+      "change": "v3: v3 forearms use the v2 class name, so they are unstyled and invisible. Fix: Changed both v3 markup lines (828-829) from mt-forearm to mtc-forearm. | v2: Stray } in the v2 stylesheet. Fix: Changed line 501 '  } }' to '  }' (end of mt-fly keyframes)."
+    },
+    {
+      "tag": "concept-binary-counter",
+      "module": "concepts/gallery/concepts/mathematics/computing-systems/binary-counter-concept.js",
+      "previousSource": "previous/concept-binary-counter.js",
+      "previousSha256": "66c3cb542b0472681940b76309dfd6f9a55f3714c00f9f3d5ea7b971e93b31ad",
+      "currentSha256": "363fcbeb0beb3bb896eb0c2c3b205e40a07cdf4f9a6c2e3e02a5fa82a651123c",
+      "pins": {
+        "66c3cb542b0472681940b76309dfd6f9a55f3714c00f9f3d5ea7b971e93b31ad": "363fcbeb0beb3bb896eb0c2c3b205e40a07cdf4f9a6c2e3e02a5fa82a651123c"
+      },
+      "change": "v2: Unclosed <div class=bc2-cells> puts the hex readout inside the flex row. Fix: Inserted `</div>` after the b0 cell so bc2-cells closes before bc2-foot (line ~199); the final </div> now closes .bc2."
+    },
+    {
+      "tag": "concept-cursor-prompt",
+      "module": "concepts/gallery/concepts/mathematics/computing-systems/cursor-prompt-concept.js",
+      "previousSource": "previous/concept-cursor-prompt.js",
+      "previousSha256": "8413a74bb626090fd3d41b365482695b71783366d48725c654ab838f3d7d78df",
+      "currentSha256": "aff03c3c593eadf4fdbc58dfd78e1083b72794c9bbab73441b5ba785ba80d566",
+      "pins": {
+        "8413a74bb626090fd3d41b365482695b71783366d48725c654ab838f3d7d78df": "aff03c3c593eadf4fdbc58dfd78e1083b72794c9bbab73441b5ba785ba80d566"
+      },
+      "change": "v2: v2 CRT box uses prompt-float but its keyframes are only in the v1 string. Fix: Added `@keyframes prompt-float` (translateY 0 to -4px, same as v1) to the v2 string, immediately before crt-scan-beam (new lines near 100-103)."
+    },
+    {
+      "tag": "concept-fibonacci",
+      "module": "concepts/gallery/concepts/mathematics/geometry-patterns/fibonacci-concept.js",
+      "previousSource": "previous/concept-fibonacci.js",
+      "previousSha256": "9f5cbf13518abed68ce0d5684a8aa81967fb4cad93a7649db2977638b16c8584",
+      "currentSha256": "eab1683567d475cf6012519fd140e93be41bc228ce167ea2d7703088cabb6163",
+      "pins": {
+        "9f5cbf13518abed68ce0d5684a8aa81967fb4cad93a7649db2977638b16c8584": "eab1683567d475cf6012519fd140e93be41bc228ce167ea2d7703088cabb6163"
+      },
+      "change": "Spiral rotates 360deg around an off-centre pivot. Fix: Line 22: transform-origin 77px 47px -> 53.5px 33px (centre of the 107x66 figure). Spin/scale keyframes untouched."
+    },
+    {
+      "tag": "concept-fractal-tree",
+      "module": "concepts/gallery/concepts/mathematics/geometry-patterns/fractal-tree-concept.js",
+      "previousSource": "previous/concept-fractal-tree.js",
+      "previousSha256": "608c8e70af15e99cc83487923721abd08ff89e6e59c1422caff2ca0f0ed58e8b",
+      "currentSha256": "2596b3e1c53884b13879e8222ca89a6e1221cffbe1ba886ab9d219c386648f54",
+      "pins": {
+        "608c8e70af15e99cc83487923721abd08ff89e6e59c1422caff2ca0f0ed58e8b": "2596b3e1c53884b13879e8222ca89a6e1221cffbe1ba886ab9d219c386648f54"
+      },
+      "change": "v1,v2: With animations off the tree collapses into a straight stalk. Fix: Added `transform: rotate(var(--lean, 0deg));` to base .ft-seg rule in v1 (line 41) and v2 (line 188)."
+    },
+    {
+      "tag": "concept-hex",
+      "module": "concepts/gallery/concepts/mathematics/geometry-patterns/hex-concept.js",
+      "previousSource": "previous/concept-hex.js",
+      "previousSha256": "1f9a25e28d7fd335fc1eb7e42bc891ba65df7789565c1274ece96e21a1a6ff9f",
+      "currentSha256": "42556ca3945ccc395a35913ad44c4f06cd633460d63573e76fc7e75c6853082b",
+      "pins": {
+        "1f9a25e28d7fd335fc1eb7e42bc891ba65df7789565c1274ece96e21a1a6ff9f": "42556ca3945ccc395a35913ad44c4f06cd633460d63573e76fc7e75c6853082b"
+      },
+      "change": "v1: v1: hex-v1-spin and hex-v1-zoom both write transform. Fix: Changed hex-v1-spin keyframes to use the individual 'rotate' property (rotate: 0deg -> 360deg) so it composes with the zoom's scale (lines 20-23)."
+    },
+    {
+      "tag": "concept-sonar",
+      "module": "concepts/gallery/concepts/physics/acoustics/sonar-concept.js",
+      "previousSource": "previous/concept-sonar.js",
+      "previousSha256": "bb0c0d30df3344e50f9dd1d6b30f3e7b6b2f77a8bf5afea1b364163bbfb84a16",
+      "currentSha256": "41fb1f7147152e776ca6fe21e34810f44bc048de918f7228d4e4aecfd514aa60",
+      "pins": {
+        "bb0c0d30df3344e50f9dd1d6b30f3e7b6b2f77a8bf5afea1b364163bbfb84a16": "41fb1f7147152e776ca6fe21e34810f44bc048de918f7228d4e4aecfd514aa60"
+      },
+      "change": "v3: v3 (default) sweep animation has no @keyframes. Fix: Added @keyframes sonar-sweep (0deg to 360deg) to the v3 string, after sonarc-reef-pulse."
+    },
+    {
+      "tag": "concept-yoyo",
+      "module": "concepts/gallery/concepts/physics/mechanics/yoyo-concept.js",
+      "previousSource": "previous/concept-yoyo.js",
+      "previousSha256": "ec4f6d3ebe3ab6837cb42e3916e3b60bb4226f0530b00c34f136bcf0e6e1769a",
+      "currentSha256": "a5d4534d82292e50cfcd55748cc2213459c7af3393d94e6ae792c59a8a4803fa",
+      "pins": {
+        "ec4f6d3ebe3ab6837cb42e3916e3b60bb4226f0530b00c34f136bcf0e6e1769a": "a5d4534d82292e50cfcd55748cc2213459c7af3393d94e6ae792c59a8a4803fa"
+      },
+      "change": "v2: SLEEPER label sits on top of the yo-yo disc and the disc is clipped by the stage at the bottom. Fix: Shortened the v2 drop: yyc-carrier 20% and 60% translateY 62px -> 46px (lines 265-266) and .yyc-string height 62px -> 46px (line 234) so the string still meets the disc."
+    },
+    {
+      "tag": "physics-time-dilation",
+      "module": "concepts/gallery/concepts/physics/relativity/time-dilation-concept.js",
+      "previousSource": "previous/physics-time-dilation.js",
+      "previousSha256": "bdb1d5a22e154acc160fe76e9b77dae561322745a3417083491336c9e59388ac",
+      "currentSha256": "07a2bce164676b3f512fb00a481a7a89f98eb4d305b52d24e14b0f81cbc6e050",
+      "pins": {
+        "bdb1d5a22e154acc160fe76e9b77dae561322745a3417083491336c9e59388ac": "07a2bce164676b3f512fb00a481a7a89f98eb4d305b52d24e14b0f81cbc6e050"
+      },
+      "change": "default: Arrowhead missing: marker-end url(#arrow) with no marker. Fix: Added <defs><marker id=\"arrow\"> with a #00e5ff triangle at the start of the SVG (lines ~109-113)."
+    },
+    {
+      "tag": "concept-microscope",
+      "module": "concepts/gallery/concepts/physics/waves-optics/microscope-concept.js",
+      "previousSource": "previous/concept-microscope.js",
+      "previousSha256": "601318871eeebb3f61c26393cfdc593abc8ce21fb328794ce33e333404f573d1",
+      "currentSha256": "7920267ce0a6e03ab5abc054d6379198d1641e6b28145243aea2b8c36aff80c9",
+      "pins": {
+        "601318871eeebb3f61c26393cfdc593abc8ce21fb328794ce33e333404f573d1": "7920267ce0a6e03ab5abc054d6379198d1641e6b28145243aea2b8c36aff80c9"
+      },
+      "change": "v3: v3 magnification labels overlap permanently because the .m100/.m400 rules are missing. Fix: Added `.mic-mag .m100 { animation: mi2-mag-a 9s infinite; }` and `.mic-mag .m400 { animation: mi2-mag-b 9s infinite; }` after the .mic-mag span rule in v3."
+    },
+    {
+      "tag": "concept-prism",
+      "module": "concepts/gallery/concepts/physics/waves-optics/prism-concept.js",
+      "previousSource": "previous/concept-prism.js",
+      "previousSha256": "8cb8e7d07cee709197487a454c37233b3093810a547ba8325c0b2748a913ec26",
+      "currentSha256": "146d1a4f0d9f709df1b5a34a8188621a0208da0847dd65f3993c256859b45377",
+      "pins": {
+        "8cb8e7d07cee709197487a454c37233b3093810a547ba8325c0b2748a913ec26": "146d1a4f0d9f709df1b5a34a8188621a0208da0847dd65f3993c256859b45377"
+      },
+      "change": "v1,v2: Reduced-motion still frame collapses the dispersion fan into a single horizontal beam. Fix: Added `transform: rotate(var(--a));` to .pr-ray and .prc-ray base rules (before the animation line)."
+    }
+  ]
+}

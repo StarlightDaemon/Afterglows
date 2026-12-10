@@ -177,15 +177,15 @@ const weathervaneStyles = {
   }
 
   .wv-read::before {
-    content: 'SW';
+    content: 'NE';
     animation: wv-read 7s steps(1) infinite;
   }
 
   @keyframes wv-read {
-    0% { content: 'SW'; }
-    28% { content: 'NE'; }
-    56% { content: 'W'; }
-    88% { content: 'N'; }
+    0% { content: 'NE'; }
+    22% { content: 'SE'; }
+    50% { content: 'N'; }
+    82% { content: 'E'; }
   }
   `,
   v2: `

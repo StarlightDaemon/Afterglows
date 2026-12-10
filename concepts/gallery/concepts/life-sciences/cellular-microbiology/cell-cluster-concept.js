@@ -202,6 +202,16 @@ const cellClusterStyles = {
     48% { opacity: 1; transform: translate(0, 0) scale(0.85); }
     85%, 100% { opacity: 1; transform: translate(20px, -8px) scale(1.08); }
   }
+
+  @keyframes cell-drift-1 {
+    0% { transform: translate(-10px, -6px) scale(0.92); }
+    100% { transform: translate(12px, 8px) scale(1.12); }
+  }
+
+  @keyframes cell-drift-3 {
+    0% { transform: translate(-8px, 10px) scale(1.05); }
+    100% { transform: translate(10px, -10px) scale(0.92); }
+  }
 `,
   v3: `
   :host {
@@ -348,6 +358,16 @@ const cellClusterStyles = {
     0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.7); }
     48% { opacity: 1; transform: translate(0, 0) scale(0.85); }
     85%, 100% { opacity: 1; transform: translate(20px, -8px) scale(1.08); }
+  }
+
+  @keyframes cell-drift-1 {
+    0% { transform: translate(-10px, -6px) scale(0.92); }
+    100% { transform: translate(12px, 8px) scale(1.12); }
+  }
+
+  @keyframes cell-drift-3 {
+    0% { transform: translate(-8px, 10px) scale(1.05); }
+    100% { transform: translate(10px, -10px) scale(0.92); }
   }
 `,
 };

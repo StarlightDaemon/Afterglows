@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { CONCEPTS, ACTIVE_CONCEPTS, RETIRED_CONCEPTS } from "../concepts/gallery/manifest.js";
 import { candidateTags as wave2Tags } from './gallery-standard-wave-02.js';
 import {historicalConcept, historicalSourceURL, currentCuration as transition} from './gallery-curation-state.js';
+import {auditSourceSha} from './source-revisions.js';
 
 const baseline = JSON.parse(fs.readFileSync(new URL("./fixtures/gallery-baseline.json", import.meta.url), "utf8"));
 const current = new Map(CONCEPTS.map((concept) => [concept.tag, historicalConcept(concept)]));
@@ -60,7 +61,7 @@ for (const entry of baseline.entries) {
       assert.equal(refinement.previousSourceSha256, entry.sourceSha256);
       body = body.replace(/\/\/ BEGIN VISUAL STANDARD v2\n[\s\S]*?\/\/ END VISUAL STANDARD v2\n/g, "");
     }
-    assert.equal(sha(body), entry.sourceSha256, `Historical implementation changed: ${entry.tag}`);
+    assert.equal(sha(body), auditSourceSha(entry.tag, entry.sourceSha256), `Historical implementation changed: ${entry.tag}`);
   }
 }
 console.log(`SUCCESS: ${baseline.entries.length} historical entries preserved; one declared motion-compatibility edit; ${refinements.size} additive version refinements.`);

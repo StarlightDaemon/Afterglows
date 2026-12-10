@@ -43,11 +43,11 @@ const neuronStyles = `
     animation: nr-dend 1.2s ease-in-out infinite alternate;
   }
 
-  .nr-dend.d1 { left: 2px; top: 30px; transform: rotate(30deg); animation-delay: 0s; }
-  .nr-dend.d2 { left: 0; top: 42px; transform: rotate(0deg); animation-delay: -0.2s; }
-  .nr-dend.d3 { left: 2px; top: 54px; transform: rotate(-28deg); animation-delay: -0.4s; }
-  .nr-dend.d4 { left: 10px; top: 22px; transform: rotate(58deg); animation-delay: -0.6s; }
-  .nr-dend.d5 { left: 10px; top: 62px; transform: rotate(-54deg); animation-delay: -0.8s; }
+  .nr-dend.d1 { left: 2px; top: 30px; rotate: 30deg; animation-delay: 0s; }
+  .nr-dend.d2 { left: 0; top: 42px; rotate: 0deg; animation-delay: -0.2s; }
+  .nr-dend.d3 { left: 2px; top: 54px; rotate: -28deg; animation-delay: -0.4s; }
+  .nr-dend.d4 { left: 10px; top: 22px; rotate: 58deg; animation-delay: -0.6s; }
+  .nr-dend.d5 { left: 10px; top: 62px; rotate: -54deg; animation-delay: -0.8s; }
 
   @keyframes nr-dend {
     0% { opacity: 0.5; transform: scaleX(0.8); }
@@ -207,11 +207,11 @@ const neuronStyles = `
     animation: nrc-dend 1.2s ease-in-out infinite alternate;
   }
 
-  .nrc-dend.d1 { left: 2px; top: 30px; transform: rotate(30deg); animation-delay: 0s; }
-  .nrc-dend.d2 { left: 0; top: 42px; transform: rotate(0deg); animation-delay: -0.2s; }
-  .nrc-dend.d3 { left: 2px; top: 54px; transform: rotate(-28deg); animation-delay: -0.4s; }
-  .nrc-dend.d4 { left: 10px; top: 22px; transform: rotate(58deg); animation-delay: -0.6s; }
-  .nrc-dend.d5 { left: 10px; top: 62px; transform: rotate(-54deg); animation-delay: -0.8s; }
+  .nrc-dend.d1 { left: 2px; top: 30px; rotate: 30deg; animation-delay: 0s; }
+  .nrc-dend.d2 { left: 0; top: 42px; rotate: 0deg; animation-delay: -0.2s; }
+  .nrc-dend.d3 { left: 2px; top: 54px; rotate: -28deg; animation-delay: -0.4s; }
+  .nrc-dend.d4 { left: 10px; top: 22px; rotate: 58deg; animation-delay: -0.6s; }
+  .nrc-dend.d5 { left: 10px; top: 62px; rotate: -54deg; animation-delay: -0.8s; }
 
   @keyframes nrc-dend {
     0% { opacity: 0.5; transform: scaleX(0.8); }

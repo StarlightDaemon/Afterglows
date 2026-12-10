@@ -15,6 +15,14 @@ trail some of these entries reference.
 
 ## [Unreleased]
 
+### Fixed — animation audit, 2026-12-10
+- Restored motion that was silently missing because a version's stylesheet named keyframes defined only in an earlier version: Sonar (default sweep), Cell Cluster, Cursor Prompt, Music Box v2 (was fully static), Swan v2 and Cash Register v2.
+- Restored motion cancelled by two animations writing the same property: Hologram, Beaker, Neuron, Hex v1 and Caterpillar v1.
+- Fixed missing or misplaced parts: Mantis forearms, Venus Flytrap's second lobe, Microscope magnification labels, a Time Dilation arrowhead, Binary Counter v2 layout, Tape Reels v2, Jack-in-the-box v1, Polaroid v1 and Spirit Box v2.
+- Fixed loops and geometry: Fibonacci, Pulse, Bio v2, Ladybug, Loom, Billiards, Yo-yo v2, Asteroid, Woodpecker v1, Weathervane v1 and the Saussure Hygrometer hair.
+- Reduced-motion still frames now show the subject for Bunsen, Moon Phase, Comet, Asteroid, Prism and Fractal Tree.
+- Source changes are recorded in a second revision ledger (`.raiden/state/SNAPSHOTS/gallery-audit-2026-12/`), which the hash-pinning tests read.
+
 - Gallery search preserves spaces while typing. Removing an active filter with the keyboard keeps focus in the filter controls.
 - The Pages build and the HTML/CSS security checks share their publication list. Preview and capture tools use stricter file handling, and `npm start -- --port <n>` honors the requested port.
 - Updated the isolated browser tooling to Puppeteer Core 26.0.0 and ws 8.23.1, and the pinned setup-node action to v7.2.0.

@@ -38,6 +38,7 @@ const fractalTreeStyles = {
     height: var(--h);
     margin-left: calc(var(--w) / -2);
     transform-origin: 50% 100%;
+    transform: rotate(var(--lean, 0deg));
     animation: ft-grow 8s infinite;
   }
 
@@ -184,6 +185,7 @@ const fractalTreeStyles = {
     height: var(--h);
     margin-left: calc(var(--w) / -2);
     transform-origin: 50% 100%;
+    transform: rotate(var(--lean, 0deg));
     animation: ft-grow 8s infinite;
   }
 

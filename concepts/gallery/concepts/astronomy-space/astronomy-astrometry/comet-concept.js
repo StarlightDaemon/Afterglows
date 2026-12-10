@@ -44,6 +44,7 @@ const cometStyles = `
     position: absolute;
     top: 0;
     left: 0;
+    transform: translate(46px, 44px);
     animation: comet-pass 5.5s ease-in-out infinite;
   }
 
@@ -158,6 +159,7 @@ const cometStyles = `
     position: absolute;
     top: 0;
     left: 0;
+    transform: translate(46px, 44px);
     animation: comet-pass 5.5s ease-in-out infinite;
   }
 

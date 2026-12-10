@@ -498,7 +498,7 @@ const mantisStyles = {
     50% { transform: translate(22px, 4px); opacity: 1; }
     70% { transform: translate(16px, 2px); opacity: 0.8; }
     100% { transform: translate(4px, -6px); opacity: 1; }
-  } }
+  }
   `,
   v3: `
   :host {
@@ -825,8 +825,8 @@ const mantisMarkup = {
           <div class="mtc-antenna a2"></div>
           <div class="mtc-head"></div>
           <div class="mtc-eye"></div>
-          <div class="mtc-arm b1"><div class="mt-forearm"></div></div>
-          <div class="mtc-arm b2"><div class="mt-forearm"></div></div>
+          <div class="mtc-arm b1"><div class="mtc-forearm"></div></div>
+          <div class="mtc-arm b2"><div class="mtc-forearm"></div></div>
         </div>
       </div>
     `,

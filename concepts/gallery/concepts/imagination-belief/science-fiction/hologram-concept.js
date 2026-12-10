@@ -137,8 +137,8 @@ const hologramStyles = {
   }
 
   @keyframes holo-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
   }
 
   @keyframes holo-spin-y {
@@ -312,8 +312,8 @@ const hologramStyles = {
   }
 
   @keyframes holoc-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
   }
 
   @keyframes holoc-spin-y {

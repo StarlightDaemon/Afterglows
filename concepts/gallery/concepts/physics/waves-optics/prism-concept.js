@@ -88,6 +88,7 @@ const prismStyles = `
     background: linear-gradient(90deg, #ffffff, rgba(0, 255, 100, 0.8) 50%, transparent);
     box-shadow: 0 0 6px #00ff66;
     transform-origin: 0% 50%;
+    transform: rotate(var(--a));
     animation: pr-ray-sweep 1.6s ease-in-out infinite alternate;
   }
 
@@ -219,6 +220,7 @@ const prismStyles = `
     background: linear-gradient(90deg, #ffffff, var(--col) 40%, transparent);
     box-shadow: 0 0 8px var(--col);
     transform-origin: 0% 50%;
+    transform: rotate(var(--a));
     animation: prc-ray-sweep 1.6s ease-in-out infinite alternate;
   }
 

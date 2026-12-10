@@ -1,5 +1,37 @@
 # Decisions
 
+## D-020
+
+- Date: 2026-12-10
+- Status: Implemented on branch `claude/audit-fixes`; not merged (merging deploys; owner gate)
+- Context: The owner asked for a top-to-bottom audit of every animation on
+  2026-12-09. An automated Chrome sweep covered all 1,005 modules and 1,575
+  version renders; reviewers read 220 modules. No security problem and no load
+  failure was found. About 45 modules had a visible defect, nearly all in the
+  older versioned lineage. On 2026-12-10 the owner said to fix the found bugs first.
+- Decision: fix the confirmed high and medium defects with the smallest CSS or
+  markup change that restores the evident intent: 37 sources changed. The most
+  common cause was a version's stylesheet naming keyframes that exist only in
+  an earlier version's string (Sonar v3, Cell Cluster v2/v3, Cursor Prompt v2,
+  Music Box v2, Swan v2, Cash Register v2). Others: two animations writing the
+  same property on one element, a class name that differs between markup and
+  CSS (Mantis v3), missing rules, an unclosed element, a missing SVG marker,
+  geometry and loop errors, and resting poses that left the reduced-motion
+  frame blank or misplaced.
+- Mechanism: a second ledger, `SNAPSHOTS/gallery-audit-2026-12/revisions.json`,
+  with each previous source kept in `previous/`. `scripts/source-revisions.js`
+  reads both ledgers. `scripts/test-gallery-baseline.js` now accepts a revised
+  historical source only when it matches the audit ledger. What changed in each
+  file and how it was checked is in `fix-report.json` beside the ledger.
+- Not done: Slinky v2/v3 (needs a layout redesign) and ASCII v1 (its ragged
+  look is declared as preserved) are left for the owner. Eclipse, Golf and
+  Grasshopper were judged not defects. Low-severity findings, the reviewer pass
+  on the other 785 modules, and the wrapper unification are not part of this
+  change. Manifest dates and provenance are unchanged, as in D-018.
+- Owner review: these fixes change what visitors see. Before and after frames
+  for every changed version are in the workspace audit folder. This decision
+  does not stand in for the owner's visual approval.
+
 ## D-019
 
 - Date: 2026-11-24

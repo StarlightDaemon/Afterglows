@@ -372,6 +372,11 @@ const swanStyles = {
     box-shadow: 0 0 6px #00ff66;
     animation: sw-drop 1.2s ease-out infinite;
   }
+
+  @keyframes sw-drop {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(18px); opacity: 0; }
+  }
   `,
   v3: `
   :host {

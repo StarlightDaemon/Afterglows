@@ -82,7 +82,7 @@ const loomStyles = {
   @keyframes lm-weft {
     0% { width: 0; left: 12px; }
     25% { width: 76px; left: 12px; }
-    50% { width: 76px; }
+    50% { width: 76px; left: 12px; }
     52% { width: 0; left: 88px; }
     75% { width: 76px; left: 12px; }
     100% { width: 76px; left: 12px; }
@@ -231,7 +231,7 @@ const loomStyles = {
   @keyframes lmc-weft {
     0% { width: 0; left: 12px; }
     25% { width: 76px; left: 12px; }
-    50% { width: 76px; }
+    50% { width: 76px; left: 12px; }
     52% { width: 0; left: 88px; }
     75% { width: 76px; left: 12px; }
     100% { width: 76px; left: 12px; }

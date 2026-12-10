@@ -321,6 +321,35 @@ const musicBoxStyles = {
   .mb-note.n1 { left: 34px; animation-delay: -1.0s; }
   .mb-note.n2 { left: 48px; animation-delay: -0.5s; }
   .mb-note.n3 { left: 60px; animation-delay: 0s; }
+
+  @keyframes mb-lid-rock {
+    0% { transform: skewX(-16deg) rotate(-6deg); }
+    100% { transform: skewX(-16deg) rotate(4deg); }
+  }
+
+  @keyframes mb-glint {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes mb-cyl {
+    to { background-position: -36px 0, 0 0; }
+  }
+
+  @keyframes mb-pluck {
+    0% { transform: rotate(-14deg); box-shadow: 0 0 8px #00ff66; }
+    100% { transform: rotate(14deg); box-shadow: none; }
+  }
+
+  @keyframes mb-key {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes mb-note {
+    0% { transform: translateY(0) rotate(-15deg); opacity: 1; }
+    100% { transform: translateY(-30px) rotate(15deg); opacity: 0.1; }
+  }
   `,
   v3: `
   :host {

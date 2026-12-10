@@ -37,12 +37,14 @@ const saussureHygrometerStyles = `
 
   /* Human hair strand elongating and contracting under humidity */
   .sh-hair-strand {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
     animation: sh-hair-expand 4s ease-in-out infinite alternate;
   }
 
   @keyframes sh-hair-expand {
-    0% { y2: 44px; stroke: #fbbf24; }
-    100% { y2: 47px; stroke: #fed7aa; }
+    0% { transform: scaleY(0.9677); stroke: #fbbf24; }
+    100% { transform: scaleY(1.0645); stroke: #fed7aa; }
   }
 
   /* Index needle sweeping across graduated ivory arc (0 to 100 degrees humidity) */

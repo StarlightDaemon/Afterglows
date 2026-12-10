@@ -252,6 +252,11 @@ const sonarStyles = {
     100% { transform: scale(1.3) translateY(2px); }
   }
 
+  @keyframes sonar-sweep {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
   /* Transducer central dome */
   .sonarc-source {
     position: absolute;

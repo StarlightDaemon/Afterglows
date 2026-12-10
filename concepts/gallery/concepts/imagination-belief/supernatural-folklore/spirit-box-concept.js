@@ -349,7 +349,8 @@ const spiritBoxStyles = {
     font-family: monospace;
     font-size: 10px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    white-space: nowrap;
     color: #38bdf8;
     text-shadow: 0 0 8px #00f0ff, 0 0 14px #38bdf8;
   }

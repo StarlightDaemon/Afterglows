@@ -117,9 +117,15 @@ const polaroidStyles = {
     color: #041a0a;
   }
 
+  .pol-clip {
+    position: absolute;
+    inset: 16px 0 0 0;
+    overflow: hidden;
+  }
+
   .pol-wobble {
     position: absolute;
-    inset: 0;
+    inset: -16px 0 0 0;
     animation: pol-wobble 1.2s ease-in-out infinite alternate;
   }
 
@@ -300,6 +306,7 @@ const polaroidStyles = {
 const polaroidMarkup = {
   v1: `
       <div class="pol">
+        <div class="pol-clip">
         <div class="pol-wobble">
           <div class="pol-print">
             <div class="pol-photo">
@@ -315,6 +322,7 @@ const polaroidMarkup = {
             </div>
             <div class="pol-caption">jul '26</div>
           </div>
+        </div>
         </div>
         <div class="pol-slot"></div>
       </div>

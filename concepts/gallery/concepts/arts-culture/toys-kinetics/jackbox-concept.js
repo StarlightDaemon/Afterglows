@@ -77,6 +77,7 @@ const jackboxStyles = {
     width: 24px;
     height: 0;
     margin-left: -12px;
+    overflow: hidden;
     animation: jb-jack 5s ease-out infinite;
     z-index: 3;
   }
@@ -97,7 +98,7 @@ const jackboxStyles = {
     bottom: 0;
     width: 16px;
     margin-left: -8px;
-    top: 8px;
+    top: 26px;
     background:
       repeating-linear-gradient(180deg,
         transparent 0 2px,
@@ -108,7 +109,7 @@ const jackboxStyles = {
   .jb-head {
     position: absolute;
     left: 50%;
-    top: -4px;
+    top: 9px;
     width: 20px;
     height: 16px;
     margin-left: -10px;
@@ -149,7 +150,7 @@ const jackboxStyles = {
   .jb-hat {
     position: absolute;
     left: 50%;
-    top: -10px;
+    top: 3px;
     width: 22px;
     height: 8px;
     margin-left: -11px;

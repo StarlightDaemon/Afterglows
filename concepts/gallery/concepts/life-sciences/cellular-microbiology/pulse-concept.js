@@ -17,12 +17,6 @@ const pulseStyles = `
     height: 100%;
     padding: 12px 10px;
     position: relative;
-    animation: pulse-stream 1.2s linear infinite;
-  }
-
-  @keyframes pulse-stream {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-24px); }
   }
 
   .pulse-bar {
@@ -48,7 +42,6 @@ const pulseStyles = `
     height: 60px;
     width: 100%;
     position: relative;
-    animation: pulse-stream 1.2s linear infinite;
   }
 
   .pulse-basic-bar {

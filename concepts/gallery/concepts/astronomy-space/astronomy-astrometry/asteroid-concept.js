@@ -55,6 +55,7 @@ const asteroidStyles = {
   .ast-carrier.big {
     top: -30px;
     left: -30px;
+    transform: translate(67px, 66px);
     animation-name: ast-drift-big;
     animation-duration: 11s;
   }
@@ -72,6 +73,7 @@ const asteroidStyles = {
   .ast-carrier.mid {
     top: 0;
     left: 0;
+    transform: translate(46px, 41px);
     animation-name: ast-drift-mid;
     animation-duration: 8s;
     animation-delay: -3s;
@@ -91,6 +93,7 @@ const asteroidStyles = {
   .ast-carrier.small {
     top: 0;
     left: 0;
+    transform: translate(50px, 59px);
     animation-name: ast-drift-small;
     animation-duration: 6s;
     animation-delay: -1.5s;
@@ -109,6 +112,7 @@ const asteroidStyles = {
   .ast-carrier.pebble {
     top: 0;
     left: 0;
+    transform: translate(53px, 42px);
     animation-name: ast-drift-pebble;
     animation-duration: 3.6s;
     animation-delay: -0.9s;
@@ -129,7 +133,7 @@ const asteroidStyles = {
 
   @keyframes ast-drift-big {
     0% { transform: translate(-6px, -8px); }
-    100% { transform: translate(96px, 104px); }
+    100% { transform: translate(140px, 140px); }
   }
 
   @keyframes ast-drift-mid {
@@ -209,6 +213,7 @@ const asteroidStyles = {
   .astc-carrier.big {
     top: -30px;
     left: -30px;
+    transform: translate(67px, 66px);
     animation-name: astc-drift-big;
     animation-duration: 11s;
   }
@@ -227,6 +232,7 @@ const asteroidStyles = {
   .astc-carrier.mid {
     top: 0;
     left: 0;
+    transform: translate(46px, 41px);
     animation-name: astc-drift-mid;
     animation-duration: 8s;
     animation-delay: -3s;
@@ -247,6 +253,7 @@ const asteroidStyles = {
   .astc-carrier.small {
     top: 0;
     left: 0;
+    transform: translate(50px, 59px);
     animation-name: astc-drift-small;
     animation-duration: 6s;
     animation-delay: -1.5s;
@@ -266,6 +273,7 @@ const asteroidStyles = {
   .astc-carrier.pebble {
     top: 0;
     left: 0;
+    transform: translate(53px, 42px);
     animation-name: astc-drift-pebble;
     animation-duration: 3.6s;
     animation-delay: -0.9s;
@@ -288,7 +296,7 @@ const asteroidStyles = {
 
   @keyframes astc-drift-big {
     0% { transform: translate(-6px, -8px); }
-    100% { transform: translate(96px, 104px); }
+    100% { transform: translate(140px, 140px); }
   }
 
   @keyframes astc-drift-mid {

@@ -196,6 +196,7 @@ const binaryCounterMarkup = {
         <div class="bc2-cell b2"></div>
         <div class="bc2-cell b1"></div>
         <div class="bc2-cell b0"></div>
+      </div>
       <div class="bc2-foot"></div>
     </div>
   `,

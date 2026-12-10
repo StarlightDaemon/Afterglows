@@ -231,7 +231,7 @@ const yoyoStyles = {
     left: 50%;
     top: 16px;
     width: 1.5px;
-    height: 62px;
+    height: 46px;
     margin-left: -0.75px;
     background: #fef3c7;
     box-shadow: 0 0 3px #fde047;
@@ -262,8 +262,8 @@ const yoyoStyles = {
 
   @keyframes yyc-carrier {
     0%, 6% { transform: translateY(4px); animation-timing-function: ease-in; }
-    20% { transform: translateY(62px); }
-    60% { transform: translateY(62px); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+    20% { transform: translateY(46px); }
+    60% { transform: translateY(46px); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
     78% { transform: translateY(4px); }
     82% { transform: translateY(8px); }
     86%, 100% { transform: translateY(4px); }

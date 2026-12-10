@@ -166,12 +166,12 @@ const woodpeckerStyles = {
   /* Chisel bill pointing at the bark. */
   .wp-bill {
     position: absolute;
-    left: 10px;
+    left: -8px;
     top: 5px;
     width: 12px;
     height: 2px;
     background: rgba(214, 255, 224, 0.95);
-    clip-path: polygon(0 0, 100% 40%, 100% 60%, 0 100%);
+    clip-path: polygon(100% 0, 0 40%, 0 60%, 100% 100%);
   }
 
   /* Hammer: tiny fast oscillation, gated to two drumming bursts. */
