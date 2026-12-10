@@ -77,6 +77,8 @@ const funicularStyles = `
   /* Ascending Passenger Tram Car (Car A) */
   .fun-car-a {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 18px;
     height: 14px;
     background: linear-gradient(135deg, #ffffff, #00aa22);
@@ -97,6 +99,8 @@ const funicularStyles = `
   /* Descending Passenger Tram Car (Car B - uses Abt passing loop) */
   .fun-car-b {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 18px;
     height: 14px;
     background: linear-gradient(135deg, #d6ffe0, #008818);

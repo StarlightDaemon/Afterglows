@@ -61,6 +61,8 @@ const aquaRegiaStyles = `
 
   /* Effervescent reaction bubbles */
   .ar-bubbles circle {
+    transform-box: fill-box;
+    transform-origin: center;
     fill: #ffff8d;
     stroke: #ffffff;
     stroke-width: 0.5;

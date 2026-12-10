@@ -51,6 +51,8 @@ const slimeMoldStyles = `
   /* Traveling cytoplasmic shuttle streaming packets */
   .slm-shuttle-spark {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 5px;
     height: 5px;
     border-radius: 50%;

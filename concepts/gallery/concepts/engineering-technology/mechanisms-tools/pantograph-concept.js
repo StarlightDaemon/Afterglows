@@ -91,6 +91,8 @@ const pantographStyles = `
   /* Tracer stylus dot on source */
   .pnt-tracer {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 4px;
     height: 4px;
     border-radius: 50%;
@@ -104,6 +106,8 @@ const pantographStyles = `
   /* Engraving pen stylus dot reproducing scaled copy */
   .pnt-pen {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 6px;
     height: 6px;
     border-radius: 50%;

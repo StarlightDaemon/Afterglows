@@ -45,6 +45,8 @@ const lummerGehrckePlateStyles = `
   /* Traveling laser photon packet bouncing down internal reflection path */
   .lg-photon-packet {
     position: absolute;
+    top: 4px;
+    left: 7px;
     width: 6px;
     height: 6px;
     border-radius: 50%;

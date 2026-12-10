@@ -47,6 +47,8 @@ const mobiusStyles = `
   /* Traveling photon particles traversing the single continuous surface */
   .mob-particle {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 5px;
     height: 5px;
     border-radius: 50%;

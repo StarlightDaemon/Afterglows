@@ -73,7 +73,7 @@ const temStyles = `
   /* Motion pass */
   /* Intracavity field oscillates; transverse mode lobes pulse */
   .beam-tem00 { animation: lcm-pump 1.6s ease-in-out infinite alternate; }
-  .lobe-spot { animation: lcm-lobe 1.6s ease-in-out infinite alternate; }
+  .lobe-spot { transform-box: fill-box; transform-origin: center; animation: lcm-lobe 1.6s ease-in-out infinite alternate; }
   .mirror { animation: lcm-mirror 3.2s ease-in-out infinite alternate; }
   @keyframes lcm-pump { from { opacity: 0.65; } to { opacity: 1; filter: drop-shadow(0 0 6px currentColor); } }
   @keyframes lcm-lobe { from { opacity: 0.6; transform: scale(0.94); } to { opacity: 1; transform: scale(1.05); } }

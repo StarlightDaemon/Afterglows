@@ -23,6 +23,16 @@
   reads both ledgers. `scripts/test-gallery-baseline.js` now accepts a revised
   historical source only when it matches the audit ledger. What changed in each
   file and how it was checked is in `fix-report.json` beside the ledger.
+- Wave 2 (2026-12-10, owner's instruction after the finished reviewer pass):
+  the same mechanism and ledger carry 48 more sources, fixing three repeated
+  geometry mistakes found in the second pass. (A) An absolutely positioned
+  element with `offset-path` and no `top`/`left` was shifted by its resting
+  position in a centred stage; it now has explicit `top`/`left`. (B) A CSS
+  `transform` animation replaced an SVG part's `transform` attribute; the
+  placement moved to a wrapper group or into the keyframes. (C) SVG parts
+  scaled or rotated about the drawing origin; they now have `transform-box:
+  fill-box` and a pivot. Six measured leads were judged not defects and left
+  unchanged. Sources with bound visual evidence were not touched.
 - Not done: Slinky v2/v3 (needs a layout redesign) and ASCII v1 (its ragged
   look is declared as preserved) are left for the owner. Eclipse, Golf and
   Grasshopper were judged not defects. Low-severity findings, the reviewer pass

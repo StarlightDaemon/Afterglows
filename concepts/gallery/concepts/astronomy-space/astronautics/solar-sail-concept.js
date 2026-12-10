@@ -71,6 +71,8 @@ const solarSailStyles = `
   /* Traveling incident solar photon momentum packets impacting and reflecting */
   .sls-photon-spark {
     position: absolute;
+    top: 2px;
+    left: 2px;
     width: 4px;
     height: 4px;
     border-radius: 50%;

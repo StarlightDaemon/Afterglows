@@ -65,6 +65,8 @@ const zeppelinLatticeStyles = `
   /* Structural wire bracing tension load spark */
   .zg-spoke-spark {
     position: absolute;
+    top: 4px;
+    left: 7px;
     width: 3.5px;
     height: 3.5px;
     border-radius: 50%;

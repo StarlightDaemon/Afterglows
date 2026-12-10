@@ -69,6 +69,8 @@ const campbellStokesStyles = `
 
   .cs-burn-ember {
     fill: #ffffff;
+    transform-box: fill-box;
+    transform-origin: center;
     filter: drop-shadow(0 0 4px #ffd600) drop-shadow(0 0 8px #ff3d00);
     animation: cs-ember-flash 0.6s ease-in-out infinite alternate;
   }

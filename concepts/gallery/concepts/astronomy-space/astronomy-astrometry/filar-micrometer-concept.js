@@ -58,10 +58,14 @@ const filarMicrometerStyles = `
 
   /* Binary star pair twinkling in field */
   .fm-binary-primary {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: fm-star-pulse 1.2s ease-in-out infinite alternate;
   }
 
   .fm-binary-secondary {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: fm-star-pulse 1.2s ease-in-out infinite alternate 0.6s;
   }
 

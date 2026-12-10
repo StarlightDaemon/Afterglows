@@ -62,6 +62,8 @@ const poulsenTelegraphoneStyles = `
 
   /* Electromagnetic record/reproduce magnetic flux field */
   .pt-mag-flux {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: pt-flux-pulse 0.4s ease-in-out infinite alternate;
   }
 

@@ -37,6 +37,9 @@ const bunsenSpectroscopeStyles = `
 
   /* Bunsen burner flame excitation glow */
   .bs-flame-glow {
+    fill: #f97316;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
     animation: bs-flame-flicker 0.6s ease-in-out infinite alternate;
   }
 

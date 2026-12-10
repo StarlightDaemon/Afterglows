@@ -96,6 +96,8 @@ const kerotakisStyles = `
 
   /* Boiling sulphur base */
   .kr-boiler {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: kr-bubble 1.8s ease-in-out infinite alternate;
   }
 

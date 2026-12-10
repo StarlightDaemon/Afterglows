@@ -557,6 +557,576 @@
       "change": "Changed line 501 '  } }' to '  }' (end of mt-fly keyframes).",
       "verification": "Before: ISSUES css-junk [top]: } (both modes); after: none. v2 row (normal-002 row 3) unchanged visually.",
       "sideEffects": "none"
+    },
+    {
+      "tag": "concept-arago-spot",
+      "file": "physics/waves-optics/arago-spot-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Photon packets with offset-path are displaced",
+      "change": "Added top:0; left:0 to .arg-photon-packet (L108-109).",
+      "verification": "Before: offset-path-displaced line; after: line gone, dot rides the drawn track on normal-000/001 sheets and rests on its path start in reduced. Row 5: dots now travel on the central ray.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-harmonograph",
+      "file": "mathematics/geometry-patterns/harmonograph-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Pen dot outside paper",
+      "change": "Added top:0; left:0 to .hrm-pen.",
+      "verification": "Before: offset-path-displaced line; after: line gone, dot rides the drawn track on normal-000/001 sheets and rests on its path start in reduced. Row 2: pen on the trace, inside paper.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-mobius-strip",
+      "file": "mathematics/geometry-patterns/mobius-strip-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Photon particles drift below ribbon",
+      "change": "Added top:0; left:0 to .mob-particle.",
+      "verification": "Before: offset-path-displaced line; after: line gone, dot rides the drawn track on normal-000/001 sheets and rests on its path start in reduced. Row 1: dots on the ribbon.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-planimeter",
+      "file": "engineering-technology/surveying-geodesy/planimeter-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Tracer pin offset-path shifted off contour",
+      "change": "Added top:6px; left:6px to .plm-tracer-pin: the 74x70 SVG is centred in the 86x82 content-box sheet (content-box sizing), so its origin is at 6,6.",
+      "verification": "Before: offset-path-displaced box (39,37); after: tool still prints 'box at (6,6)' which is the intentional SVG inset. Row 3: pin follows the dashed contour.",
+      "sideEffects": "Arms still rotate independently and do not connect to the pin (reviewer's second remark); not touched."
+    },
+    {
+      "tag": "concept-slime-mold",
+      "file": "life-sciences/cellular-microbiology/slime-mold-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Shuttle sparks' offset-paths displaced",
+      "change": "Added top:0; left:0 to .slm-shuttle-spark (SVG is inset:0 so coordinates match).",
+      "verification": "Before: offset-path-displaced line; after: line gone, dot rides the drawn track on normal-000/001 sheets and rests on its path start in reduced. Row 4: sparks along the veins.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-brachistochrone-curve",
+      "file": "physics/mechanics/brachistochrone-curve-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Offset-path runners displaced ~60px",
+      "change": "Added top:0; left:0 to .cycloid-runner, .linear-runner, .circle-runner (margins kept).",
+      "verification": "Before: boxes at (59..61); after tool prints box at (-3/-4) which is just the centring margin, intended. Sheet normal-001 row 1: runners ride the curves from start to end.",
+      "sideEffects": "Runners visible on curves; none"
+    },
+    {
+      "tag": "physics-magnetic-mirror",
+      "file": "physics/electromagnetism/magnetic-mirror-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "not-a-defect",
+      "finding": "sweep-only offset-path-displaced",
+      "change": "No change.",
+      "verification": "Tool box at (-3,-3) equals the element's own -3px margin centring offset; sheet normal-001 row 2 shows the ion riding the helical path between mirrors.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-jacobs-staff",
+      "file": "engineering-technology/surveying-geodesy/jacobs-staff-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Target star jumps to top-left",
+      "change": "Wrapped star in <g transform=\"translate(68, 12)\"> with the animated g.js-target-star inside, attribute removed from animated element (markup ~L127-132).",
+      "verification": "css-transform-overrides line gone. Row 12: star twinkles at top right in all 4 frames.",
+      "sideEffects": "Star's reduced-motion position unchanged."
+    },
+    {
+      "tag": "concept-zoopraxiscope-projector",
+      "file": "arts-culture/optical-media/zoopraxiscope-projector-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Projected horse loses placement",
+      "change": "Wrapped in <g transform=\"translate(68, 36)\"> with inner g.zp-screen-anim; keyframes unchanged.",
+      "verification": "No tool issue before or after (not flagged). Row 8: stray mark at top-left gone from the drawing.",
+      "sideEffects": "Silhouette fill #212121 is nearly invisible against the dark screen (separate colour defect, not changed)."
+    },
+    {
+      "tag": "concept-balneum-mariae",
+      "file": "chemistry/alchemy-hermetica/balneum-mariae-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Flame flickers about far-off origin",
+      "change": "Added transform-box: fill-box to .bm-flame (kept center origin); also gave .bm-drop transform-box: fill-box; transform-origin: center, which the four measured svg-turns-about-origin lines refer to.",
+      "verification": "Before: 4 svg-turns lines for bm-drop; after: none. Row 7: flame stays under the bath in all 4 frames; drops stay at beak spouts.",
+      "sideEffects": "Drops now scale in place instead of drifting."
+    },
+    {
+      "tag": "concept-chip-log",
+      "file": "engineering-technology/navigation-cartography/chip-log-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "v1 reel spool rotates about wrong point",
+      "change": "Changed .cl-reel-spool transform-origin from 22px 24px to 16px 16px (L56).",
+      "verification": "Row 9 [v1]: reel stays at the same place each frame, spins in place. v2 row identical to before (ink and phaseDiff same).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-kerotakis-reflux",
+      "file": "chemistry/alchemy-hermetica/kerotakis-reflux-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "sweep-only boiler scaleY about origin",
+      "change": "Added transform-box: fill-box; transform-origin: center to .kr-boiler. A visible fault existed: before, the ellipse drifted up to 7px (centre 38,55).",
+      "verification": "svg-turns line gone; row 6 boiler stays at base of vessel in all frames.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-remontoire-spring",
+      "file": "engineering-technology/horology/remontoire-spring-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Spiral spring turns about SVG origin",
+      "change": "Added transform-origin: 38px 36px to .rm-spiral-spring and removed the inline style from the parent g (now plain <g>).",
+      "verification": "svg-turns line gone; row 11: spiral stays at hub in all frames.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-laser-cavity-modes",
+      "file": "physics/waves-optics/laser-cavity-modes-concept.js",
+      "versions": [
+        "all"
+      ],
+      "status": "fixed",
+      "finding": "Mode lobes scale about SVG origin",
+      "change": "Added transform-box: fill-box; transform-origin: center to .lobe-spot (L75).",
+      "verification": "All 6 svg-turns lines gone; row 3 lobes sit at fixed positions.",
+      "sideEffects": "Label text near lobes still overlaps in the tile (layout, separate)."
+    },
+    {
+      "tag": "concept-armillary-sphere",
+      "file": "astronomy-space/astronomy-astrometry/armillary-sphere-concept.js",
+      "versions": [],
+      "status": "not-a-defect",
+      "finding": "offset-path-displaced (sweep-only)",
+      "change": "none",
+      "verification": "Before/after sheets (normal-000 row 5) show the small white marker travelling around the ring in all frames; the tool line is unchanged (box at 32,32 is the centred stage position and circle(26px at 50% 50%) is authored on the same stage).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-jansen-linkage",
+      "file": "engineering-technology/mechanisms-tools/jansen-linkage-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Foot dot offset-path displaced out of tile",
+      "change": "Added top: 0; left: 0; to .jan-foot-dot (L59-61).",
+      "verification": "Before: ISSUES offset-path-displaced box (56,48), no foot dot on normal-000 row 3. After: ISSUES line gone; row 3 shows white dot tracing the locus under the leg in frames 2-4, reduced row 3 shows it on the locus.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-mycelium-network",
+      "file": "life-sciences/cellular-microbiology/mycelium-network-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Signal packets do not follow hyphae",
+      "change": "Added top: 23px; left: -1.5px; to .myc-signal-packet (L100-102). Path left untouched. 23px = padding box 99 minus SVG height 76 (SVG is bottom:0); -1.5px = centred 118px SVG in 115px padding box. Reviewer suggested 26px, which is the surface-line top, not the SVG top.",
+      "verification": "Before: box at (57,49), packets at tile edges. After: tool still prints offset-path-displaced for box at (-1,23) (expected: deliberate non-zero origin matching the SVG, right/bottom auto); normal-000 row 1 shows packets at the cord ends and reduced row 1 shows packets on the cord base.",
+      "sideEffects": "Tool line for the two packets remains by design (non-zero offset is the fix)."
+    },
+    {
+      "tag": "concept-pneumatic-tube",
+      "file": "engineering-technology/transport-commerce/pneumatic-tube-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Capsule offset-path shifted by flex static position",
+      "change": "Added top: 0; left: 0; to .pnu-capsule (L87-89).",
+      "verification": "Before: box (44,43), capsule below tube on frame 3. After: ISSUES line gone; normal-000 row 2 shows capsule inside tube at all four frames, riding the serpentine and ending at the station.",
+      "sideEffects": "Reduced still frame now rests at path start (10,18), half-cropped at the tile's left edge, whereas before it sat mid-tile; animation keeps opacity 0 at start so running look is clean."
+    },
+    {
+      "tag": "concept-solar-sail",
+      "file": "astronomy-space/astronautics/solar-sail-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Photon packets offset-path displaced",
+      "change": "Added top: 2px; left: 2px; to .sls-photon-spark (L73-75). Paths are authored for the 78px SVG, which is centred in the 82px rig (2px inset), so 2px rather than 0.",
+      "verification": "Before: box (39,39), dots outside lower right. After: tool prints box at (2,2) (intended non-zero origin); normal-000 row 4 shows dots around the sail and bouncing off the membrane, none outside the tile.",
+      "sideEffects": "Tool line remains by design."
+    },
+    {
+      "tag": "physics-coriolis-deflection",
+      "file": "physics/mechanics/coriolis-deflection-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Projectile packet displaced and never visible",
+      "change": "Added top: 0; left: 0; to .projectile-packet (L112-114).",
+      "verification": "Before: box (59,59), no green packet in any frame. After: green packet visible on the deflected curve in frames 2-4 (normal-000 row 12) and at the start point in reduced. Tool prints box at (-4,-4) from the existing -4px margin (centres the 8px dot), left as is.",
+      "sideEffects": "Tool line remains by design (existing margin)."
+    },
+    {
+      "tag": "physics-orbital-resonance",
+      "file": "astronomy-space/orbital-gravitation/orbital-resonance-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Three moons displaced off orbits",
+      "change": "Added top: 0; left: 0; to .moon-1/.moon-2/.moon-3 (L82-84, L97-99, L112-114).",
+      "verification": "Before: boxes (59-61), no moons in frames. After: normal-001 row 1 shows red, cyan and green moons on their three rings in all frames; reduced shows them on the rings. Tool prints (-3,-3)/(-4,-4) from existing negative margins, left as is.",
+      "sideEffects": "Tool lines remain by design."
+    },
+    {
+      "tag": "concept-kettle-lake",
+      "file": "earth-sciences/geology/kettle-lake-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Ice-core animation overrides transform attribute",
+      "change": "Wrapped in <g transform=\"translate(38, 54)\"> with the animated .kl-ice-core-group inside (L122-126); changed that group's transform-origin from 38px 54px to 0 0 (L53) because the origin is now local.",
+      "verification": "Before: ISSUES css-transform-overrides-svg-attribute, ice diamond top-left in frames 2-4. After: ISSUES line gone; normal-000 row 7 shows the ice shrinking and sinking inside the kettle.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-aludel-sublimer",
+      "file": "chemistry/alchemy-hermetica/aludel-sublimer-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Vapour parcels and crystals scale about SVG origin",
+      "change": "Added transform-box: fill-box; transform-origin: center; to .as-vapor-parcel (L41-42) and .as-crystals (L74-75).",
+      "verification": "Before: four svg-turns-about-origin lines, scattered red dots outside vessel. After: all four lines gone; normal-000 row 6 parcels rise straight up the centre line and crystals stay on the vessel.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-bragg-spectrometer",
+      "file": "physics/condensed-matter/bragg-spectrometer-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Ion-burst flash scales about SVG origin",
+      "change": "Added transform-box: fill-box; transform-origin: center; to .bs-ion-burst (L75-76).",
+      "verification": "Before: svg-turns-about-origin line (drift 26px). After: line gone. The flash only shows for a few percent of the 4s alternate cycle so the four frames cannot capture it; justified from keyframe arithmetic (scale about own centre now). Reduced row 11 shows the dot on the chamber end.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-claude-glass",
+      "file": "arts-culture/optical-media/claude-glass-concept.js",
+      "versions": [],
+      "status": "not-a-defect",
+      "finding": "svg-turns-about-origin on specular arc (sweep-only)",
+      "change": "none",
+      "verification": "Drift is up to 4px (scaleX 0.9-1.1 on an arc 22-54 wide); no visible fault on normal-000 row 10.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-onetime-pad",
+      "file": "mathematics/cryptography-information/onetime-pad-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Ember particles scale about SVG origin",
+      "change": "Added transform-box: fill-box; transform-origin: center; to .op-embers circle (L65-66).",
+      "verification": "Before: four ember svg-turns-about-origin lines (drift 46-82px). After: those lines gone; embers now rise from the fire edge on normal-000 row 8.",
+      "sideEffects": "g.op-sheet-tear op-tear-away still reports a 11px drift (rotate about 0,0); not in the finding's fix, left unchanged. Coordinator may want a follow-up."
+    },
+    {
+      "tag": "concept-schlieren-airflow",
+      "file": "physics/waves-optics/schlieren-airflow-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Thermal plume scales about SVG origin",
+      "change": "Added transform-origin: 38px 40px; to .so-thermal-plume (L40), as the finding proposed.",
+      "verification": "Before: plume drift 14px sideways. After: so-thermal-plume line gone; plume stays above the candle on normal-000 row 9.",
+      "sideEffects": "path so-shock-expand still reports a 5px drift (centre -13,0 inside a translated group); not in the finding, left unchanged."
+    },
+    {
+      "tag": "physics-rayleigh-taylor",
+      "file": "physics/fluid-dynamics/rayleigh-taylor-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Vortex curls rotate about SVG origin",
+      "change": "Added transform-box: fill-box; transform-origin: center; to .vortex-curl (L64-65). Chose conservative option: both curls keep the same rotation direction (no mirrored sign).",
+      "verification": "Before: two lines with drift 144px and 207px. After: both lines gone; curls spin in place near the interface on normal-001 row 2.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-funicular",
+      "file": "engineering-technology/transport-commerce/funicular-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Tram cars' offset-path shifted by flex static position",
+      "change": "Added top:0; left:0 to .fun-car-a and .fun-car-b rules (L79-81, L100-102 approx).",
+      "verification": "Before ISSUES for both cars, cars mostly off tile; after no ISSUES, cars ride the track on all four frames and in reduced sheet (row 2).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-kamea-square",
+      "file": "imagination-belief/magic-occult/kamea-square-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Tracing spark displaced",
+      "change": "Added top:0; left:0 to .km-sigil-spark.",
+      "verification": "ISSUES gone; spark now inside grid on sigil in frames (row 5).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-pantograph",
+      "file": "engineering-technology/mechanisms-tools/pantograph-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Tracer and pen dots displaced",
+      "change": "Added top:0; left:0 to .pnt-tracer and .pnt-pen.",
+      "verification": "ISSUES gone; dots now on the board curves (row 3).",
+      "sideEffects": "The rigid linkage SVG still rotates separately from the dots (reviewer's second point); not changed."
+    },
+    {
+      "tag": "concept-pyrosome",
+      "file": "life-sciences/marine-life/pyrosome-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Sparks run outside colony body",
+      "change": "Path authored in SVG coords (86x48) centred in 96x74 stage: set top:13px; left:5px on .pyr-bio-spark (the centring offset).",
+      "verification": "Before ISSUES for both sparks, sparks outside body; after sparks travel along zooid rows inside body (row 4). Remaining ISSUES line now reports box at (5,13), which is the intended offset (the tool only checks for non-zero position).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-spirograph",
+      "file": "mathematics/geometry-patterns/spirograph-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Stylus dot does not trace rosette",
+      "change": "Added top:0; left:0 to .spg-stylus only (conservative, per addendum).",
+      "verification": "ISSUES gone; dot now over the rosette instead of outside the ring (row 1).",
+      "sideEffects": "Partial: the rosette SVG rotates (5.6s) while the dot's path is fixed, so the dot still does not exactly ride the curve. Fixing needs restructuring (dot inside rotating group); not done. Coordinator may mark needs-owner-decision for that remainder."
+    },
+    {
+      "tag": "physics-gravitational-redshift",
+      "file": "physics/relativity/gravitational-redshift-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Photon pulse displaced from beam",
+      "change": "Added top:0; left:0 to .photon-pulse.",
+      "verification": "Dot now climbs the beam (normal-001 row 1). Tool still prints box at (-4,-4): that is the intentional -4px centring margin.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-roche-limit",
+      "file": "astronomy-space/orbital-gravitation/roche-limit-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Infalling moon displaced",
+      "change": "Added top:0; left:0 to .satellite-approach, margin kept.",
+      "verification": "Moon now visible on orbit at all four frames and in reduced (row 12). Tool prints box at (-7,-7): the intentional centring margin.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-punchcutting-matrix",
+      "file": "arts-culture/print-typography/punchcutting-matrix-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Impact spark animated at SVG origin",
+      "change": "Wrapped in outer <g transform=\"translate(38, 44)\">, inner <g class=\"pm-impact-spark\"> animated (markup ~L121-127).",
+      "verification": "No tool issue was printed before or after (this finding was not sweep-measured). Spark is only visible 72-80% of the cycle so frames at 7/31/55/79% barely show it; justified by transform arithmetic (scale now about the strike point). Rows identical otherwise; reduced unchanged.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-aqua-regia",
+      "file": "chemistry/alchemy-hermetica/aqua-regia-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Bubbles scale about SVG origin",
+      "change": "Added transform-box: fill-box; transform-origin: center to .ar-bubbles circle.",
+      "verification": "4 svg-turns-about-origin lines gone; bubbles rise in place (row 6).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-bunsen-spectroscope",
+      "file": "physics/spectroscopy/bunsen-spectroscope-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Flame scales about origin, no base fill",
+      "change": "Added fill: #f97316; transform-box: fill-box; transform-origin: 50% 100% to .bs-flame-glow.",
+      "verification": "ISSUES gone; flame sits on the bead in frames and is orange in the reduced sheet (row 11, was invisible).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-enigma-rotors",
+      "file": "mathematics/cryptography-information/enigma-rotors-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Stepping pawls rotate about origin",
+      "change": "Added transform-box: fill-box; transform-origin: center bottom to .en-pawl (group pivot, not per-pawl).",
+      "verification": "ISSUES gone; pawl ticks stay at rotor tops (row 8).",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-poulsen-telegraphone",
+      "file": "physics/acoustics/poulsen-telegraphone-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Flux group scales about origin (sweep-only)",
+      "change": "Added transform-box: fill-box; transform-origin: center to .pt-mag-flux.",
+      "verification": "ISSUES gone. The 3px drift was hard to see on the sheet, but the fix is the plain intended pivot with no other visible change (row 9 same as before). Coordinator may treat as not-a-defect if preferred.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-subduction-zone",
+      "file": "earth-sciences/geology/subduction-zone-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Dewatering bubbles scale about origin",
+      "change": "Added transform-box: fill-box; transform-origin: center to .sz-fluids circle.",
+      "verification": "3 svg-turns-about-origin lines gone; bubbles rise (row 7).",
+      "sideEffects": "Remaining sweep lines about svg rect.sz-crust-block 'own position -3,-2' are not in my finding and untouched; they appear unchanged before/after."
+    },
+    {
+      "tag": "concept-gravitational-lensing",
+      "file": "physics/relativity/gravitational-lensing-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Photons displaced from their curved paths",
+      "change": "Added top: 0; left: 0 to .grv-geodesic-ray (lines 92-93).",
+      "verification": "Before: offset-path-displaced r1/r2 at (57,49). After: no ISSUES line. normal-000 row 1: photons now ride the ring paths and stay inside the tile; svg is inset:0 so origin matches.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-lummer-gehrcke-plate",
+      "file": "physics/spectroscopy/lummer-gehrcke-plate-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Photon runs displaced from the drawn ray path",
+      "change": "Added top: 4px; left: 7px to .lg-photon-packet (SVG is 76x72 centred in 90x80 stage, inset (7,4)); path unchanged.",
+      "verification": "Before: box at (42,37). After: box at (7,4) (intentional, still flagged by the tool because non-zero). normal-000 row 12: photon travels along the plate zigzag; reduced-000 shows it at the entrance prism.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-pelican-still",
+      "file": "chemistry/alchemy-hermetica/pelican-still-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Reflux droplets travel beside the flask",
+      "change": "Added top: 7px; left: 9px to .ps-reflux-droplet (svg 78x64 centred in 96x78 stage); path unchanged.",
+      "verification": "Before: box at (46,37). After: box at (9,7) (intentional offset, tool still lists non-zero). normal-000 row 4: droplets now run along the return arms; reduced-000 row 4 no stray dots beside flask.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-rutherford-scattering",
+      "file": "physics/quantum-atomic/rutherford-scattering-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Back-scattered alpha particle does not follow its drawn trajectory",
+      "change": "Added top: 0; left: 0 to .rth-alpha-scatter (svg is inset:0 so same origin).",
+      "verification": "Before: box at (41,35). After: no ISSUES line. normal-000 row 2: particle visible on the white deflection curve.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-zeppelin-lattice-girder",
+      "file": "astronomy-space/aeronautics/zeppelin-lattice-girder-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Spark dots travel outside the girder ring",
+      "change": "Added top: 4px; left: 7px to .zg-spoke-spark (svg 76x72 centred in 90x80 stage).",
+      "verification": "Before: box at (43,38). After: (7,4) (intentional; tool still lists it). normal-000 row 9: sparks along spokes inside the ring; reduced row 9 has no stray dot.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-hohmann-transfer",
+      "file": "astronomy-space/orbital-gravitation/hohmann-transfer-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Planets and transfer craft run displaced and clipped",
+      "change": "Added top: 0; left: 0 to .planet-inner, .planet-outer, .transfer-craft, keeping their negative margins.",
+      "verification": "Before: boxes at (58,58)/(56,56)/(58,58). After: boxes at (-5,-5) etc. (the margin centring; tool still lists it). normal-001 row 1: planets sit on the dashed orbits and craft on the transfer ellipse, nothing clipped.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-cross-staff",
+      "file": "engineering-technology/navigation-cartography/cross-staff-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "v1 sliding cross-piece loses its translate(38,36.5) placement",
+      "change": "Changed @keyframes cs-slide to translate(28px, 36.5px) -> translate(46px, 36.5px) (same -10..+8 slide about 38). Chose keyframes over a wrapper because the v2 patch sets transform:translate(38px,36.5px) on the same element and a wrapper would double the offset in v2.",
+      "verification": "Before: tool said part drawn 47px from place; after: 8px (that is just the slide amplitude, intentional). normal-000 row 6 (v1): crosspiece now on the staff, sliding. Row 7 (v2) looks identical to before.",
+      "sideEffects": "The tool still prints a css-transform-overrides line for v1 because the attribute remains; it is the slide amplitude, correct."
+    },
+    {
+      "tag": "concept-verge-foliot",
+      "file": "engineering-technology/horology/verge-foliot-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Crown wheel animation overrides its placement transform",
+      "change": "Changed @keyframes vf-crown-step to translate(18px, 32px) / translate(18px, 31px) / translate(18px, 32px).",
+      "verification": "Before: drawn 37px from place. After: tool reports no line for it. normal-000 row 8: saw-tooth wheel is between the pallets, matching the reduced-motion frame.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-arbor-dianae",
+      "file": "chemistry/alchemy-hermetica/arbor-dianae-concept.js",
+      "versions": [],
+      "status": "not-a-defect",
+      "finding": "Sweep-only: ad-seed pulse about origin",
+      "change": "No change.",
+      "verification": "Sheet rows normal-000 row 5: seed ellipse at flask base shows no visible shift; drift is up to 4px on a glowing pool.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-campbell-stokes",
+      "file": "earth-sciences/meteorology-atmosphere/campbell-stokes-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Burn ember scales about the SVG origin",
+      "change": "Added transform-box: fill-box; transform-origin: center to .cs-burn-ember.",
+      "verification": "Before: drift up to 23px; after: no ISSUES line. normal-000 row 11: ember stays at the burn point on the card track in all frames.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-filar-micrometer",
+      "file": "astronomy-space/astronomy-astrometry/filar-micrometer-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Binary stars drift diagonally instead of pulsing in place",
+      "change": "Added transform-box: fill-box; transform-origin: center to .fm-binary-primary and .fm-binary-secondary.",
+      "verification": "Before: drift 8/9px; after: no ISSUES lines. normal-000 row 10: stars hold position.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-pythagorean-monochord",
+      "file": "arts-culture/music-instruments/pythagorean-monochord-concept.js",
+      "versions": [],
+      "status": "not-a-defect",
+      "finding": "Sweep-only: mc-harmonic-wave scales about origin",
+      "change": "No change.",
+      "verification": "normal-000 row 3: vibration of a 0.1s string wave; 3px drift is not visibly wrong.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-hydraulic-jump",
+      "file": "physics/fluid-dynamics/hydraulic-jump-concept.js",
+      "versions": [],
+      "status": "not-a-defect",
+      "finding": "Sweep-only: jump-roller turbulence about origin",
+      "change": "No change.",
+      "verification": "normal-001 row 2: the roller reads as turbulent jitter in the jump; 6px drift in a 0.4s tremble is not a visible fault; frames identical before and after.",
+      "sideEffects": "none"
     }
   ]
 }

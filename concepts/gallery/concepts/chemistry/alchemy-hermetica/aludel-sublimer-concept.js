@@ -38,6 +38,8 @@ const aludelSublimerStyles = `
   /* Discrete sublimation vapor parcels ascending through pots */
   .as-vapor-parcel {
     fill: #ff5252;
+    transform-box: fill-box;
+    transform-origin: center;
     filter: drop-shadow(0 0 5px #ff1744) drop-shadow(0 0 3px #ffd600);
   }
 
@@ -69,6 +71,8 @@ const aludelSublimerStyles = `
   /* Ruby crystalline cinnabar encrustations growing on upper pot walls */
   .as-crystals {
     fill: #ff1744;
+    transform-box: fill-box;
+    transform-origin: center;
     animation: as-crystallize 2s ease-in-out infinite alternate;
   }
 

@@ -81,6 +81,8 @@ const enigmaStyles = `
 
   /* Stepping pawl mechanical click */
   .en-pawl {
+    transform-box: fill-box;
+    transform-origin: center bottom;
     stroke: #69f0ae;
     animation: en-pawl-step 0.75s ease-in-out infinite alternate;
   }

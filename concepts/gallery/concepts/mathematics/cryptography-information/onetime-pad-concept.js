@@ -62,6 +62,8 @@ const onetimePadStyles = `
   /* Sparks and ash particles rising */
   .op-embers circle {
     fill: #ffab40;
+    transform-box: fill-box;
+    transform-origin: center;
     animation: op-ember-fly 1.5s ease-out infinite;
   }
 

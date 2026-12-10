@@ -61,6 +61,8 @@ const rtStyles = `
     fill: none;
     stroke: #ffcc00;
     stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: center;
     animation: vortex-roll 3.6s ease-in-out infinite alternate;
   }
 

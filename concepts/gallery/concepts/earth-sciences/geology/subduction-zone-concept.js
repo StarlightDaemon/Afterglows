@@ -81,6 +81,8 @@ const subductionStyles = `
 
   /* Dewatering volatile fluid bubbles rising from slab */
   .sz-fluids circle {
+    transform-box: fill-box;
+    transform-origin: center;
     fill: #80d8ff;
     animation: sz-fluid-rise 2s ease-in infinite;
   }

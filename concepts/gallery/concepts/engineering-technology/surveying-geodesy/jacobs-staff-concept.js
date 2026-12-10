@@ -124,9 +124,11 @@ class ConceptJacobsStaff extends HTMLElement {
             </g>
 
             <!-- Celestial Target Star (Top Right) -->
-            <g class="js-target-star" transform="translate(68, 12)">
-              <circle cx="0" cy="0" r="2" fill="#ffe082" />
-              <polygon points="0,-4 1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1" fill="#ffffff" />
+            <g transform="translate(68, 12)">
+              <g class="js-target-star">
+                <circle cx="0" cy="0" r="2" fill="#ffe082" />
+                <polygon points="0,-4 1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1" fill="#ffffff" />
+              </g>
             </g>
 
             <!-- Horizon Reference Line (Bottom Right) -->

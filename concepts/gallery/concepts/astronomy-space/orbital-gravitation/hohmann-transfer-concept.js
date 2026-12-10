@@ -68,6 +68,8 @@ const hohmannStyles = `
     position: absolute;
     width: 10px;
     height: 10px;
+    top: 0;
+    left: 0;
     margin: -5px 0 0 -5px;
     border-radius: 50%;
     background: #00e5ff;
@@ -81,6 +83,8 @@ const hohmannStyles = `
     position: absolute;
     width: 12px;
     height: 12px;
+    top: 0;
+    left: 0;
     margin: -6px 0 0 -6px;
     border-radius: 50%;
     background: #00ff66;
@@ -95,6 +99,8 @@ const hohmannStyles = `
     position: absolute;
     width: 9px;
     height: 9px;
+    top: 0;
+    left: 0;
     margin: -4.5px 0 0 -4.5px;
     border-radius: 50%;
     background: #ffffff;

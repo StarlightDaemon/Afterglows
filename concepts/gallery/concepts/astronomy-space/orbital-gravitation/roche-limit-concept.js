@@ -62,6 +62,8 @@ const rocheStyles = `
   /* Approaching & Disrupting Moon */
   .satellite-approach {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 14px;
     height: 14px;
     margin: -7px 0 0 -7px;

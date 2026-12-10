@@ -106,6 +106,8 @@ const aragoStyles = `
   /* Traveling diffracted photon packet racing in along the rim-to-center ray */
   .arg-photon-packet {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 4px;
     height: 4px;
     border-radius: 50%;

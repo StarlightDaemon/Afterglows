@@ -63,9 +63,9 @@ const vergeFoliotStyles = `
   }
 
   @keyframes vf-crown-step {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-1px); }
-    100% { transform: translateY(0); }
+    0% { transform: translate(18px, 32px); }
+    50% { transform: translate(18px, 31px); }
+    100% { transform: translate(18px, 32px); }
   }
 
   .vf-iron-frame {

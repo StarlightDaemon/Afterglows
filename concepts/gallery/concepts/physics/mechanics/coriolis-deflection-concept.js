@@ -110,6 +110,8 @@ const coriolisStyles = `
   /* Moving projectile packet */
   .projectile-packet {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 8px;
     height: 8px;
     margin: -4px 0 0 -4px;

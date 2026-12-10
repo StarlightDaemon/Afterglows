@@ -96,6 +96,8 @@ const spirographStyles = `
   /* Stylus pen tip dot */
   .spg-stylus {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 6px;
     height: 6px;
     border-radius: 50%;

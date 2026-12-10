@@ -50,8 +50,8 @@ const crossStaffStyles = `
   }
 
   @keyframes cs-slide {
-    0% { transform: translateX(-10px); }
-    100% { transform: translateX(8px); }
+    0% { transform: translate(28px, 36.5px); }
+    100% { transform: translate(46px, 36.5px); }
   }
 
   /* Star Sight Ray (Upper Tip to Celestial Star) */

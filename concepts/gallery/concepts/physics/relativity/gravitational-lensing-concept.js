@@ -90,6 +90,8 @@ const gravLensStyles = `
   /* Bold photons bending around curved geodesic paths */
   .grv-geodesic-ray {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 5px;
     height: 5px;
     border-radius: 50%;

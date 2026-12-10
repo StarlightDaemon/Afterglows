@@ -118,10 +118,12 @@ class ConceptPunchcuttingMatrix extends HTMLElement {
             </g>
 
             <!-- Striking Impact Spark Flash -->
-            <g class="pm-impact-spark" transform="translate(38, 44)">
-              <circle cx="0" cy="0" r="3" fill="#ffffff" filter="drop-shadow(0 0 3px #ffeb3b)" />
-              <line x1="-5" y1="-3" x2="5" y2="3" stroke="#ffeb3b" stroke-width="0.8" />
-              <line x1="-3" y1="4" x2="3" y2="-4" stroke="#ffeb3b" stroke-width="0.8" />
+            <g transform="translate(38, 44)">
+              <g class="pm-impact-spark">
+                <circle cx="0" cy="0" r="3" fill="#ffffff" filter="drop-shadow(0 0 3px #ffeb3b)" />
+                <line x1="-5" y1="-3" x2="5" y2="3" stroke="#ffeb3b" stroke-width="0.8" />
+                <line x1="-3" y1="4" x2="3" y2="-4" stroke="#ffeb3b" stroke-width="0.8" />
+              </g>
             </g>
 
             <!-- Typefounder's Eyeglass Magnifier / Graver Tool at Right -->

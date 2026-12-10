@@ -98,6 +98,8 @@ const rutherfordStyles = `
   /* Alpha particle 2: Coulomb hyperbolic backscatter */
   .rth-alpha-scatter {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 5px;
     height: 5px;
     border-radius: 50%;

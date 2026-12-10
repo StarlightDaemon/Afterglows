@@ -41,6 +41,8 @@ const pelicanStillStyles = `
   /* Discrete reflux condensate droplets traveling down return arms */
   .ps-reflux-droplet {
     position: absolute;
+    top: 7px;
+    left: 9px;
     width: 4px;
     height: 4px;
     border-radius: 50%;

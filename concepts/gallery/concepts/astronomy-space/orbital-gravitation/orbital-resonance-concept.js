@@ -79,6 +79,8 @@ const resonanceStyles = `
   /* Orbiting Moons (Periods: 2s, 4s, 8s -> 1:2:4 Laplace Resonance) */
   .moon-1 {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;
@@ -92,6 +94,8 @@ const resonanceStyles = `
 
   .moon-2 {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 7px;
     height: 7px;
     margin: -3.5px 0 0 -3.5px;
@@ -105,6 +109,8 @@ const resonanceStyles = `
 
   .moon-3 {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 8px;
     height: 8px;
     margin: -4px 0 0 -4px;

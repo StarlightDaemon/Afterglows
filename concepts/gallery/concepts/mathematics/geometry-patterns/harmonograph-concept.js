@@ -52,6 +52,8 @@ const harmonographStyles = `
   /* Drawing pen stylus point */
   .hrm-pen {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 6px;
     height: 6px;
     border-radius: 50%;

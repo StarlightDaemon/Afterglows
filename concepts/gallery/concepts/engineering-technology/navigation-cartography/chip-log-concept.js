@@ -53,7 +53,7 @@ const chipLogStyles = `
 
   /* Rotating Hand Reel Spool */
   .cl-reel-spool {
-    transform-origin: 22px 24px;
+    transform-origin: 16px 16px;
     animation: cl-reel-spin 2s linear infinite;
   }
 

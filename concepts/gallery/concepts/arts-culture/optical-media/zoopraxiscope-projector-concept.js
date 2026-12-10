@@ -143,10 +143,12 @@ class ConceptZoopraxiscopeProjector extends HTMLElement {
             <line x1="72" y1="12" x2="72" y2="60" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
 
             <!-- Projected Animated Silhouette on Screen -->
-            <g transform="translate(68, 36)" class="zp-screen-anim">
-              <polygon points="0,-4 3,-2 2,0 -2,0" fill="#212121" />
-              <line x1="-1" y1="0" x2="-2" y2="4" stroke="#212121" stroke-width="1" />
-              <line x1="1" y1="0" x2="2" y2="4" stroke="#212121" stroke-width="1" />
+            <g transform="translate(68, 36)">
+              <g class="zp-screen-anim">
+                <polygon points="0,-4 3,-2 2,0 -2,0" fill="#212121" />
+                <line x1="-1" y1="0" x2="-2" y2="4" stroke="#212121" stroke-width="1" />
+                <line x1="1" y1="0" x2="2" y2="4" stroke="#212121" stroke-width="1" />
+              </g>
             </g>
           </svg>
         </div>

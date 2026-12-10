@@ -90,6 +90,8 @@ const brachistochroneStyles = `
   /* Moving particles along paths */
   .cycloid-runner {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 8px;
     height: 8px;
     margin: -4px 0 0 -4px;
@@ -103,6 +105,8 @@ const brachistochroneStyles = `
 
   .linear-runner {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;
@@ -116,6 +120,8 @@ const brachistochroneStyles = `
 
   .circle-runner {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;

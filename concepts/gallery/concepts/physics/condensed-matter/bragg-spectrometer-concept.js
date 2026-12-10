@@ -72,6 +72,8 @@ const braggSpectrometerStyles = `
 
   /* Ionization current pulse */
   .bs-ion-burst {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: bs-ion-flash 4s ease-in-out infinite alternate;
   }
 

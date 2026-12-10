@@ -40,6 +40,7 @@ const remontoireStyles = `
     stroke: #00e5ff;
     stroke-width: 1.4;
     fill: none;
+    transform-origin: 38px 36px;
     animation: rm-spring-breathe 2.4s ease-in-out infinite alternate;
   }
 
@@ -121,7 +122,7 @@ class ConceptRemontoireSpring extends HTMLElement {
             </g>
 
             <!-- Intermediate Constant-Force Hairspring (Archimedean Spiral Coil) -->
-            <g style="transform-origin: 38px 36px;">
+            <g>
               <path class="rm-spiral-spring" d="M 38 36 
                        A 3 3 0 0 1 38 42 
                        A 6 6 0 0 1 38 30 

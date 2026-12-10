@@ -63,6 +63,8 @@ const pyrosomeStyles = `
   /* Bioluminescent zooid spark traveling down the colony tube */
   .pyr-bio-spark {
     position: absolute;
+    top: 13px;
+    left: 5px;
     width: 7px;
     height: 7px;
     border-radius: 50%;

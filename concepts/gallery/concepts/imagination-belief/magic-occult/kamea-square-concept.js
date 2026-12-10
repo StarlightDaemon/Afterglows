@@ -70,6 +70,8 @@ const kameaStyles = `
   /* Planetary tracing spark traversing numbers 1 -> 9 sequentially */
   .km-sigil-spark {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 7px;
     height: 7px;
     border-radius: 50%;

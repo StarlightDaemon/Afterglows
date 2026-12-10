@@ -126,6 +126,8 @@ const planimeterStyles = `
   /* Tracer pin point following the boundary path */
   .plm-tracer-pin {
     position: absolute;
+    top: 6px;
+    left: 6px;
     width: 8px;
     height: 8px;
     border-radius: 50%;

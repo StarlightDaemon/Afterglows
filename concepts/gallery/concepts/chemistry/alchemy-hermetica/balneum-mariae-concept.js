@@ -51,6 +51,8 @@ const balneumMariaeStyles = `
   /* Distillate droplets falling from alembic beaks into receivers */
   .bm-drop {
     fill: #ffffff;
+    transform-box: fill-box;
+    transform-origin: center;
     filter: drop-shadow(0 0 5px #4fc3f7) drop-shadow(0 0 3px #ffffff);
   }
 
@@ -86,6 +88,7 @@ const balneumMariaeStyles = `
   /* Gentle flame underneath */
   .bm-flame {
     fill: #ffb74d;
+    transform-box: fill-box;
     transform-origin: center;
     animation: bm-heat 0.8s ease-in-out infinite alternate;
   }

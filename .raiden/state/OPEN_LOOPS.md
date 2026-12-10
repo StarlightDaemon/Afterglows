@@ -5,7 +5,7 @@
 ## Active
 
 - **LOOP-012 · open · gate: owner** · Animation gallery audit of 2026-12-09 and
-  its fix wave (D-020). Done on branch `claude/audit-fixes`: 37 sources fixed,
+  its fix wave (D-020). Done on branch `claude/audit-fixes`: 37 sources fixed in wave 1,
   recorded in `SNAPSHOTS/gallery-audit-2026-12/` and checked by rendering each
   changed version before and after. **Next:** the owner reviews the before and
   after frames and merges (merging deploys). Still open after that: Slinky
@@ -13,13 +13,16 @@
   wrapper standard; adding the audit's mechanical checks to the test scripts.
   **Reviewer pass finished 2026-12-10** (all 1,005 modules read): the 785
   modules of the second pass have 11 high and 88 medium findings in 96
-  animations, none fixed yet. Two thirds come from four repeated mistakes: an
-  `offset-path` element displaced by its resting position (25), a CSS
-  transform animation replacing an SVG `transform` attribute (6), SVG parts
-  turning about the drawing origin (15), and still frames whose colour or
-  position exists only in keyframes (22). The other 31 are one-off errors.
-  About 420 low-severity findings are also open. Fixing any of these is a
-  further owner-approved wave. The full report is kept outside the repository in the workspace
+  animations. **Wave 2 (2026-12-10, same branch)** fixed the three mechanical
+  groups in 48 more sources: displaced `offset-path` elements, SVG `transform`
+  attributes replaced by a CSS animation, and SVG parts turning about the
+  drawing origin. That covers 10 of the 11 high findings. Still open from the
+  second pass: Peaucellier Linkage (high: the drawn linkage never moves), 22
+  still frames whose colour or position exists only in keyframes, 31 one-off
+  errors, and about 420 low-severity findings. Not changed in wave 2 because
+  their sources carry bound visual evidence: Binary Geothermal Power, Ekman
+  Spiral, and the v2 visual-standard versions of Butter Churn, Forge Bellows
+  and Treadwheel Crane (measured leads only). The full report is kept outside the repository in the workspace
   `docs/audit-reports/animation-audit-2026-12-09/`.
 
 - **LOOP-011 · held: owner** · Confirm the intended GitHub publication permissions and record the owner’s decision. The December 3 workspace handoff holds the evidence.

@@ -85,6 +85,8 @@ const pneumaticStyles = `
   /* Traveling cylindrical capsule carrier */
   .pnu-capsule {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 28px;
     height: 14px;
     background: linear-gradient(90deg, #d6ffe0, #00aa22 30%, #00aa22 70%, #d6ffe0);

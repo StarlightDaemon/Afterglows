@@ -98,6 +98,8 @@ const myceliumStyles = `
   /* Action potential electrical signal pulses traveling through hyphae */
   .myc-signal-packet {
     position: absolute;
+    top: 23px;
+    left: -1.5px;
     width: 4px;
     height: 4px;
     border-radius: 50%;

@@ -21,6 +21,9 @@ trail some of these entries reference.
 - Fixed missing or misplaced parts: Mantis forearms, Venus Flytrap's second lobe, Microscope magnification labels, a Time Dilation arrowhead, Binary Counter v2 layout, Tape Reels v2, Jack-in-the-box v1, Polaroid v1 and Spirit Box v2.
 - Fixed loops and geometry: Fibonacci, Pulse, Bio v2, Ladybug, Loom, Billiards, Yo-yo v2, Asteroid, Woodpecker v1, Weathervane v1 and the Saussure Hygrometer hair.
 - Reduced-motion still frames now show the subject for Bunsen, Moon Phase, Comet, Asteroid, Prism and Fractal Tree.
+- Parts that follow a path now ride it instead of running beside it or off the tile: Pneumatic Tube, Harmonograph, Funicular, Brachistochrone Curve, Coriolis Deflection, Hohmann Transfer, Roche Limit, Orbital Resonance and 17 more.
+- Parts that jumped to the top-left corner are back in place: Verge and Foliot, Cross-staff v1, Jacob's Staff, Kettle Lake, Zoopraxiscope and the Punchcutting Matrix spark.
+- Bubbles, flames, sparks and springs that drifted while scaling or turning now pulse about their own centre: Aqua Regia, Aludel Sublimer, Remontoire Spring, Laser Cavity Modes, Rayleigh-Taylor and 12 more.
 - Source changes are recorded in a second revision ledger (`.raiden/state/SNAPSHOTS/gallery-audit-2026-12/`), which the hash-pinning tests read.
 
 - Gallery search preserves spaces while typing. Removing an active filter with the keyboard keeps focus in the filter controls.

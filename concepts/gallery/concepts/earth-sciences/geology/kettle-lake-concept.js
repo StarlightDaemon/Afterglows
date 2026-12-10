@@ -49,7 +49,7 @@ const kettleLakeStyles = `
   /* Melting subterranean ice core sinking and slumping */
   .kl-ice-core-group {
     animation: kl-ice-melt-sink 3.2s ease-in-out infinite alternate;
-    transform-origin: 38px 54px;
+    transform-origin: 0 0;
   }
 
   @keyframes kl-ice-melt-sink {
@@ -117,8 +117,10 @@ class ConceptKettleLake extends HTMLElement {
             <line x1="50" y1="52" x2="68" y2="52" stroke="#90a4ae" stroke-width="1" stroke-dasharray="2 2" />
 
             <!-- Melting Detached Glacier Dead-Ice Block with Sink & Melt Animation -->
-            <g class="kl-ice-core-group" transform="translate(38, 54)">
-              <polygon points="0,-12 8,-2 4,6 -4,6 -8,-2" fill="#e0f7fa" stroke="#b2ebf2" stroke-width="1" />
+            <g transform="translate(38, 54)">
+              <g class="kl-ice-core-group">
+                <polygon points="0,-12 8,-2 4,6 -4,6 -8,-2" fill="#e0f7fa" stroke="#b2ebf2" stroke-width="1" />
+              </g>
             </g>
 
             <!-- Turquoise Kettle Lake Meltwater Pool filling the collapse basin -->

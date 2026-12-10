@@ -37,6 +37,7 @@ const schlierenStyles = `
 
   /* Ascending thermal turbulent density plume */
   .so-thermal-plume {
+    transform-origin: 38px 40px;
     animation: so-plume-rise 2.4s ease-in-out infinite;
   }
 
