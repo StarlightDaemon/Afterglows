@@ -7,8 +7,11 @@
 - **LOOP-012 · open · gate: owner** · Animation gallery audit of 2026-12-09 and
   its fix wave (D-020). Done on branch `claude/audit-fixes`: 37 sources fixed in wave 1,
   recorded in `SNAPSHOTS/gallery-audit-2026-12/` and checked by rendering each
-  changed version before and after. **Next:** the owner reviews the before and
-  after frames and merges (merging deploys). Still open after that: Slinky
+  changed version before and after. **Merged 2026-12-11:** the owner reviewed
+  all 104 changed animations live, before and after, and approved a
+  fast-forward push of the branch to `main` (no pull request; D-020). **Next:**
+  on hold at the owner's request: the remaining second-pass items listed
+  below. Still open from wave 1: Slinky
   v2/v3 redesign and ASCII v1 (owner decisions); the decision on a single
   wrapper standard; adding the audit's mechanical checks to the test scripts.
   **Reviewer pass finished 2026-12-10** (all 1,005 modules read): the 785

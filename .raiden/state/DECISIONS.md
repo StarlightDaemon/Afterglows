@@ -3,7 +3,7 @@
 ## D-020
 
 - Date: 2026-12-10
-- Status: Implemented on branch `claude/audit-fixes`; not merged (merging deploys; owner gate)
+- Status: Implemented. Merged into `main` on 2026-12-11 by a fast-forward push of `claude/audit-fixes`, approved by the owner after a live before and after review; no pull request
 - Context: The owner asked for a top-to-bottom audit of every animation on
   2026-12-09. An automated Chrome sweep covered all 1,005 modules and 1,575
   version renders; reviewers read 220 modules. No security problem and no load
@@ -56,6 +56,12 @@
 - Owner review: these fixes change what visitors see. Before and after frames
   for every changed version are in the workspace audit folder. This decision
   does not stand in for the owner's visual approval.
+- Merge (2026-12-11): the owner reviewed all 104 changed animations playing
+  side by side with their published versions, said they look solid, and
+  approved pushing the branch straight to `main` from the workspace machine.
+  That push deploys, uses the publication deploy key's ruleset bypass (see
+  LOOP-011), and skips the pull-request checks in `verify-site.yml`; the same
+  checks were run locally on the merged tree first.
 
 ## D-019
 
