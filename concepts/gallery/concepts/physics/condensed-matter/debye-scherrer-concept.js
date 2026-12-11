@@ -37,6 +37,7 @@ const debyeScherrerStyles = `
 
   /* Incident primary X-ray photon packet */
   .ds-xray-photon {
+    transform: translate(22px, 36px);
     animation: ds-xray-flight 1.6s linear infinite;
   }
 
@@ -49,6 +50,7 @@ const debyeScherrerStyles = `
 
   /* Polycrystalline powder diffraction cones expanding outward */
   .ds-diffraction-cones {
+    stroke: #34d399;
     animation: ds-cones-pulse 2s ease-in-out infinite alternate;
   }
 
@@ -59,6 +61,7 @@ const debyeScherrerStyles = `
 
   /* Symmetric Debye rings on unrolled cylindrical strip film with dynamic expansion */
   .ds-film-rings {
+    stroke: #34d399;
     animation: ds-rings-expand 2s ease-in-out infinite alternate;
     transform-origin: 38px 36px;
   }

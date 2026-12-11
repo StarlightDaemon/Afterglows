@@ -115,7 +115,7 @@ class ConceptTacheometerStadia extends HTMLElement {
             </g>
 
             <!-- Diaphragm Glass Spider-Web Stadia Reticle Crosshairs -->
-            <g class="ts-reticle-hairs" fill="none" stroke-width="0.8">
+            <g class="ts-reticle-hairs" fill="none" stroke="#00e676" stroke-width="0.8">
               <!-- Main Vertical Center Wire -->
               <line x1="38" y1="8" x2="38" y2="64" />
               <!-- Main Horizontal Center Crosshair Wire -->

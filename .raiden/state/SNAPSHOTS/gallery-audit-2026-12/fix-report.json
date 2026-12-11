@@ -1127,6 +1127,224 @@
       "change": "No change.",
       "verification": "normal-001 row 2: the roller reads as turbulent jitter in the jump; 6px drift in a 0.4s tremble is not a visible fault; frames identical before and after.",
       "sideEffects": "none"
+    },
+    {
+      "tag": "concept-arbor-dianae",
+      "file": "chemistry/alchemy-hermetica/arbor-dianae-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Silver tree trunk and branches are invisible with animations off",
+      "change": "L58 base stroke-dashoffset 40 -> 0 (keyframes set offset at 0% and 100%, so motion unchanged). Left dasharray 40 (the 40% dead-time note is a separate issue).",
+      "verification": "Before reduced sheet row showed subject missing; after shows it present. Normal sheet rows 1-7 identical before/after (ink and animation counts unchanged); node --check ok.Reduced row 1 now shows trunk and branches.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-coelostat-mirror",
+      "file": "astronomy-space/astronomy-astrometry/coelostat-mirror-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Solar beam and secondary mirror invisible with animations off",
+      "change": "Added base 'stroke: #ffca28' to .cm-sun-beam (L51) and 'stroke: #ffd700' to .cm-secondary-mirror (L62) in CSS; keyframes set stroke at 0%/100%.",
+      "verification": "Before reduced sheet row showed subject missing; after shows it present. Normal sheet rows 1-7 identical before/after (ink and animation counts unchanged); node --check ok.Reduced row 5 shows both beams and the secondary mirror.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-guilloche-rose-engine",
+      "file": "arts-culture/print-typography/guilloche-rose-engine-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Guilloche curves invisible with animations off",
+      "change": "Added 'stroke: #ea80fc' to .gr-guilloche-rings path (L61); keyframes set stroke both ends.",
+      "verification": "Before reduced sheet row showed subject missing; after shows it present. Normal sheet rows 1-7 identical before/after (ink and animation counts unchanged); node --check ok.Reduced row 4 shows rosette petals.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-soil-liquefaction",
+      "file": "earth-sciences/geology/soil-liquefaction-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Building has no resting position",
+      "change": "Added base 'transform: translate(32px, 24px)' to .sl-building (L56), the 50% keyframe position; keyframes set transform at 0/50/100. Did not deepen the sink (redesign).",
+      "verification": "Before reduced sheet row showed subject missing; after shows it present. Normal sheet rows 1-7 identical before/after (ink and animation counts unchanged); node --check ok.Reduced row 2 shows building on the ground.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-woodblock-kento",
+      "file": "arts-culture/print-typography/woodblock-kento-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Washi sheet black rectangle, kento marks vanish",
+      "change": "Base 'stroke: #ff7043' on .wk-kento-mark (L52); base 'fill: #fffde7; opacity: 0.9' on .wk-washi-sheet (L63-64); keyframes set all at 0%/100%.",
+      "verification": "Before reduced sheet row showed subject missing; after shows it present. Normal sheet rows 1-7 identical before/after (ink and animation counts unchanged); node --check ok.Reduced row 3 shows cream washi, block hidden under it as in the running animation, kento marks visible.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-de-haas-van-alphen",
+      "file": "physics/condensed-matter/de-haas-van-alphen-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Extremal Landau tube has no stroke outside keyframes",
+      "change": "Added 'stroke: #a855f7' to .landau-tube (L31); keyframes set stroke at 0%/100%. r stays 22 from attribute.",
+      "verification": "Before reduced sheet row showed subject missing; after shows it present. Normal sheet rows 1-7 identical before/after (ink and animation counts unchanged); node --check ok.Reduced row 7 shows the r=22 dashed tube.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-superfluid-fountain",
+      "file": "physics/condensed-matter/superfluid-fountain-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Heater disc has no fill outside keyframes",
+      "change": "Added 'fill: #f97316' to .heater-radiance (L41); keyframes set fill and opacity at 0%/100%.",
+      "verification": "Before reduced sheet row showed subject missing; after shows it present. Normal sheet rows 1-7 identical before/after (ink and animation counts unchanged); node --check ok.Reduced row 6 shows orange heater disc.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-chip-log",
+      "file": "engineering-technology/navigation-cartography/chip-log-concept.js",
+      "versions": [
+        "v1"
+      ],
+      "status": "fixed",
+      "finding": "v1 drogue board position exists only inside its keyframes, so with animation off it sits at the SVG corner",
+      "change": "Added `transform: translate(54px, 47px);` to .cl-drogue-bob base rule (v1 CSS, ~L78). Midpoint of keyframes (46..48). Keyframes set transform at 0% and 100%, so running motion unchanged. Earlier transform-origin change on the log line parts kept.",
+      "verification": "Reduced sheet row 4: board moved from top-left corner to the end of the line at the water. Normal row 4 identical to before in ink [0.4763 x4]; phaseDiff differs from main only due to the earlier unrelated transform-origin fix already in the worktree (ink same). v2 row 5 unchanged (ink 0.9386, 15 animations). Animation counts unchanged. node --check ok.",
+      "sideEffects": "The drogue board is drawn at the line end but small; fine."
+    },
+    {
+      "tag": "concept-debye-scherrer",
+      "file": "physics/condensed-matter/debye-scherrer-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Diffraction cones and film rings vanish in reduced-motion frame; photon parks top-left",
+      "change": "Added `transform: translate(22px, 36px);` to .ds-xray-photon (mid-travel on the beam), `stroke: #34d399;` to .ds-diffraction-cones and .ds-film-rings. All three animated properties are set at both 0% and 100% in keyframes, so running look is unchanged.",
+      "verification": "Reduced row 6: before, cones/rings absent and dot at top-left; after, cones and rings visible and photon on the beam. Normal row 6 ink identical [0.1754,0.1785,0.2043,0.1834]; 4 animations before/after.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-kaleidoscope",
+      "file": "arts-culture/toys-kinetics/kaleidoscope-concept.js",
+      "versions": [
+        "v2"
+      ],
+      "status": "fixed",
+      "finding": "v2 petals have no static transform, so the reduced-motion frame collapses the rosette",
+      "change": "Added `transform: rotate(var(--deg, 0deg)) translateX(20px);` to base .kalc-petal (v2 CSS, ~L165), same pose as v1's static petals. Keyframes set transform at 0/50/100%.",
+      "verification": "Reduced row 2: before one small star, after full six-colour rosette. Normal row 2 ink identical; v1 row 1 unchanged. 8 animations before/after.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-stroboscope",
+      "file": "arts-culture/optical-media/stroboscope-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Full-tile flash overlay toggles about 4.5 times per second (exceeds 3 flashes per second guideline)",
+      "change": "Rate arithmetic: period 0.22s, one on/off pulse per cycle (opacity 0 for 0-75%, 1 for 80-100%) = 1/0.22 = 4.55 flashes/s, above 3/s. Changed .strb-flash-overlay and .strb-lamp-pulse (authored in step) from 0.22s to 0.44s: 1/0.44 = 2.27 flashes/s (<= 2.5). Both durations kept equal so lamp and overlay stay in sync. Also added `opacity: 0;` to .strb-flash-overlay base so still frame is not permanently washed grey (keyframes set opacity at 0% and 100%). Edits at the two animation lines and one new line.",
+      "verification": "Reduced row 3: before whole tile grey wash, after dark tile, disc and lamp visible. Normal row 3: before frames wash/no/no/wash (period 0.22s); after wash/wash/no/no consistent with the slower period (flash still clearly alternates). Animation count 3 before/after. Spoke wheel (12s) untouched.",
+      "sideEffects": "Normal frames differ before/after as intended by the rate change. Strobe wheel illusion timing is relative to 12s spin and unchanged but the visual stroboscopic effect is now slower."
+    },
+    {
+      "tag": "physics-acoustic-streaming-vortex",
+      "file": "physics/acoustics/acoustic-streaming-vortex-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Sound-beam wavefronts have no stroke outside the keyframes, so they vanish in the reduced-motion frame",
+      "change": "Added `stroke: #38bdf8;` to .sound-beam (L30). Keyframes set stroke at 0% and 100%.",
+      "verification": "Reduced row 9: arcs absent before, five arcs present after. Normal row 9 ink identical; 4 animations.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-doppler-effect",
+      "file": "physics/waves-optics/doppler-effect-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Wavefront rings absent in the reduced-motion frame",
+      "change": "Added to .wave-front base: width 60px, height 60px, border 1.5px solid #00e5ff; and `backwards` fill mode on the animation so the staggered rings (delays 0.7-2.1s) stay at the 0% frame (size 0) instead of showing a 60px ring during the delay. Keyframes set width/height/border at 0% and 100%. Coordinator follow-up: replaced the single 60px resting size with staggered sizes on .wf-1 to .wf-4 (78, 56, 34, 12px) and gave .moving-source a resting transform: translateX(70px), so the still frame shows wavefronts bunched ahead of the source and stretched behind it. Keyframes unchanged (they set width, height and transform at 0% and 100%).",
+      "verification": "Reduced row 8: before only source and labels, after four overlapping rings. Normal row 8 ink identical to before [0.2072,0.1989,0.1927,0.2017]; 5 animations.",
+      "sideEffects": "In normal frames 1-2 (first loop only, during the 0.7-2.1s delays) tiny 3px cyan dots appear along the axis at the not-yet-started rings' centres (0% frame is a 0-size box with a 1.5px border). Not present in later loops; ink value unchanged to 4 decimals. Coordinator may judge."
+    },
+    {
+      "tag": "physics-wave-interference",
+      "file": "physics/waves-optics/wave-interference-concept.js",
+      "versions": [],
+      "status": "fixed",
+      "finding": "Ripples vanish in the reduced-motion frame (size only set in keyframes)",
+      "change": "Added to .wave-pulse base: width 60px, height 60px, `transform: translate(-50%, -50%)` (needed so rings centre on the sources; keyframes set it at 0%/100%), and `backwards` fill mode on the animation. Before the fix the delayed rings already showed a 3px border dot during delay; backwards reproduces that. Coordinator follow-up: replaced the single 60px resting size with staggered sizes on the four pulses of each source (92, 64, 37, 10px), so the still frame shows concentric ripples from both sources crossing. Keyframes unchanged.",
+      "verification": "Reduced row 7: before just sources/nodal lines, after two interfering rings centred on the sources. Normal row 7 ink identical [0.2806,0.2843,0.3223,0.3633]; 11 animations.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-chromatography",
+      "file": "chemistry/laboratory-chemistry/chromatography-concept.js",
+      "versions": [
+        "single"
+      ],
+      "status": "fixed",
+      "finding": "Reduced-motion frame loses the separated bands",
+      "change": "Added bottom:56px to .chm-solvent-front (L69) and resting bottom to .b-yellow 50px / .b-magenta 38px / .b-cyan 26px / .b-blue 18px (L~120-123). Keyframes set bottom and opacity at 0% and 100%, so running motion unchanged.",
+      "verification": "Reduced row 4: four coloured bands at distinct heights and solvent front at top. Check tool before/after: no ISSUES lines for this module in either run; animation counts unchanged; normal-mode ink values identical for all four frames; reduced sheet row read by eye: before missing subject, after shows it. node --check ok.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-dice",
+      "file": "arts-culture/games-sport/dice-concept.js",
+      "versions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "status": "fixed",
+      "finding": "Reduced-motion frame is almost empty: no pips, no score, dice parked at the left edge",
+      "change": "All three versions had the defect. Base rules now: v1 .dice-x translateX(64px), .dice-face.f6 opacity 1, .dice-score opacity 1; v2 .die-x.d1 translateX(38px), .d2 translateX(60px), d1 f4 and d2 f6 opacity 1, .dice-score opacity 1; v3 same with dicec-face and .dicec-score. Keyframes set both ends of every touched property (face keyframes use steps(1) so the implicit 100% never shows).",
+      "verification": "Reduced rows 1-3: v1 one die showing six with 'SIX', v2 and v3 two dice showing 4 and 6 with '4 + 6 = 10'. Check tool before/after: no ISSUES lines for this module in either run; animation counts unchanged; normal-mode ink values identical for all four frames; reduced sheet row read by eye: before missing subject, after shows it. node --check ok.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-nicol-prism",
+      "file": "physics/condensed-matter/nicol-prism-concept.js",
+      "versions": [
+        "single"
+      ],
+      "status": "fixed",
+      "finding": "All rays and the balsam film vanish in the reduced-motion frame",
+      "change": "Added stroke presentation attributes in markup: balsam #fde047, incident #cbd5e1, o-ray #ef4444, e-ray #38bdf8 with stroke-width 1.2 (L~133-147). Presentation attributes lose to the keyframes, which set stroke at both ends.",
+      "verification": "Reduced row 6: incident, o-ray, e-ray and balsam line drawn. Check tool before/after: no ISSUES lines for this module in either run; animation counts unchanged; normal-mode ink values identical for all four frames; reduced sheet row read by eye: before missing subject, after shows it. node --check ok.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "concept-tacheometer-stadia",
+      "file": "engineering-technology/surveying-geodesy/tacheometer-stadia-concept.js",
+      "versions": [
+        "single"
+      ],
+      "status": "fixed",
+      "finding": "Stadia reticle crosshairs invisible with animations off",
+      "change": "Added stroke=\"#00e676\" on the .ts-reticle-hairs group (L118).",
+      "verification": "Reduced row 5: crosshair and stadia wires visible. Check tool before/after: no ISSUES lines for this module in either run; animation counts unchanged; normal-mode ink values identical for all four frames; reduced sheet row read by eye: before missing subject, after shows it. node --check ok.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-chladni-plate",
+      "file": "physics/acoustics/chladni-plate-concept.js",
+      "versions": [
+        "single"
+      ],
+      "status": "fixed",
+      "finding": "Reduced-motion frame stacks both resonance modes and both frequency readouts",
+      "change": "Added opacity:0 to .mode-b and .freq-b base rules; rests on mode A (star pattern) with f = 2.48 kHz. Keyframes set explicit opacity at 0% and 100%, so swap unchanged.",
+      "verification": "Reduced row 7: one pattern and one readout. (Mode-a readout text is 2.48 kHz.) Check tool before/after: no ISSUES lines for this module in either run; animation counts unchanged; normal-mode ink values identical for all four frames; reduced sheet row read by eye: before missing subject, after shows it. node --check ok.",
+      "sideEffects": "none"
+    },
+    {
+      "tag": "physics-peltier-thermoelectric",
+      "file": "physics/thermal-statistical/peltier-thermoelectric-concept.js",
+      "versions": [
+        "single"
+      ],
+      "status": "fixed",
+      "finding": "Current-loop wires have no stroke outside the keyframes",
+      "change": "Added stroke:#fbbf24 to .current-arrow (L52). Keyframes set stroke at 0% and 100%.",
+      "verification": "Reduced row 8: amber current wires visible. Check tool before/after: no ISSUES lines for this module in either run; animation counts unchanged; normal-mode ink values identical for all four frames; reduced sheet row read by eye: before missing subject, after shows it. node --check ok.",
+      "sideEffects": "none"
     }
   ]
 }

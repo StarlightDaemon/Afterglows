@@ -75,6 +75,7 @@ const chipLogStyles = `
 
   /* Floating Drogue Chip Board in Sea Waves */
   .cl-drogue-bob {
+    transform: translate(54px, 47px);
     animation: cl-bob 2s ease-in-out infinite alternate;
   }
 

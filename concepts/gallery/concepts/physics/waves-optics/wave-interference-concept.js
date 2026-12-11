@@ -45,18 +45,19 @@ const interferenceStyles = `
     border-radius: 50%;
     border: 1.5px solid rgba(0, 229, 255, 0.7);
     pointer-events: none;
-    animation: ripple-spread 3s linear infinite;
+    transform: translate(-50%, -50%);
+    animation: ripple-spread 3s linear infinite backwards;
   }
 
-  .w1-1 { top: 61px; left: 36px; animation-delay: 0s; }
-  .w1-2 { top: 61px; left: 36px; animation-delay: 0.75s; }
-  .w1-3 { top: 61px; left: 36px; animation-delay: 1.5s; }
-  .w1-4 { top: 61px; left: 36px; animation-delay: 2.25s; }
+  .w1-1 { top: 61px; left: 36px; width: 92px; height: 92px; animation-delay: 0s; }
+  .w1-2 { top: 61px; left: 36px; width: 64px; height: 64px; animation-delay: 0.75s; }
+  .w1-3 { top: 61px; left: 36px; width: 37px; height: 37px; animation-delay: 1.5s; }
+  .w1-4 { top: 61px; left: 36px; width: 10px; height: 10px; animation-delay: 2.25s; }
 
-  .w2-1 { top: 61px; left: 86px; animation-delay: 0s; }
-  .w2-2 { top: 61px; left: 86px; animation-delay: 0.75s; }
-  .w2-3 { top: 61px; left: 86px; animation-delay: 1.5s; }
-  .w2-4 { top: 61px; left: 86px; animation-delay: 2.25s; }
+  .w2-1 { top: 61px; left: 86px; width: 92px; height: 92px; animation-delay: 0s; }
+  .w2-2 { top: 61px; left: 86px; width: 64px; height: 64px; animation-delay: 0.75s; }
+  .w2-3 { top: 61px; left: 86px; width: 37px; height: 37px; animation-delay: 1.5s; }
+  .w2-4 { top: 61px; left: 86px; width: 10px; height: 10px; animation-delay: 2.25s; }
 
   /* Interference nodal lines overlay (destructive interference hyperbolas) */
   .nodal-svg {

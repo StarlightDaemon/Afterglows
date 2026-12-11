@@ -24,13 +24,14 @@ const dopplerStyles = `
     border-radius: 50%;
     transform: translate(-50%, -50%);
     pointer-events: none;
-    animation: doppler-pulse 2.8s linear infinite;
+    border: 1.5px solid #00e5ff;
+    animation: doppler-pulse 2.8s linear infinite backwards;
   }
 
-  .wf-1 { top: 65px; left: 35px; animation-delay: 0s; }
-  .wf-2 { top: 65px; left: 52px; animation-delay: 0.7s; }
-  .wf-3 { top: 65px; left: 69px; animation-delay: 1.4s; }
-  .wf-4 { top: 65px; left: 86px; animation-delay: 2.1s; }
+  .wf-1 { top: 65px; left: 35px; width: 78px; height: 78px; animation-delay: 0s; }
+  .wf-2 { top: 65px; left: 52px; width: 56px; height: 56px; animation-delay: 0.7s; }
+  .wf-3 { top: 65px; left: 69px; width: 34px; height: 34px; animation-delay: 1.4s; }
+  .wf-4 { top: 65px; left: 86px; width: 12px; height: 12px; animation-delay: 2.1s; }
 
   /* Moving Source Emitter */
   .moving-source {
@@ -44,6 +45,7 @@ const dopplerStyles = `
     background: #ffffff;
     box-shadow: 0 0 10px #00ffff, 0 0 16px rgba(0, 255, 255, 0.8);
     z-index: 6;
+    transform: translateX(70px);
     animation: move-emitter 2.8s linear infinite;
   }
 

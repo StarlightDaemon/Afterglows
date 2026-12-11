@@ -55,7 +55,7 @@ const arborDianaeStyles = `
   .ad-branches path {
     stroke: #e0f7fa;
     stroke-dasharray: 40;
-    stroke-dashoffset: 40;
+    stroke-dashoffset: 0;
     animation: ad-grow 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
   }
 

@@ -130,21 +130,21 @@ class ConceptNicolPrism extends HTMLElement {
             <polygon points="18,22 58,18 58,50 18,54" fill="#0f172a" stroke="#0ea5e9" stroke-width="1" />
 
             <!-- Canada Balsam Diagonal Cut Glue Film -->
-            <line class="np-balsam-cut" x1="18" y1="54" x2="58" y2="18" stroke-width="1.2" stroke-dasharray="3 1.5" />
+            <line class="np-balsam-cut" x1="18" y1="54" x2="58" y2="18" stroke="#fde047" stroke-width="1.2" stroke-dasharray="3 1.5" />
 
             <!-- Incident Unpolarized Light Ray -->
-            <line class="np-incident-ray" x1="6" y1="36" x2="22" y2="36" stroke-width="1.2" />
+            <line class="np-incident-ray" x1="6" y1="36" x2="22" y2="36" stroke="#cbd5e1" stroke-width="1.2" />
             <!-- Unpolarized cross ticks -->
             <line x1="12" y1="33" x2="12" y2="39" stroke="#94a3b8" stroke-width="0.8" />
             <circle cx="16" cy="36" r="1.2" fill="#94a3b8" />
 
             <!-- O-Ray: Ordinary Ray Total Internal Reflection (TIR) down to black absorber -->
-            <path class="np-o-ray" d="M 22 36 L 38 36 L 46 52" fill="none" stroke-width="1" stroke-dasharray="2 1" />
+            <path class="np-o-ray" d="M 22 36 L 38 36 L 46 52" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2 1" />
             <!-- Absorption spark at base -->
             <circle cx="46" cy="52" r="1.2" fill="#ef4444" />
 
             <!-- E-Ray: Extraordinary Ray linearly polarized output (Transmitted through balsam) -->
-            <path class="np-e-ray" d="M 22 36 L 38 36 L 70 36" fill="none" />
+            <path class="np-e-ray" d="M 22 36 L 38 36 L 70 36" fill="none" stroke="#38bdf8" stroke-width="1.2" />
             <!-- Linear Polarization E-vector indicators -->
             <line x1="48" y1="32" x2="48" y2="40" stroke="#38bdf8" stroke-width="0.8" />
             <line x1="56" y1="32" x2="56" y2="40" stroke="#38bdf8" stroke-width="0.8" />

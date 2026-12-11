@@ -49,6 +49,7 @@ const woodblockKentoStyles = `
 
   /* Kento registration guide notches (Right-angle corner + straight lateral guide) */
   .wk-kento-mark {
+    stroke: #ff7043;
     animation: wk-kento-glow 1.6s ease-in-out infinite alternate;
   }
 
@@ -59,6 +60,8 @@ const woodblockKentoStyles = `
 
   /* Washi paper sheet multi-color ink layer saturation */
   .wk-washi-sheet {
+    fill: #fffde7;
+    opacity: 0.9;
     animation: wk-paper-press 2.4s ease-in-out infinite alternate;
   }
 

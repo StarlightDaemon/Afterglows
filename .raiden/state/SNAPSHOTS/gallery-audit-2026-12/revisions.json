@@ -15,6 +15,17 @@
       "change": "v1,v2: Scattered balls come to rest on and beyond the right cushion, outside the table and tile. Fix: --sx/--sy: r1 22,-22 -> 16,-20; r2 26,-8 -> 16,-8; r3 28,12 -> 16,12; r4 14,-26 -> 4,-16; r5 16,24 -> 4,14 (lines 59-63 and 220-224). Sink keyframes bl-sink and blc-sink: 60% translate(14px,14px) -> (6px,24px), 66% (18px,18px) -> (8px,32px) so r6 drops into the bottom-right pocket centre (about 105,73). Pocket centre computed from CSS, not measured."
     },
     {
+      "tag": "concept-dice",
+      "module": "concepts/gallery/concepts/arts-culture/games-sport/dice-concept.js",
+      "previousSource": "previous/concept-dice.js",
+      "previousSha256": "42a4775a5f9de45cd7fc99877590f47408cc532b2d1565320dc2557b105a9137",
+      "currentSha256": "5b8d24d3791f7b9c64215407144d0bb8a6753c1078aa6e19ea476d5c6cb7a664",
+      "pins": {
+        "42a4775a5f9de45cd7fc99877590f47408cc532b2d1565320dc2557b105a9137": "5b8d24d3791f7b9c64215407144d0bb8a6753c1078aa6e19ea476d5c6cb7a664"
+      },
+      "change": "Still frame (group D): All three versions had the defect. Base rules now: v1 .dice-x translateX(64px), .dice-face.f6 opacity 1, .dice-score opacity 1; v2 .die-x.d1 translateX(38px), .d2 translateX(60px), d1 f4 and d2 f6 opacity 1, .dice-score opacity 1; v3 same with dicec-face and .dicec-score. Keyframes set both ends of every touched property (face keyframes use steps(1) so the implicit 100% never shows)."
+    },
+    {
       "tag": "concept-music-box",
       "module": "concepts/gallery/concepts/arts-culture/music-instruments/music-box-concept.js",
       "previousSource": "previous/concept-music-box.js",
@@ -37,6 +48,17 @@
       "change": "v1: Ejected print is visible above the slot and clipped by the tile top. Fix: Added .pol-clip (absolute, inset 16px 0 0 0, overflow hidden) wrapping .pol-wobble in v1 markup (extra div, lines ~307 and ~323); .pol-wobble inset changed from 0 to -16px 0 0 0 so its geometry/rotation centre is unchanged. The print is now only visible below the slot, emerging from it. Animation keyframes unchanged (the start offset still begins above the slot but is hidden)."
     },
     {
+      "tag": "concept-stroboscope",
+      "module": "concepts/gallery/concepts/arts-culture/optical-media/stroboscope-concept.js",
+      "previousSource": "previous/concept-stroboscope.js",
+      "previousSha256": "058a38983a98d13405b39b58335398b3d924e17d09706e2adcbb256b3a7480fa",
+      "currentSha256": "8f88f0ba2d427ff95b4b922243029478b69fe96650e0c6dff499084d3f1f9a67",
+      "pins": {
+        "058a38983a98d13405b39b58335398b3d924e17d09706e2adcbb256b3a7480fa": "8f88f0ba2d427ff95b4b922243029478b69fe96650e0c6dff499084d3f1f9a67"
+      },
+      "change": "Still frame (group D): Rate arithmetic: period 0.22s, one on/off pulse per cycle (opacity 0 for 0-75%, 1 for 80-100%) = 1/0.22 = 4.55 flashes/s, above 3/s. Changed .strb-flash-overlay and .strb-lamp-pulse (authored in step) from 0.22s to 0.44s: 1/0.44 = 2.27 flashes/s (<= 2.5). Both durations kept equal so lamp and overlay stay in sync. Also added `opacity: 0;` to .strb-flash-overlay base so still frame is not permanently washed grey (keyframes set opacity at 0% and 100%). Edits at the two animation lines and one new line."
+    },
+    {
       "tag": "concept-zoopraxiscope-projector",
       "module": "concepts/gallery/concepts/arts-culture/optical-media/zoopraxiscope-projector-concept.js",
       "previousSource": "previous/concept-zoopraxiscope-projector.js",
@@ -48,6 +70,17 @@
       "change": "Wave 2. all: Projected horse loses placement. Fix: Wrapped in <g transform=\"translate(68, 36)\"> with inner g.zp-screen-anim; keyframes unchanged."
     },
     {
+      "tag": "concept-guilloche-rose-engine",
+      "module": "concepts/gallery/concepts/arts-culture/print-typography/guilloche-rose-engine-concept.js",
+      "previousSource": "previous/concept-guilloche-rose-engine.js",
+      "previousSha256": "c009c6819dea12f485b92b8ba2eb58fa0afd2a1de062425ab08408e738378f82",
+      "currentSha256": "74a0e8a7757017d3ebfc1b6f349fc7c8a727e706e1c82bb69229eca6900cfeb1",
+      "pins": {
+        "c009c6819dea12f485b92b8ba2eb58fa0afd2a1de062425ab08408e738378f82": "74a0e8a7757017d3ebfc1b6f349fc7c8a727e706e1c82bb69229eca6900cfeb1"
+      },
+      "change": "Still frame (group D): Added 'stroke: #ea80fc' to .gr-guilloche-rings path (L61); keyframes set stroke both ends."
+    },
+    {
       "tag": "concept-punchcutting-matrix",
       "module": "concepts/gallery/concepts/arts-culture/print-typography/punchcutting-matrix-concept.js",
       "previousSource": "previous/concept-punchcutting-matrix.js",
@@ -57,6 +90,17 @@
         "ae208bbb0a8f698ec4dfebbafcbf53006f12264329d05313ef6158b2a286bc62": "4149369ec9a1509cbe0231f26ee3e17721943d73a1540100a24c6eb265984dd9"
       },
       "change": "Wave 2. Impact spark animated at SVG origin. Fix: Wrapped in outer <g transform=\"translate(38, 44)\">, inner <g class=\"pm-impact-spark\"> animated (markup ~L121-127)."
+    },
+    {
+      "tag": "concept-woodblock-kento",
+      "module": "concepts/gallery/concepts/arts-culture/print-typography/woodblock-kento-concept.js",
+      "previousSource": "previous/concept-woodblock-kento.js",
+      "previousSha256": "b0b2657b0048b339584c574b98aaf5277da366deb96ab99f7f4754a3dd651ce9",
+      "currentSha256": "a74852958e76d3ae56ffed48a9a2eeeccfb9a003fba1042208e467521a3456cb",
+      "pins": {
+        "b0b2657b0048b339584c574b98aaf5277da366deb96ab99f7f4754a3dd651ce9": "a74852958e76d3ae56ffed48a9a2eeeccfb9a003fba1042208e467521a3456cb"
+      },
+      "change": "Still frame (group D): Base 'stroke: #ff7043' on .wk-kento-mark (L52); base 'fill: #fffde7; opacity: 0.9' on .wk-washi-sheet (L63-64); keyframes set all at 0%/100%."
     },
     {
       "tag": "concept-loom",
@@ -79,6 +123,17 @@
         "3035692a0bfed662837191c7cb55c74784505aab66537ad289bb33a0d53b9063": "4ebdbf4513d2e02d2245edb5614a9c5bd44582e384d471ef0f6feff35b179d2e"
       },
       "change": "v1: v1 jack is not clipped, so the clown face shows on the closed box. Fix: v1 only: added overflow: hidden to .jb-jack (line 80); moved .jb-spring top 8px->26px (line 101), .jb-head top -4px->9px (line 112), .jb-hat top -10px->3px (line 153), mirroring v2's offsets so the head/hat stay inside the clipped jack."
+    },
+    {
+      "tag": "concept-kaleidoscope",
+      "module": "concepts/gallery/concepts/arts-culture/toys-kinetics/kaleidoscope-concept.js",
+      "previousSource": "previous/concept-kaleidoscope.js",
+      "previousSha256": "606d56e50e2f0e916a21cfee3d5b380abfd02e7e22b5f72f034d46a845ad2d8b",
+      "currentSha256": "5686f1d6689f595a44215f516e8072d0cc74a9b79b70ebf9966549cbee713035",
+      "pins": {
+        "606d56e50e2f0e916a21cfee3d5b380abfd02e7e22b5f72f034d46a845ad2d8b": "5686f1d6689f595a44215f516e8072d0cc74a9b79b70ebf9966549cbee713035"
+      },
+      "change": "Still frame (group D): Added `transform: rotate(var(--deg, 0deg)) translateX(20px);` to base .kalc-petal (v2 CSS, ~L165), same pose as v1's static petals. Keyframes set transform at 0/50/100%."
     },
     {
       "tag": "concept-zeppelin-lattice-girder",
@@ -112,6 +167,17 @@
         "efc44155a26d0f33c2f1d728baedfa82b7b54aa56b5293d93ce2731d69096dad": "bc15848cc0434e75a1e2053dc2d055d8d772b0284d77a1a4ac7b548eff30de08"
       },
       "change": "v1,v2: Big rock ends its drift inside the tile and vanishes at the loop wrap. Fix: Lines 136 and 299: end keyframe of ast-drift-big / astc-drift-big changed from translate(96px,104px) to translate(140px,140px), so the rock ends fully past the 104px stage (position 110,110). Start unchanged. | v1,v2: Reduced-motion frame stacks the rocks at the top-left corner. Fix: Added a resting `transform: translate(...)` to each carrier rule (v1 lines 58,76,96,115; v2 lines 216,235,256,276): big (67,66), mid (46,41), small (50,59), pebble (53,42), i.e. the midpoint of each drift. Keyframes override it while running."
+    },
+    {
+      "tag": "concept-coelostat-mirror",
+      "module": "concepts/gallery/concepts/astronomy-space/astronomy-astrometry/coelostat-mirror-concept.js",
+      "previousSource": "previous/concept-coelostat-mirror.js",
+      "previousSha256": "5d514dfaa841cb06222387bea75e56f365d15fd3e119b466efbaf4248cba8db7",
+      "currentSha256": "bb438bd6bbb88cacc9ea729a708888e4fc1d86c9d50a1c5a254f327e6b877676",
+      "pins": {
+        "5d514dfaa841cb06222387bea75e56f365d15fd3e119b466efbaf4248cba8db7": "bb438bd6bbb88cacc9ea729a708888e4fc1d86c9d50a1c5a254f327e6b877676"
+      },
+      "change": "Still frame (group D): Added base 'stroke: #ffca28' to .cm-sun-beam (L51) and 'stroke: #ffd700' to .cm-secondary-mirror (L62) in CSS; keyframes set stroke at 0%/100%."
     },
     {
       "tag": "concept-comet",
@@ -202,6 +268,17 @@
       "change": "Wave 2. Bubbles scale about SVG origin. Fix: Added transform-box: fill-box; transform-origin: center to .ar-bubbles circle."
     },
     {
+      "tag": "concept-arbor-dianae",
+      "module": "concepts/gallery/concepts/chemistry/alchemy-hermetica/arbor-dianae-concept.js",
+      "previousSource": "previous/concept-arbor-dianae.js",
+      "previousSha256": "747cd6ee1194fc9f831715643ec765f07358f65cec8f79a06906c4ee43429572",
+      "currentSha256": "6f81bf718918cd4763a52a94097bff85f2984d234e0d8a80076ae17bf32f96ca",
+      "pins": {
+        "747cd6ee1194fc9f831715643ec765f07358f65cec8f79a06906c4ee43429572": "6f81bf718918cd4763a52a94097bff85f2984d234e0d8a80076ae17bf32f96ca"
+      },
+      "change": "Still frame (group D): L58 base stroke-dashoffset 40 -> 0 (keyframes set offset at 0% and 100%, so motion unchanged). Left dasharray 40 (the 40% dead-time note is a separate issue)."
+    },
+    {
       "tag": "concept-balneum-mariae",
       "module": "concepts/gallery/concepts/chemistry/alchemy-hermetica/balneum-mariae-concept.js",
       "previousSource": "previous/concept-balneum-mariae.js",
@@ -257,6 +334,17 @@
       "change": "v3: v3 (default) flame is invisible when animations are off. Fix: Added base background and box-shadow (0% keyframe values) to .bnc-flame-outer, and base background only to .bnc-flame-inner (a base box-shadow there would have changed the running animation because bnc-inner only sets box-shadow at 50%)."
     },
     {
+      "tag": "concept-chromatography",
+      "module": "concepts/gallery/concepts/chemistry/laboratory-chemistry/chromatography-concept.js",
+      "previousSource": "previous/concept-chromatography.js",
+      "previousSha256": "45ce6b4429ef5d6d68a7c42dc5a8885d68114fc7249f2b852ca35118374a76d4",
+      "currentSha256": "fe93a61a3f78ef260154a087cced4cad57799e33275d4d786db8975c04943b48",
+      "pins": {
+        "45ce6b4429ef5d6d68a7c42dc5a8885d68114fc7249f2b852ca35118374a76d4": "fe93a61a3f78ef260154a087cced4cad57799e33275d4d786db8975c04943b48"
+      },
+      "change": "Still frame (group D): Added bottom:56px to .chm-solvent-front (L69) and resting bottom to .b-yellow 50px / .b-magenta 38px / .b-cyan 26px / .b-blue 18px (L~120-123). Keyframes set bottom and opacity at 0% and 100%, so running motion unchanged."
+    },
+    {
       "tag": "concept-kettle-lake",
       "module": "concepts/gallery/concepts/earth-sciences/geology/kettle-lake-concept.js",
       "previousSource": "previous/concept-kettle-lake.js",
@@ -266,6 +354,17 @@
         "0ea88d469df05081b9ed3cd008eac048225fcb24d71212a17cdaf760b37e3505": "83b9c756964e2955e8e4c04f57633dee79c435c03f8a17ad33ca5e5bbf91b5f9"
       },
       "change": "Wave 2. Ice-core animation overrides transform attribute. Fix: Wrapped in <g transform=\"translate(38, 54)\"> with the animated .kl-ice-core-group inside (L122-126); changed that group's transform-origin from 38px 54px to 0 0 (L53) because the origin is now local."
+    },
+    {
+      "tag": "concept-soil-liquefaction",
+      "module": "concepts/gallery/concepts/earth-sciences/geology/soil-liquefaction-concept.js",
+      "previousSource": "previous/concept-soil-liquefaction.js",
+      "previousSha256": "7504d6bdfbe4b781ca191c0f81f61d9e4c5f7a2ed89e8041cdaf733755655eb6",
+      "currentSha256": "c4dfb841e76863f15f229c359e9659934d4841475085ae6d43ef0ae2e978a21c",
+      "pins": {
+        "7504d6bdfbe4b781ca191c0f81f61d9e4c5f7a2ed89e8041cdaf733755655eb6": "c4dfb841e76863f15f229c359e9659934d4841475085ae6d43ef0ae2e978a21c"
+      },
+      "change": "Still frame (group D): Added base 'transform: translate(32px, 24px)' to .sl-building (L56), the 50% keyframe position; keyframes set transform at 0/50/100. Did not deepen the sink (redesign)."
     },
     {
       "tag": "concept-subduction-zone",
@@ -372,12 +471,12 @@
       "module": "concepts/gallery/concepts/engineering-technology/navigation-cartography/chip-log-concept.js",
       "previousSource": "previous/concept-chip-log.js",
       "previousSha256": "adce797ea8d5623d4990bb8a44279bb36df846cd472e8558a902c0499b44990b",
-      "currentSha256": "832b511d22531e761967036cfb80764801dbd72364e726767ae54768c3fc3641",
+      "currentSha256": "35a347ae0a17dd7ffc3c14b1c25fc2449583b028277b3a8914510dad84229f8e",
       "pins": {
-        "adce797ea8d5623d4990bb8a44279bb36df846cd472e8558a902c0499b44990b": "832b511d22531e761967036cfb80764801dbd72364e726767ae54768c3fc3641",
-        "0dcec9cd129403b23ed2a48c605b8ea129c7e538962d725aaec9847d38e5f08b": "509f41fb0a2d4026cbddc677f369dd318dcc02eb925dbd6f58e970c82d0ee5d7"
+        "adce797ea8d5623d4990bb8a44279bb36df846cd472e8558a902c0499b44990b": "35a347ae0a17dd7ffc3c14b1c25fc2449583b028277b3a8914510dad84229f8e",
+        "0dcec9cd129403b23ed2a48c605b8ea129c7e538962d725aaec9847d38e5f08b": "84c7b048b9cd8bc34ff3313adef7bdc3bcbb85aa11050f22e001c96dd92a5b30"
       },
-      "change": "Wave 2. v1: v1 reel spool rotates about wrong point. Fix: Changed .cl-reel-spool transform-origin from 22px 24px to 16px 16px (L56)."
+      "change": "Wave 2. v1: v1 reel spool rotates about wrong point. Fix: Changed .cl-reel-spool transform-origin from 22px 24px to 16px 16px (L56). | Still frame (group D): Added `transform: translate(54px, 47px);` to .cl-drogue-bob base rule (v1 CSS, ~L78). Midpoint of keyframes (46..48). Keyframes set transform at 0% and 100%, so running motion unchanged. Earlier transform-origin change on the log line parts kept."
     },
     {
       "tag": "concept-cross-staff",
@@ -412,6 +511,17 @@
         "5dba0c1299a739df8828b8962641bfb09f6b0ac307c25f6d1aeead095ba43298": "4dc7fd723dff8c35c26c3a8622872fb1b0ba49cfe34de97c587e52b812bea1ea"
       },
       "change": "Wave 2. all: Tracer pin offset-path shifted off contour. Fix: Added top:6px; left:6px to .plm-tracer-pin: the 74x70 SVG is centred in the 86x82 content-box sheet (content-box sizing), so its origin is at 6,6."
+    },
+    {
+      "tag": "concept-tacheometer-stadia",
+      "module": "concepts/gallery/concepts/engineering-technology/surveying-geodesy/tacheometer-stadia-concept.js",
+      "previousSource": "previous/concept-tacheometer-stadia.js",
+      "previousSha256": "e849c91db28bfce71abce533caa51e25234e296d3db43c90973a4be27b2eb5c6",
+      "currentSha256": "05b69e6bd52d20d148b7887cd6896bed384c4fe0efbe8c8c7e2467a46191eddc",
+      "pins": {
+        "e849c91db28bfce71abce533caa51e25234e296d3db43c90973a4be27b2eb5c6": "05b69e6bd52d20d148b7887cd6896bed384c4fe0efbe8c8c7e2467a46191eddc"
+      },
+      "change": "Still frame (group D): Added stroke=\"#00e676\" on the .ts-reticle-hairs group (L118)."
     },
     {
       "tag": "concept-tape-reels",
@@ -744,6 +854,28 @@
       "change": "Wave 2. Stylus dot does not trace rosette. Fix: Added top:0; left:0 to .spg-stylus only (conservative, per addendum)."
     },
     {
+      "tag": "physics-acoustic-streaming-vortex",
+      "module": "concepts/gallery/concepts/physics/acoustics/acoustic-streaming-vortex-concept.js",
+      "previousSource": "previous/physics-acoustic-streaming-vortex.js",
+      "previousSha256": "04904c8cfc8bd646d33d87e25e678ea32942a8825d955de2b192ff9e36098d9b",
+      "currentSha256": "9f85da6f66e6ab4812e39624f12ee92536bf6ab570ff7a4d3c89e456b4e834c9",
+      "pins": {
+        "04904c8cfc8bd646d33d87e25e678ea32942a8825d955de2b192ff9e36098d9b": "9f85da6f66e6ab4812e39624f12ee92536bf6ab570ff7a4d3c89e456b4e834c9"
+      },
+      "change": "Still frame (group D): Added `stroke: #38bdf8;` to .sound-beam (L30). Keyframes set stroke at 0% and 100%."
+    },
+    {
+      "tag": "physics-chladni-plate",
+      "module": "concepts/gallery/concepts/physics/acoustics/chladni-plate-concept.js",
+      "previousSource": "previous/physics-chladni-plate.js",
+      "previousSha256": "88013858d92b2dfcc50e39016aac3bfe50f9228a365e15566a3f10bd9cde823d",
+      "currentSha256": "2aebe3301845ecd21dab59c83b36dec9445aecd3dd8be7fdf05ebca2be8431c2",
+      "pins": {
+        "88013858d92b2dfcc50e39016aac3bfe50f9228a365e15566a3f10bd9cde823d": "2aebe3301845ecd21dab59c83b36dec9445aecd3dd8be7fdf05ebca2be8431c2"
+      },
+      "change": "Still frame (group D): Added opacity:0 to .mode-b and .freq-b base rules; rests on mode A (star pattern) with f = 2.48 kHz. Keyframes set explicit opacity at 0% and 100%, so swap unchanged."
+    },
+    {
       "tag": "concept-poulsen-telegraphone",
       "module": "concepts/gallery/concepts/physics/acoustics/poulsen-telegraphone-concept.js",
       "previousSource": "previous/concept-poulsen-telegraphone.js",
@@ -775,6 +907,50 @@
         "6db53b203db8fff8c33f9fb9715f513f96c5175270181fe6e327d27d09ccbae0": "29787228451c2c575b2a4a99a97899d3504faf303101668a157f6a10a983df49"
       },
       "change": "Wave 2. Ion-burst flash scales about SVG origin. Fix: Added transform-box: fill-box; transform-origin: center; to .bs-ion-burst (L75-76)."
+    },
+    {
+      "tag": "physics-de-haas-van-alphen",
+      "module": "concepts/gallery/concepts/physics/condensed-matter/de-haas-van-alphen-concept.js",
+      "previousSource": "previous/physics-de-haas-van-alphen.js",
+      "previousSha256": "feb73c3238702b3bf17593d677a926d1232174dc6e88cf8629bf83f8eb7e09ec",
+      "currentSha256": "e0db72b62c4a486955ef799c43679fc8004e1453e6f942d8647e37e52c9e94a3",
+      "pins": {
+        "feb73c3238702b3bf17593d677a926d1232174dc6e88cf8629bf83f8eb7e09ec": "e0db72b62c4a486955ef799c43679fc8004e1453e6f942d8647e37e52c9e94a3"
+      },
+      "change": "Still frame (group D): Added 'stroke: #a855f7' to .landau-tube (L31); keyframes set stroke at 0%/100%. r stays 22 from attribute."
+    },
+    {
+      "tag": "concept-debye-scherrer",
+      "module": "concepts/gallery/concepts/physics/condensed-matter/debye-scherrer-concept.js",
+      "previousSource": "previous/concept-debye-scherrer.js",
+      "previousSha256": "59d63a5019f9031f2407a31cf1bedf3d6e89b35e31a52256b995b21e43545cce",
+      "currentSha256": "4f96b594df226455859583441fb7a2c19f79ed2c6d839d8a6c80794305cb71b1",
+      "pins": {
+        "59d63a5019f9031f2407a31cf1bedf3d6e89b35e31a52256b995b21e43545cce": "4f96b594df226455859583441fb7a2c19f79ed2c6d839d8a6c80794305cb71b1"
+      },
+      "change": "Still frame (group D): Added `transform: translate(22px, 36px);` to .ds-xray-photon (mid-travel on the beam), `stroke: #34d399;` to .ds-diffraction-cones and .ds-film-rings. All three animated properties are set at both 0% and 100% in keyframes, so running look is unchanged."
+    },
+    {
+      "tag": "concept-nicol-prism",
+      "module": "concepts/gallery/concepts/physics/condensed-matter/nicol-prism-concept.js",
+      "previousSource": "previous/concept-nicol-prism.js",
+      "previousSha256": "5775aed6cd9799b8bdc2d77f5ca872eea9bd6125bbf020cfe179043b7f119411",
+      "currentSha256": "25e3d6a13c02f59269b8058a5e1a9af4c9ba24e0ce3defa41e5c848b8e6629ea",
+      "pins": {
+        "5775aed6cd9799b8bdc2d77f5ca872eea9bd6125bbf020cfe179043b7f119411": "25e3d6a13c02f59269b8058a5e1a9af4c9ba24e0ce3defa41e5c848b8e6629ea"
+      },
+      "change": "Still frame (group D): Added stroke presentation attributes in markup: balsam #fde047, incident #cbd5e1, o-ray #ef4444, e-ray #38bdf8 with stroke-width 1.2 (L~133-147). Presentation attributes lose to the keyframes, which set stroke at both ends."
+    },
+    {
+      "tag": "physics-superfluid-fountain",
+      "module": "concepts/gallery/concepts/physics/condensed-matter/superfluid-fountain-concept.js",
+      "previousSource": "previous/physics-superfluid-fountain.js",
+      "previousSha256": "a510706967f308e179e546ecfd4b80ca986f5867691f1b60566e56bccdf12e4b",
+      "currentSha256": "4e4671163be0dd8f55681b14be659e895a50c39d4fae0fc0a38d1ffeca9c6370",
+      "pins": {
+        "a510706967f308e179e546ecfd4b80ca986f5867691f1b60566e56bccdf12e4b": "4e4671163be0dd8f55681b14be659e895a50c39d4fae0fc0a38d1ffeca9c6370"
+      },
+      "change": "Still frame (group D): Added 'fill: #f97316' to .heater-radiance (L41); keyframes set fill and opacity at 0%/100%."
     },
     {
       "tag": "physics-rayleigh-taylor",
@@ -887,6 +1063,17 @@
       "change": "Wave 2. Photon runs displaced from the drawn ray path. Fix: Added top: 4px; left: 7px to .lg-photon-packet (SVG is 76x72 centred in 90x80 stage, inset (7,4)); path unchanged."
     },
     {
+      "tag": "physics-peltier-thermoelectric",
+      "module": "concepts/gallery/concepts/physics/thermal-statistical/peltier-thermoelectric-concept.js",
+      "previousSource": "previous/physics-peltier-thermoelectric.js",
+      "previousSha256": "72c89c222576f4aceee6f4b6bfbaa847a1f47ace00a8719b1c5cadf2c85fa692",
+      "currentSha256": "cd9eff945a44a7f457aba642d6c8cfc1d276ab9888f46ad457f4815b0b32e475",
+      "pins": {
+        "72c89c222576f4aceee6f4b6bfbaa847a1f47ace00a8719b1c5cadf2c85fa692": "cd9eff945a44a7f457aba642d6c8cfc1d276ab9888f46ad457f4815b0b32e475"
+      },
+      "change": "Still frame (group D): Added stroke:#fbbf24 to .current-arrow (L52). Keyframes set stroke at 0% and 100%."
+    },
+    {
       "tag": "concept-arago-spot",
       "module": "concepts/gallery/concepts/physics/waves-optics/arago-spot-concept.js",
       "previousSource": "previous/concept-arago-spot.js",
@@ -896,6 +1083,17 @@
         "6f84b5646d0e264573855afeab1c612747e9bc63f81bd48ee09321298661dd61": "dfd851ca45be66dab7d7ab56e36bd9f2165f96078b1b2860c3bffc8ed040fcc0"
       },
       "change": "Wave 2. all: Photon packets with offset-path are displaced. Fix: Added top:0; left:0 to .arg-photon-packet (L108-109)."
+    },
+    {
+      "tag": "physics-doppler-effect",
+      "module": "concepts/gallery/concepts/physics/waves-optics/doppler-effect-concept.js",
+      "previousSource": "previous/physics-doppler-effect.js",
+      "previousSha256": "3e2accc9628afc41401cc163408bdbc7ee89a2b3eb35b40022983c6adaca9284",
+      "currentSha256": "ac8af68f71c5cfc3b14a7067159fc4a34386fa6fa2d1d59d3aa704ae08c392b6",
+      "pins": {
+        "3e2accc9628afc41401cc163408bdbc7ee89a2b3eb35b40022983c6adaca9284": "ac8af68f71c5cfc3b14a7067159fc4a34386fa6fa2d1d59d3aa704ae08c392b6"
+      },
+      "change": "Still frame (group D): Added to .wave-front base: width 60px, height 60px, border 1.5px solid #00e5ff; and `backwards` fill mode on the animation so the staggered rings (delays 0.7-2.1s) stay at the 0% frame (size 0) instead of showing a 60px ring during the delay. Keyframes set width/height/border at 0% and 100%. Coordinator follow-up: replaced the single 60px resting size with staggered sizes on .wf-1 to .wf-4 (78, 56, 34, 12px) and gave .moving-source a resting transform: translateX(70px), so the still frame shows wavefronts bunched ahead of the source and stretched behind it. Keyframes unchanged (they set width, height and transform at 0% and 100%)."
     },
     {
       "tag": "physics-laser-cavity-modes",
@@ -940,6 +1138,17 @@
         "23e8de6c12ec2da7cce2ff36acb0539e8253f8fd6117388eeb3d15bb62f1573b": "cadacc71c5a7de1317494daae980fdf73bfb1ae0ababbd688316559128523663"
       },
       "change": "Wave 2. Thermal plume scales about SVG origin. Fix: Added transform-origin: 38px 40px; to .so-thermal-plume (L40), as the finding proposed."
+    },
+    {
+      "tag": "physics-wave-interference",
+      "module": "concepts/gallery/concepts/physics/waves-optics/wave-interference-concept.js",
+      "previousSource": "previous/physics-wave-interference.js",
+      "previousSha256": "7268cb590334241f6d94dc13d71d3d43ef15402e4d29b162a5ea34a00952ad0f",
+      "currentSha256": "c12cd628d1d1d78cf56722fead99f5e72fb7af368409a490fb1ce4e65d510031",
+      "pins": {
+        "7268cb590334241f6d94dc13d71d3d43ef15402e4d29b162a5ea34a00952ad0f": "c12cd628d1d1d78cf56722fead99f5e72fb7af368409a490fb1ce4e65d510031"
+      },
+      "change": "Still frame (group D): Added to .wave-pulse base: width 60px, height 60px, `transform: translate(-50%, -50%)` (needed so rings centre on the sources; keyframes set it at 0%/100%), and `backwards` fill mode on the animation. Before the fix the delayed rings already showed a 3px border dot during delay; backwards reproduces that. Coordinator follow-up: replaced the single 60px resting size with staggered sizes on the four pulses of each source (92, 64, 37, 10px), so the still frame shows concentric ripples from both sources crossing. Keyframes unchanged."
     }
   ]
 }

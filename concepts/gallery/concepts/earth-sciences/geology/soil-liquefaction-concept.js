@@ -53,6 +53,7 @@ const soilLiquefactionStyles = `
     fill: #78909c;
     stroke: #cfd8dc;
     stroke-width: 1;
+    transform: translate(32px, 24px);
     animation: sl-sink-tilt 4s ease-in-out infinite alternate;
   }
 

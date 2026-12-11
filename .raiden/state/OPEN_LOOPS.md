@@ -16,13 +16,18 @@
   animations. **Wave 2 (2026-12-10, same branch)** fixed the three mechanical
   groups in 48 more sources: displaced `offset-path` elements, SVG `transform`
   attributes replaced by a CSS animation, and SVG parts turning about the
-  drawing origin. That covers 10 of the 11 high findings. Still open from the
-  second pass: Peaucellier Linkage (high: the drawn linkage never moves), 22
-  still frames whose colour or position exists only in keyframes, 31 one-off
-  errors, and about 420 low-severity findings. Not changed in wave 2 because
-  their sources carry bound visual evidence: Binary Geothermal Power, Ekman
-  Spiral, and the v2 visual-standard versions of Butter Churn, Forge Bellows
-  and Treadwheel Crane (measured leads only). The full report is kept outside the repository in the workspace
+  drawing origin. That covers 10 of the 11 high findings. **Wave 3 (2026-12-11,
+  same branch, owner's instruction)** fixed the motion-off still frames in 20
+  more sources: parts whose stroke, fill, size or position existed only in
+  keyframes now have a resting value, so the still frame shows the subject.
+  Stroboscope, filed in the same group, had its full-tile flash slowed from
+  about 4.5 to about 2.3 flashes per second. The branch now changes 104
+  sources. Still open from the second pass: Peaucellier Linkage (high: the
+  drawn linkage never moves), 31 one-off errors, and about 420 low-severity
+  findings. Not changed because their sources carry bound visual evidence:
+  Binary Geothermal Power, Ekman Spiral, and the v2 visual-standard versions
+  of Butter Churn, Forge Bellows and Treadwheel Crane (measured leads only);
+  DNA Transcription and Zipper Merge (still frames, medium). The full report is kept outside the repository in the workspace
   `docs/audit-reports/animation-audit-2026-12-09/`.
 
 - **LOOP-011 · held: owner** · Confirm the intended GitHub publication permissions and record the owner’s decision. The December 3 workspace handoff holds the evidence.

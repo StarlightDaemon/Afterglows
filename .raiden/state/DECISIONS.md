@@ -33,6 +33,21 @@
   scaled or rotated about the drawing origin; they now have `transform-box:
   fill-box` and a pivot. Six measured leads were judged not defects and left
   unchanged. Sources with bound visual evidence were not touched.
+- Wave 3 (2026-12-11, owner's instruction): the same mechanism and ledger carry
+  19 more sources and a second change to Chip Log v1 (104 sources in the
+  ledger). Each fixes a still frame that lost its subject with motion off,
+  because a part's stroke, fill, opacity, size or position was set only inside
+  keyframes. The part's base rule (for Nicol Prism, its markup attributes) now
+  holds a resting value taken from the keyframes. Every affected keyframe block
+  already set the property at its first and last step, so the running animation
+  is unchanged; Doppler Effect and Wave Interference also gained `backwards`
+  fill so rings stay hidden until their delay ends. Dice had the same empty
+  still frame in all three versions and all three were fixed. Stroboscope was
+  filed in this group for a different reason: its full-tile flash ran at about
+  4.5 per second. Its flash and lamp animations now take 0.44s instead of
+  0.22s (about 2.3 per second), and the flash overlay rests transparent. DNA
+  Transcription and Zipper Merge have the same kind of still-frame finding but
+  carry bound visual evidence and were not touched.
 - Not done: Slinky v2/v3 (needs a layout redesign) and ASCII v1 (its ragged
   look is declared as preserved) are left for the owner. Eclipse, Golf and
   Grasshopper were judged not defects. Low-severity findings, the reviewer pass

@@ -38,6 +38,7 @@ const superfluidStyles = `
 
   /* Radiant heating of emery powder plug */
   .heater-radiance {
+    fill: #f97316;
     animation: sf-heat-glow 2s ease-in-out infinite alternate;
   }
 

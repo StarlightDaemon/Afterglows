@@ -50,6 +50,7 @@ const peltierStyles = `
 
   /* Electric current loop */
   .current-arrow {
+    stroke: #fbbf24;
     animation: pt-current-pulse 2s ease-in-out infinite alternate;
   }
 

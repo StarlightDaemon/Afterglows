@@ -32,6 +32,7 @@ const diceStyles = {
     position: absolute;
     left: 2px;
     bottom: 14px;
+    transform: translateX(64px);
     animation: dice-x 5s infinite;
   }
 
@@ -112,7 +113,7 @@ const diceStyles = {
 
   .dice-face.f3 { animation: dice-f3 5s steps(1) infinite; }
   .dice-face.f5 { animation: dice-f5 5s steps(1) infinite; }
-  .dice-face.f6 { animation: dice-f6 5s steps(1) infinite; }
+  .dice-face.f6 { opacity: 1; animation: dice-f6 5s steps(1) infinite; }
 
   @keyframes dice-f3 {
     0% { opacity: 1; }
@@ -164,7 +165,7 @@ const diceStyles = {
     letter-spacing: 1px;
     color: #c8ffd6;
     text-shadow: 0 0 6px rgba(0, 204, 0, 0.8);
-    opacity: 0;
+    opacity: 1;
     animation: dice-score 5s steps(1) infinite;
   }
 
@@ -203,8 +204,8 @@ const diceStyles = {
     bottom: 14px;
   }
 
-  .die-x.d1 { left: -4px; animation: d1-x 5s infinite; }
-  .die-x.d2 { left: 4px; animation: d2-x 5s infinite; }
+  .die-x.d1 { left: -4px; transform: translateX(38px); animation: d1-x 5s infinite; }
+  .die-x.d2 { left: 4px; transform: translateX(60px); animation: d2-x 5s infinite; }
 
   @keyframes d1-x {
     0% { transform: translateX(-30px); }
@@ -321,7 +322,7 @@ const diceStyles = {
 
   .die-x.d1 .dice-face.f3 { animation: d1-f3 5s steps(1) infinite; }
   .die-x.d1 .dice-face.f5 { animation: d1-f5 5s steps(1) infinite; }
-  .die-x.d1 .dice-face.f4 { animation: d1-f4 5s steps(1) infinite; }
+  .die-x.d1 .dice-face.f4 { opacity: 1; animation: d1-f4 5s steps(1) infinite; }
 
   @keyframes d1-f3 { 0% { opacity: 1; } 13% { opacity: 0; } 24% { opacity: 1; } 35% { opacity: 0; } }
   @keyframes d1-f5 { 0% { opacity: 0; } 13% { opacity: 1; } 24% { opacity: 0; } 35% { opacity: 1; } 49% { opacity: 0; } }
@@ -329,7 +330,7 @@ const diceStyles = {
 
   .die-x.d2 .dice-face.f2 { animation: d2-f2 5s steps(1) infinite; }
   .die-x.d2 .dice-face.f4 { animation: d2-f4 5s steps(1) infinite; }
-  .die-x.d2 .dice-face.f6 { animation: d2-f6 5s steps(1) infinite; }
+  .die-x.d2 .dice-face.f6 { opacity: 1; animation: d2-f6 5s steps(1) infinite; }
 
   @keyframes d2-f2 { 0% { opacity: 1; } 18% { opacity: 0; } 30% { opacity: 1; } 41% { opacity: 0; } }
   @keyframes d2-f4 { 0% { opacity: 0; } 18% { opacity: 1; } 30% { opacity: 0; } 41% { opacity: 1; } 57% { opacity: 0; } }
@@ -373,7 +374,7 @@ const diceStyles = {
     letter-spacing: 1px;
     color: #c8ffd6;
     text-shadow: 0 0 6px rgba(0, 204, 0, 0.8);
-    opacity: 0;
+    opacity: 1;
     animation: dice-score 5s steps(1) infinite;
   }
 
@@ -419,8 +420,8 @@ const diceStyles = {
     bottom: 14px;
   }
 
-  .die-x.d1 { left: -4px; animation: d1-xc 5s infinite; }
-  .die-x.d2 { left: 4px; animation: d2-xc 5s infinite; }
+  .die-x.d1 { left: -4px; transform: translateX(38px); animation: d1-xc 5s infinite; }
+  .die-x.d2 { left: 4px; transform: translateX(60px); animation: d2-xc 5s infinite; }
 
   @keyframes d1-xc {
     0% { transform: translateX(-30px); }
@@ -560,7 +561,7 @@ const diceStyles = {
 
   .die-x.d1 .dicec-face.f3 { animation: d1-f3c 5s steps(1) infinite; }
   .die-x.d1 .dicec-face.f5 { animation: d1-f5c 5s steps(1) infinite; }
-  .die-x.d1 .dicec-face.f4 { animation: d1-f4c 5s steps(1) infinite; }
+  .die-x.d1 .dicec-face.f4 { opacity: 1; animation: d1-f4c 5s steps(1) infinite; }
 
   @keyframes d1-f3c { 0% { opacity: 1; } 13% { opacity: 0; } 24% { opacity: 1; } 35% { opacity: 0; } }
   @keyframes d1-f5c { 0% { opacity: 0; } 13% { opacity: 1; } 24% { opacity: 0; } 35% { opacity: 1; } 49% { opacity: 0; } }
@@ -568,7 +569,7 @@ const diceStyles = {
 
   .die-x.d2 .dicec-face.f2 { animation: d2-f2c 5s steps(1) infinite; }
   .die-x.d2 .dicec-face.f4 { animation: d2-f4c 5s steps(1) infinite; }
-  .die-x.d2 .dicec-face.f6 { animation: d2-f6c 5s steps(1) infinite; }
+  .die-x.d2 .dicec-face.f6 { opacity: 1; animation: d2-f6c 5s steps(1) infinite; }
 
   @keyframes d2-f2c { 0% { opacity: 1; } 18% { opacity: 0; } 30% { opacity: 1; } 41% { opacity: 0; } }
   @keyframes d2-f4c { 0% { opacity: 0; } 18% { opacity: 1; } 30% { opacity: 0; } 41% { opacity: 1; } 57% { opacity: 0; } }
@@ -614,7 +615,7 @@ const diceStyles = {
     letter-spacing: 1px;
     color: #facc15;
     text-shadow: 0 0 8px rgba(250, 204, 21, 0.9);
-    opacity: 0;
+    opacity: 1;
     animation: dicec-score 5s steps(1) infinite;
   }
 

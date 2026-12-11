@@ -48,6 +48,7 @@ const coelostatStyles = `
 
   /* Stationary direct solar beam into fixed horizontal spectrograph */
   .cm-sun-beam {
+    stroke: #ffca28;
     animation: cm-beam-glow 2s ease-in-out infinite alternate;
   }
 
@@ -58,6 +59,7 @@ const coelostatStyles = `
 
   /* Secondary fixed flat mirror directing ray to laboratory */
   .cm-secondary-mirror {
+    stroke: #ffd700;
     animation: cm-mirror-glint 1.6s ease-in-out infinite alternate;
   }
 

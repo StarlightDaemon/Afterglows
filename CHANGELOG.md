@@ -24,6 +24,8 @@ trail some of these entries reference.
 - Parts that follow a path now ride it instead of running beside it or off the tile: Pneumatic Tube, Harmonograph, Funicular, Brachistochrone Curve, Coriolis Deflection, Hohmann Transfer, Roche Limit, Orbital Resonance and 17 more.
 - Parts that jumped to the top-left corner are back in place: Verge and Foliot, Cross-staff v1, Jacob's Staff, Kettle Lake, Zoopraxiscope and the Punchcutting Matrix spark.
 - Bubbles, flames, sparks and springs that drifted while scaling or turning now pulse about their own centre: Aqua Regia, Aludel Sublimer, Remontoire Spring, Laser Cavity Modes, Rayleigh-Taylor and 12 more.
+- Still frames with motion switched off now show the subject instead of an empty or half-drawn tile: Dice, Kaleidoscope v2, Chromatography, Arbor Dianae, Soil Liquefaction, Chip Log v1, Tacheometer Stadia, Woodblock Kento, Guilloché Banknote Rose Engine, Coelostat Mirror, Nicol Prism, Debye-Scherrer, Wave Interference, Doppler Effect, Chladni Plate, Superfluid Fountain, De Haas-van Alphen, Peltier Thermoelectric and Acoustic Streaming Vortex.
+- Stroboscope's full-tile flash now runs at about 2.3 flashes per second instead of about 4.5.
 - Source changes are recorded in a second revision ledger (`.raiden/state/SNAPSHOTS/gallery-audit-2026-12/`), which the hash-pinning tests read.
 
 - Gallery search preserves spaces while typing. Removing an active filter with the keyboard keeps focus in the filter controls.

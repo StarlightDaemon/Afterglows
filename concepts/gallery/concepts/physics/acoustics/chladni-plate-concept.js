@@ -76,6 +76,7 @@ const chladniStyles = `
   }
 
   .mode-b {
+    opacity: 0;
     animation: mode-b-fade 7s ease-in-out infinite;
   }
 
@@ -92,6 +93,7 @@ const chladniStyles = `
     top: 0;
     right: 0;
     white-space: nowrap;
+    opacity: 0;
     animation: mode-b-fade 7s ease-in-out infinite;
   }
 

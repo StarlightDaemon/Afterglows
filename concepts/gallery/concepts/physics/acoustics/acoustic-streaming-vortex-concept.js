@@ -28,6 +28,7 @@ const acStreamingStyles = `
 
   /* High-frequency ultrasonic sound beam emitting from piezoelectric transducer */
   .sound-beam {
+    stroke: #38bdf8;
     animation: as-beam-pulse 1.4s ease-in-out infinite alternate;
   }
 

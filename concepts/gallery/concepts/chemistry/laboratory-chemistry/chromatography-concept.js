@@ -67,6 +67,7 @@ const chromStyles = `
     height: 1.5px;
     background: #ffffff;
     box-shadow: 0 0 4px #00e5ff;
+    bottom: 56px;
     animation: chm-capillary 6s linear infinite;
   }
 
@@ -124,10 +125,10 @@ const chromStyles = `
     100% { opacity: 0; }
   }
 
-  .b-yellow { animation-name: chm-elute-yellow; }
-  .b-magenta { animation-name: chm-elute-magenta; }
-  .b-cyan { animation-name: chm-elute-cyan; }
-  .b-blue { animation-name: chm-elute-blue; }
+  .b-yellow { bottom: 50px; animation-name: chm-elute-yellow; }
+  .b-magenta { bottom: 38px; animation-name: chm-elute-magenta; }
+  .b-cyan { bottom: 26px; animation-name: chm-elute-cyan; }
+  .b-blue { bottom: 18px; animation-name: chm-elute-blue; }
 
   @keyframes chm-elute-yellow {
     0% { bottom: 10px; opacity: 0; }

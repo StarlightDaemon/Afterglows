@@ -28,6 +28,7 @@ const dhvaStyles = `
 
   /* Quantized Landau level cylindrical tubes expanding in k-space */
   .landau-tube {
+    stroke: #a855f7;
     animation: dhva-tube-expand 3s ease-in-out infinite alternate;
   }
 

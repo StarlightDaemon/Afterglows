@@ -28,7 +28,8 @@ const stroboscopeStyles = `
     background: rgba(214, 255, 224, 0.22);
     pointer-events: none;
     z-index: 5;
-    animation: strb-strobe 0.22s steps(2, start) infinite;
+    opacity: 0;
+    animation: strb-strobe 0.44s steps(2, start) infinite;
   }
 
   @keyframes strb-strobe {
@@ -100,7 +101,7 @@ const stroboscopeStyles = `
     background: radial-gradient(circle, #ffffff 0%, #8cffaa 50%, #004408 100%);
     border: 1px solid #ffffff;
     box-shadow: 0 0 8px #ffffff;
-    animation: strb-lamp-pulse 0.22s steps(2, start) infinite;
+    animation: strb-lamp-pulse 0.44s steps(2, start) infinite;
   }
 
   @keyframes strb-lamp-pulse {

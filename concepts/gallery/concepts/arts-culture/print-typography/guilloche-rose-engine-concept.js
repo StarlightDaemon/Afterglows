@@ -58,6 +58,7 @@ const guillocheRoseStyles = `
 
   /* Intricate geometric spirograph banknote security curve shimmer */
   .gr-guilloche-rings path {
+    stroke: #ea80fc;
     stroke-width: 0.8;
     fill: none;
     animation: gr-curve-gleam 2s ease-in-out infinite alternate;

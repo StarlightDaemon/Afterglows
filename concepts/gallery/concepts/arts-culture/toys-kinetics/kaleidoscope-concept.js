@@ -161,6 +161,7 @@ const kaleidoscopeStyles = {
     margin-top: -8px;
     clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
     transform-origin: center center;
+    transform: rotate(var(--deg, 0deg)) translateX(20px);
     animation: kalc-facet-morph 4s ease-in-out infinite alternate;
   }
 
