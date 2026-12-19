@@ -8,8 +8,7 @@
   Local fixes on `codex/review` cover modal isolation, repeated copy feedback,
   nested Pages entries, URL and social image checks, and preview error reporting.
   Regression coverage is in the gallery browser, copy, site policy and preview
-  tests. Next, confirm a normal branch push is possible under LOOP-011, run
-  PR checks and obtain publication approval. Coordinate the pending release
+  tests. Next, verify PR checks and obtain publication approval. Coordinate the pending release
   and Concepts sitemap date before publishing. See the December 19 work log.
 
 - **LOOP-012 · open · gate: owner** · Animation gallery audit of 2026-12-09 and
@@ -41,7 +40,12 @@
   DNA Transcription and Zipper Merge (still frames, medium). The full report is kept outside the repository in the workspace
   `docs/audit-reports/animation-audit-2026-12-09/`.
 
-- **LOOP-011 · held: owner** · The owner selected default-branch protection with a required PR and verify check on December 3. The December 11 handoff records a publication bypass. An administrator must review the current rules, remove unintended bypass access and verify effective protection on main and ordinary review branches.
+- **LOOP-011 · accepted · gate: owner** · Temporary operating decision on 2026-12-19.
+  The owner removed the ruleset. GitHub reports no rules on main or codex/review.
+  Keep using review branches, check CI and obtain approval before publishing.
+  Revisit default-branch protection if access changes or the owner requests it.
+  The proposed policy would require a PR and the GitHub Actions `verify` check,
+  block deletion and force pushes, and leave review branches unrestricted.
 
 - **LOOP-009 · open · gate: owner** · Visual-standard campaign remainder. Restarted
   2026-11-24 with the nocturnal dial. Its v2 is rewritten (D-018).

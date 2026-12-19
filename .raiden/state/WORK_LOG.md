@@ -1,5 +1,13 @@
 # Work Log
 
+## 2026-12-19 — Temporary publication policy (LOOP-011)
+
+The owner removed the branch ruleset. GitHub reported an empty ruleset list,
+no effective rules for main or codex/review and an unprotected main at `fba7ca7`.
+The github-pages environment still permits only the main branch. The check
+name for any future restoration is `verify` from GitHub Actions, confirmed
+on [PR #8](https://github.com/StarlightDaemon/Afterglows/actions/runs/47280860367/job/144865834680).
+
 ## 2026-12-19 — Repository review (LOOP-013)
 
 Reviewed the local main baseline at `fba7ca7`. Reproduced a filter focus escape in Chrome, stale feedback on overlapping copies and a preview filesystem error reported as 404. Separate fixtures showed the old build copied a nested repository file and the old site check accepted incorrect metadata, a missing image and a broken production link. All five cases now have regression coverage. The clean baseline contained no observed accidental package files.
