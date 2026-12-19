@@ -1,5 +1,13 @@
 # Work Log
 
+## 2026-12-19 — Prepare v2.0.1
+
+Reconciled the December 6 draft at `973afd8` with main at `a5e13ef`.
+The changelog now covers deployments through December 19, including the
+December 11 repairs across 104 animation sources. Both package files
+record 2.0.1. Only the Concepts sitemap date changed, matching the most
+recent gallery deployment. The release tag and GitHub Release are pending.
+
 ## 2026-12-19 — Temporary publication policy (LOOP-011)
 
 The owner removed the branch ruleset. GitHub reported an empty ruleset list,
@@ -12,7 +20,9 @@ on [PR #8](https://github.com/StarlightDaemon/Afterglows/actions/runs/4728086036
 
 Reviewed the local main baseline at `fba7ca7`. Reproduced a filter focus escape in Chrome, stale feedback on overlapping copies and a preview filesystem error reported as 404. Separate fixtures showed the old build copied a nested repository file and the old site check accepted incorrect metadata, a missing image and a broken production link. All five cases now have regression coverage. The clean baseline contained no observed accidental package files.
 
-Local checks passed on Linux with Node 24 and Chrome 158. Both npm audits found zero advisories. All 14 test suites, security checks, six browser scenarios including mobile touch, site validation and extended gallery checks passed. Two final builds matched across 1,120 file hashes. Only the Concepts HTML and gallery script, changelog and deployment guide differed in the artifact compared with baseline. No animation source, workflow, tag or live system changed. GitHub verification and publication remain pending.
+Local checks passed on Linux with Node 24 and Chrome 158. Both npm audits found zero advisories. All 14 test suites, security checks, six browser scenarios including mobile touch, site validation and extended gallery checks passed. Two final builds matched across 1,120 file hashes. Only the Concepts HTML and gallery script, changelog and deployment guide differed in the artifact compared with baseline. No animation source, workflow, tag or live system changed.
+
+[PR #9](https://github.com/StarlightDaemon/Afterglows/pull/9) passed all four checks and merged at `a5e13ef` with owner approval. [Pages](https://github.com/StarlightDaemon/Afterglows/actions/runs/50529604137) and [CodeQL](https://github.com/StarlightDaemon/Afterglows/actions/runs/50529604271) succeeded. All 20 sampled live responses matched the build, including the expected 404. Six Chrome scenarios passed on the live site. The simulated failure test required disabling the browser cache to intercept a module that loaded successfully from cache on normal reload.
 
 ## 2026-12-10 — Animation audit fix wave (LOOP-012, D-020)
 

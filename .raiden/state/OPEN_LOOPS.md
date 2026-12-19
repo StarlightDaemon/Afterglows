@@ -4,13 +4,6 @@
 
 ## Active
 
-- **LOOP-013 · open · gate: owner** · December 19 review of `fba7ca7`.
-  Local fixes on `codex/review` cover modal isolation, repeated copy feedback,
-  nested Pages entries, URL and social image checks, and preview error reporting.
-  Regression coverage is in the gallery browser, copy, site policy and preview
-  tests. Next, verify PR checks and obtain publication approval. Coordinate the pending release
-  and Concepts sitemap date before publishing. See the December 19 work log.
-
 - **LOOP-012 · open · gate: owner** · Animation gallery audit of 2026-12-09 and
   its fix wave (D-020). Done on branch `claude/audit-fixes`: 37 sources fixed in wave 1,
   recorded in `SNAPSHOTS/gallery-audit-2026-12/` and checked by rendering each
@@ -62,6 +55,8 @@
 ---
 
 ## Closed
+
+- **2026-12-19 — LOOP-013 · closed.** [PR #9](https://github.com/StarlightDaemon/Afterglows/pull/9) shipped the gallery controls, Pages validation and local preview fixes at `a5e13ef`. All four checks passed. See the December 19 work log for live verification.
 
 - **2026-12-03 — LOOP-010 · closed.** The browser-tooling update, workflow pin refresh, preview hardening and gallery repairs reached Pages at `57b1b8a`. All four PR checks passed. The live homepage and gallery script matched the reviewed files byte-for-byte. [PR #7](https://github.com/StarlightDaemon/Afterglows/pull/7) · [Pages deployment](https://github.com/StarlightDaemon/Afterglows/actions/runs/47277991501).
 

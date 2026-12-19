@@ -15,12 +15,19 @@ trail some of these entries reference.
 
 ## [Unreleased]
 
-### Fixed — 2026-12-19
+## [2.0.1] - 2026-12-19
+
+This maintenance release covers repairs across 104 animation sources, gallery
+performance and accessibility improvements, and stronger build and preview
+checks. There are no breaking changes. The dates below mark when each group
+of changes reached the live site.
+
+### Gallery controls and publication checks — 2026-12-19
 - Kept keyboard focus and pointer interaction inside the Concepts filter dialog. Repeated copy attempts now show the latest result.
 - Tightened Pages packaging and checks for production links, canonical URLs and social preview images.
 - Made local preview filesystem errors distinguishable from missing pages without logging request URLs or local paths.
 
-### Fixed — animation audit, 2026-12-10
+### Animation repairs — 2026-12-11
 - Restored motion that was silently missing because a version's stylesheet named keyframes defined only in an earlier version: Sonar (default sweep), Cell Cluster, Cursor Prompt, Music Box v2 (was fully static), Swan v2 and Cash Register v2.
 - Restored motion cancelled by two animations writing the same property: Hologram, Beaker, Neuron, Hex v1 and Caterpillar v1.
 - Fixed missing or misplaced parts: Mantis forearms, Venus Flytrap's second lobe, Microscope magnification labels, a Time Dilation arrowhead, Binary Counter v2 layout, Tape Reels v2, Jack-in-the-box v1, Polaroid v1 and Spirit Box v2.
@@ -33,25 +40,53 @@ trail some of these entries reference.
 - Stroboscope's full-tile flash now runs at about 2.3 flashes per second instead of about 4.5.
 - Source changes are recorded in a second revision ledger (`.raiden/state/SNAPSHOTS/gallery-audit-2026-12/`), which the hash-pinning tests read.
 
-- Gallery search preserves spaces while typing. Removing an active filter with the keyboard keeps focus in the filter controls.
-- The Pages build and the HTML/CSS security checks share their publication list. Preview and capture tools use stricter file handling, and `npm start -- --port <n>` honors the requested port.
-- Updated the isolated browser tooling to Puppeteer Core 26.0.0 and ws 8.23.1, and the pinned setup-node action to v7.2.0.
-
-- The Concepts gallery preloads nearby studies, plays only visible previews, and appends the next 60 cards while preserving playback, version selection and focus.
-- The Pages build emits a single active card catalog. Search reuses its index and avoids redundant sorting and filter updates.
-- Matrix canvas modes respond to live reduced-motion changes and resume a single animation loop when motion is enabled in a visible tab.
-- Browser checks cover the built Concepts, Matrix and Retro pages. The isolated tooling has a locked install, scheduled dependency updates, a pull-request advisory check and an on-demand startup/search profiler.
+### Gallery fixes and tooling update — 2026-12-03
+- Gallery search preserves spaces while typing. Removing an active filter with
+  the keyboard keeps focus in the filter controls.
+- The Pages build and the HTML/CSS security checks share one publication list
+  (`scripts/public-files.js`). Preview and capture tools use stricter file
+  handling, and `npm start -- --port <n>` honors the requested port.
+- Updated the isolated browser tooling to Puppeteer Core 26.0.0 and `ws`
+  8.23.1, clearing a high-severity advisory in the development-only tooling
+  (GHSA-37g9-w4hg-h9qr). The Pages artifact never included it.
+- Updated the pinned `setup-node` action to v7.2.0 in three workflows.
 
 ### Security maintenance — 2026-11-24
-- Added `scripts/workflow-policy.js`, run by `npm test` and `npm run security:check`. It fails the build if a workflow uses an action that is not pinned to a commit SHA, uses `pull_request_target` or `workflow_run`, omits declared read-only permissions, grants write permissions outside a per-file allowlist, or interpolates secrets or `github.event.*` into a script. The deploy workflow gained a top-level read-only `permissions` block.
-- Added a CodeQL workflow for JavaScript (SHA-pinned; runs on push, pull request and weekly) and `.github/SECURITY.md`, which points to GitHub private vulnerability reporting.
-- Hardened two code paths after CodeQL's first run, neither of which was exploitable: the header back link now uses one of three known hub paths instead of the `data-ag-back` attribute text, and the loopback preview server builds its directory redirect from the encoded path.
-- Bumped the browser tooling's `puppeteer-core` to 25.18.1.
-- Repository settings (not in Git): Actions are limited to GitHub-owned actions with SHA pinning required, private vulnerability reporting is on, and the empty wiki is off.
-- Added a Standing delegation v1 block to `AGENTS.md` and `.gemini/settings.json` (agent configuration only; neither file is published).
+- Added `scripts/workflow-policy.js`, run by `npm test` and
+  `npm run security:check`. It fails the build if a workflow uses an action that
+  is not pinned to a commit SHA, uses `pull_request_target` or `workflow_run`,
+  omits declared read-only permissions, grants write permissions outside a
+  per-file allowlist, or interpolates secrets or `github.event.*` into a
+  script. The deploy workflow gained a top-level read-only `permissions` block.
+- Added a CodeQL workflow for JavaScript (SHA-pinned; runs on push, pull
+  request and weekly) and `.github/SECURITY.md`, which points to GitHub private
+  vulnerability reporting.
+- Hardened two code paths after CodeQL's first run, neither of which was
+  exploitable: the header back link uses one of three known hub paths instead
+  of the `data-ag-back` attribute text, and the loopback preview server builds
+  its directory redirect from the encoded path.
+- Repository settings (not in Git): Actions are limited to GitHub-owned actions
+  with SHA pinning required, private vulnerability reporting is on, and the
+  empty wiki is off.
+- Added a Standing delegation v1 block to `AGENTS.md` and
+  `.gemini/settings.json` (agent configuration only; neither file is published).
 
 ### Nocturnal dial — 2026-11-24
-- Rewrote the motion of the nocturnal dial study (owner-approved); its source revisions are recorded in a ledger under `.raiden/state/SNAPSHOTS/gallery-visual-standard/loop-009/`.
+- Rewrote the motion of the nocturnal dial study (owner-approved); its source
+  revisions are recorded in a ledger under
+  `.raiden/state/SNAPSHOTS/gallery-visual-standard/loop-009/`.
+
+### Gallery performance and motion preferences — 2026-11-22
+- The Concepts gallery preloads nearby studies, plays only visible previews,
+  and appends the next 60 cards while preserving playback, version selection
+  and focus.
+- The Pages build emits a single active card catalog. Search reuses its index
+  and avoids redundant sorting and filter updates.
+- Matrix canvas modes respond to live reduced-motion changes and resume a
+  single animation loop when motion is enabled in a visible tab.
+- Browser checks cover the built Concepts, Matrix and Retro pages. The isolated
+  tooling has a locked install, scheduled dependency updates, a pull-request
+  advisory check and an on-demand startup/search profiler.
 
 ## [2.0.0] - 2026-11-10
 
@@ -659,6 +694,7 @@ against.
 At this point Afterglows and Stargate were not yet split into separate
 projects — see [1.0.0](#100) for that milestone.
 
+[2.0.1]: #201---2026-12-19
 [2.0.0]: #200---2026-11-10
 [1.10.0]: #1100---2026-08-20
 [1.9.0]: #190---2026-08-17
