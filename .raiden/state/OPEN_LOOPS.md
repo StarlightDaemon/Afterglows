@@ -56,6 +56,8 @@
 
 ## Closed
 
+- **2026-12-19 — v2.0.1 · closed.** [Published as Latest](https://github.com/StarlightDaemon/Afterglows/releases/tag/v2.0.1). The tag and deployed commit match. See the December 19 release entry in `WORK_LOG.md`. The remaining animation work stays under LOOP-012.
+
 - **2026-12-19 — LOOP-013 · closed.** [PR #9](https://github.com/StarlightDaemon/Afterglows/pull/9) shipped the gallery controls, Pages validation and local preview fixes at `a5e13ef`. All four checks passed. See the December 19 work log for live verification.
 
 - **2026-12-03 — LOOP-010 · closed.** The browser-tooling update, workflow pin refresh, preview hardening and gallery repairs reached Pages at `57b1b8a`. All four PR checks passed. The live homepage and gallery script matched the reviewed files byte-for-byte. [PR #7](https://github.com/StarlightDaemon/Afterglows/pull/7) · [Pages deployment](https://github.com/StarlightDaemon/Afterglows/actions/runs/47277991501).
