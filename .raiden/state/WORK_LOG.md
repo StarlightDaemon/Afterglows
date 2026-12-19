@@ -1,12 +1,24 @@
 # Work Log
 
-## 2026-12-19 — Prepare v2.0.1
+## 2026-12-19 — Publish v2.0.1
 
 Reconciled the December 6 draft at `973afd8` with main at `a5e13ef`.
 The changelog now covers deployments through December 19, including the
 December 11 repairs across 104 animation sources. Both package files
 record 2.0.1. Only the Concepts sitemap date changed, matching the most
-recent gallery deployment. The release tag and GitHub Release are pending.
+recent gallery deployment. [PR #10](https://github.com/StarlightDaemon/Afterglows/pull/10) merged as `e4746bc` after all three checks passed.
+
+[Pages](https://github.com/StarlightDaemon/Afterglows/actions/runs/50533106483)
+and [CodeQL](https://github.com/StarlightDaemon/Afterglows/actions/runs/50533106515)
+succeeded on the merge. All 20 sampled HTTPS responses matched the build,
+including the changelog, sitemap and expected 404. All six Chrome scenarios
+passed on the live site.
+
+The annotated tag `v2.0.1` resolves to the deployed merge. GitHub published
+[release 489408836](https://github.com/StarlightDaemon/Afterglows/releases/tag/v2.0.1)
+at 20:07:04 UTC. Both the Latest API and the public Latest redirect selected
+v2.0.1. The title and notes matched the prepared text. Draft and prerelease
+flags were both false.
 
 ## 2026-12-19 — Temporary publication policy (LOOP-011)
 
