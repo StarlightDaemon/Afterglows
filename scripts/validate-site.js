@@ -1,3 +1,4 @@
+import { attribute, checkMetadata, productionOrigin, resolveArtifactPath } from './site-links.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +8,7 @@ import * as sourceCatalog from '../concepts/gallery/card-catalog.js';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const outputRoot = path.join(projectRoot, 'dist');
-const productionOrigin = 'https://afterglows.starlightdaemon.dev';
+
 const errors = [];
 
 function walk(directory) {
@@ -18,26 +19,6 @@ function walk(directory) {
         if (entry.isFile()) files.push(absolute);
     }
     return files;
-}
-
-function attribute(tag, name) {
-    const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'));
-    return match ? (match[1] ?? match[2]) : null;
-}
-
-function resolveArtifactPath(rawValue, htmlFile) {
-    const value = rawValue.split('#')[0].split('?')[0];
-    if (!value) return null;
-    if (/^(?:[a-z]+:)?\/\//i.test(value) || /^(?:mailto|tel|data):/i.test(value)) return null;
-
-    const decoded = decodeURIComponent(value);
-    const relative = decoded.startsWith('/')
-        ? decoded.slice(1)
-        : path.posix.join(path.posix.dirname(path.relative(outputRoot, htmlFile).replaceAll('\\', '/')), decoded);
-    const normalized = path.posix.normalize(relative);
-    if (normalized.startsWith('../')) return '__OUTSIDE_ARTIFACT__';
-    if (!normalized || decoded.endsWith('/')) return path.posix.join(normalized, 'index.html');
-    return normalized;
 }
 
 if (!fs.existsSync(outputRoot)) {
@@ -60,9 +41,15 @@ for (const htmlFile of htmlFiles) {
     const tags = html.match(/<(?:a|img|link|script)\b[^>]*>/gi) ?? [];
 
     for (const tag of tags) {
-        const value = attribute(tag, tag.startsWith('<a') || tag.startsWith('<link') ? 'href' : 'src');
+        const value = attribute(tag, /^<(?:a|link)\b/i.test(tag) ? 'href' : 'src');
         if (!value) continue;
-        const target = resolveArtifactPath(value, htmlFile);
+        let target;
+        try {
+            target = resolveArtifactPath(value, relative);
+        } catch {
+            errors.push(`${relative}: malformed URL ${value}`);
+            continue;
+        }
         if (target && !artifactSet.has(target)) errors.push(`${relative}: missing internal target ${value} (${target})`);
     }
 }
@@ -80,11 +67,10 @@ for (const relative of importantPages) {
         continue;
     }
     const html = fs.readFileSync(path.join(outputRoot, relative), 'utf8');
+    errors.push(...checkMetadata(html, relative, artifactSet));
     const requiredPatterns = [
         ['title', /<title>[^<]+<\/title>/i],
         ['meta description', /<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+["'][^>]*>/i],
-        ['canonical URL', new RegExp(`<link\\b[^>]*rel=["']canonical["'][^>]*href=["']${productionOrigin.replaceAll('.', '\\.')}`,'i')],
-        ['Open Graph image', new RegExp(`<meta\\b[^>]*property=["']og:image["'][^>]*content=["']${productionOrigin.replaceAll('.', '\\.')}/assets/img/afterglows-social-card\\.jpg["']`,'i')],
         ['Twitter card', /<meta\b[^>]*name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i],
         ['favicon', /<link\b[^>]*rel=["']icon["'][^>]*href=["']\/assets\/img\/thinker-logo\.svg["']/i],
         ['language declaration', /<html\b[^>]*lang=["'][a-z][a-z-]*["']/i],
@@ -114,7 +100,7 @@ for (const location of sitemapLocations) {
         errors.push(`sitemap.xml: non-canonical URL ${location}`);
         continue;
     }
-    const target = resolveArtifactPath(location.slice(productionOrigin.length), path.join(outputRoot, 'index.html'));
+    const target = resolveArtifactPath(location, 'index.html');
     if (target && !artifactSet.has(target)) errors.push(`sitemap.xml: missing target ${location} (${target})`);
 }
 for (const expected of ['/', '/concepts/', '/matrix_code/', '/retro/crt_demo.html']) {

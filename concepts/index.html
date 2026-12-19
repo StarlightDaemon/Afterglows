@@ -266,16 +266,24 @@
             color: #888;
         }
 
-        .filter-layer {
+        .filter-layer[open] {
             position: fixed;
-            inset: 56px 0 0;
-            z-index: 2147481000;
+            inset: 0;
+            margin: 0;
+            padding: 0;
+            border: none;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            background: transparent;
+            color: inherit;
             display: flex;
             justify-content: flex-end;
         }
 
-        .filter-layer[hidden] {
-            display: none;
+        .filter-layer::backdrop {
+            background: transparent;
         }
 
         .filter-scrim {

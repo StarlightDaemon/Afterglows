@@ -39,8 +39,9 @@ function contentType(file) {
 async function statOrNull(file) {
   try {
     return await fs.stat(file);
-  } catch {
-    return null;
+  } catch (error) {
+    if (["ENOENT", "ENOTDIR", "ENAMETOOLONG"].includes(error.code)) return null;
+    throw error;
   }
 }
 
@@ -123,7 +124,10 @@ export function createSiteServer(root) {
       } else {
         await notFound(response, method);
       }
-    } catch {
+    } catch (error) {
+      // Log only the system code. URLs and filesystem messages can contain private data.
+      const code = /^E[A-Z0-9_]+$/.test(error?.code) ? error.code : "UNKNOWN";
+      console.error(`Preview request failed (${code})`);
       if (!response.headersSent) response.writeHead(500, BASE_HEADERS);
       response.end();
     }

@@ -1,5 +1,11 @@
 # Work Log
 
+## 2026-12-19 — Repository review (LOOP-013)
+
+Reviewed the local main baseline at `fba7ca7`. Reproduced a filter focus escape in Chrome, stale feedback on overlapping copies and a preview filesystem error reported as 404. Separate fixtures showed the old build copied a nested repository file and the old site check accepted incorrect metadata, a missing image and a broken production link. All five cases now have regression coverage. The clean baseline contained no observed accidental package files.
+
+Local checks passed on Linux with Node 24 and Chrome 158. Both npm audits found zero advisories. All 14 test suites, security checks, six browser scenarios including mobile touch, site validation and extended gallery checks passed. Two final builds matched across 1,120 file hashes. Only the Concepts HTML and gallery script, changelog and deployment guide differed in the artifact compared with baseline. No animation source, workflow, tag or live system changed. GitHub verification and publication remain pending.
+
 ## 2026-12-10 — Animation audit fix wave (LOOP-012, D-020)
 
 Audit of `758c1f5` on 2026-12-09: every concept module and version mounted in headless Chrome (1,575 renders, normal and reduced motion), with checks for load errors, invalid CSS, keyframes used but not defined, same-property animation conflicts, markup references, blank or motionless tiles and version defaults. Reviewers then read 220 modules against four-frame contact sheets. Result: no Critical; one High (Sonar's default sweep never moved); 34 Medium; 111 Low. No security finding.

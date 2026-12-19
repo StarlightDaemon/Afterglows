@@ -15,6 +15,12 @@ export async function testGallerySearch(context, url) {
   assert.ok(!requests.some(path => path.includes("/gallery/manifests/") || path.endsWith("/gallery/manifest.js")));
 
   await page.click(".filter-button");
+  await page.focus(".ag-gear");
+  assert.equal(await page.$eval(".filter-panel", el => el.contains(document.activeElement)), true);
+  assert.equal(await page.$eval(".ag-gear", el => {
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  }), false);
   assert.equal(await page.$eval(section, el => el.value), "physics");
   assert.deepEqual(await page.$$eval(category + " option", options => options.map(o => o.value)),
     ["", ...CATEGORIES.filter(c => c.section === "physics").map(c => c.id)]);
@@ -28,6 +34,12 @@ export async function testGallerySearch(context, url) {
   assert.equal(await page.$$eval(category + " option", options => options.length), CATEGORIES.length + 1);
   await page.keyboard.press("Escape");
   assert.equal(await page.$eval(".filter-button", el => el === document.activeElement), true);
+
+  await page.focus(".ag-gear");
+  assert.equal(await page.$eval(".ag-gear", el => el === document.activeElement), true);
+  await page.click(".filter-button");
+  await page.click(".filter-scrim", { offset: { x: 10, y: 10 } });
+  assert.equal(await page.$eval(".filter-button", el => el.getAttribute("aria-expanded")), "false");
 
   // Send rapid replacements in one burst. Only the last value should render.
   await page.$eval(".concept-search", input => {
@@ -55,6 +67,12 @@ export async function testGallerySearch(context, url) {
   await page.keyboard.type("trammel");
   await page.waitForFunction(() => new URLSearchParams(location.search).get("q") === "archimedes trammel");
   assert.equal(await page.$eval(".concept-card", el => el.dataset.concept), "concept-archimedes-trammel");
+  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page.tap(".filter-button");
+  await page.waitForSelector(".filter-layer[open]");
+  await page.tap(".filter-close");
+  await page.waitForSelector(".filter-layer[open]", { hidden: true });
+  assert.equal(await page.$eval("body", el => el.classList.contains("filters-open")), false);
   assert.deepEqual(errors, []);
   console.log("PASS: single built catalog request, filtered deep link, scoped category choices, focus, and latest-input search.");
 }

@@ -34,7 +34,7 @@ The GitHub Pages configuration should remain aligned with this repository:
 
 ## Notes
 
-- Run `npm run build` locally to reproduce the exact `dist/` artifact. The build fails if a forbidden repository-only path enters the artifact.
+- Run `npm run build` locally to reproduce the exact `dist/` artifact. The build rejects reserved names at every directory level. When adding a file type, review the extension list in `scripts/public-files.js` and the MIME types in `scripts/serve-site.js` together.
 - Run `npm run site:check` after the build to verify internal paths, canonical metadata, social preview and favicon assets, sitemap coverage, and the custom 404 page.
 - Run `npm run security:check` after changing a CSP or inline script. Inline Matrix/CRT scripts use CSP hashes, so intentional changes require updating the matching hash.
 - Theme fonts are first-party assets under `assets/fonts/`; public CSPs restrict `font-src` to `'self'`. Keep the WOFF2 files and their bundled OFL notices in the Pages artifact.
@@ -43,3 +43,14 @@ The GitHub Pages configuration should remain aligned with this repository:
 - Do not use `your-username.github.io/Afterglows/` placeholders in current Afterglows docs.
 - If another repository links to Afterglows, treat that as a consumer, not the deployment owner.
 - GitHub UI settings and DNS records are external to this repository and must be maintained separately.
+
+## Recovering from a bad deployment
+
+Check the failed workflow stage and the last successful Pages deployment before changing code.
+If the build failed before upload, inspect its diagnostics and fix the branch first.
+If a published change needs to be undone, prepare a reviewed revert on a new branch
+from current main. Preserve later unrelated work and check any affected gallery
+revision records. Run the same local tests and artifact checks as the deployment
+workflow. Obtain publication approval before merging. Verify the Pages run and,
+with approval for live checks, compare affected pages and assets with the reviewed
+build. Record the deployed commit and verification in the project handoff.

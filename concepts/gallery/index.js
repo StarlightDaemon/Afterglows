@@ -595,17 +595,14 @@ function renderCheckGroup(key, title, options, counts, titleFor) {
 }
 
 function makeFilterPanel() {
-  filterLayer = document.createElement("div");
+  filterLayer = document.createElement("dialog");
   filterLayer.className = "filter-layer";
-  filterLayer.hidden = true;
+  filterLayer.id = "gallery-filters";
+  filterLayer.setAttribute("aria-labelledby", "filter-panel-title");
   filterLayer.innerHTML = `<div class="filter-scrim" aria-hidden="true"></div>`;
 
-  filterPanel = document.createElement("aside");
+  filterPanel = document.createElement("div");
   filterPanel.className = "filter-panel";
-  filterPanel.id = "gallery-filters";
-  filterPanel.setAttribute("role", "dialog");
-  filterPanel.setAttribute("aria-modal", "true");
-  filterPanel.setAttribute("aria-labelledby", "filter-panel-title");
   filterPanel.innerHTML =
     `<div class="filter-panel-header"><div>` +
       `<h2 id="filter-panel-title">Browse and filter</h2>` +
@@ -699,9 +696,11 @@ function makeFilterPanel() {
     applyFilters();
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (filterLayer.hidden) return;
-    if (event.key === "Escape") closeFilterPanel();
+  filterLayer.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeFilterPanel();
+  });
+  filterLayer.addEventListener("keydown", (event) => {
     if (event.key !== "Tab") return;
     const focusable = [...filterPanel.querySelectorAll("button, select, input, summary")]
       .filter((element) => !element.disabled && !element.hidden && element.offsetParent !== null);
@@ -719,15 +718,15 @@ function makeFilterPanel() {
 
 function openFilterPanel() {
   focusBeforePanel = document.activeElement;
-  filterLayer.hidden = false;
+  filterLayer.showModal();
   document.body.classList.add("filters-open");
   filterButton.setAttribute("aria-expanded", "true");
   filterPanel.querySelector(".filter-close").focus();
 }
 
 function closeFilterPanel() {
-  if (!filterLayer || filterLayer.hidden) return;
-  filterLayer.hidden = true;
+  if (!filterLayer?.open) return;
+  filterLayer.close();
   document.body.classList.remove("filters-open");
   filterButton.setAttribute("aria-expanded", "false");
   focusBeforePanel?.focus?.();
@@ -1015,6 +1014,7 @@ function buildSnippet(card, concept) {
 }
 
 // Delegated click handler on the persistent #gallery-root (attached once).
+const latestCopy = new WeakMap();
 async function handleGalleryClick(event) {
   const loadMore = event.target.closest(".load-more");
   if (loadMore) {
@@ -1042,14 +1042,17 @@ async function handleGalleryClick(event) {
   if (!concept) return;
   const label = card.querySelector(".concept-label")?.textContent.trim() || tag;
   const snippet = buildSnippet(card, concept);
+  const attempt = Symbol();
+  latestCopy.set(button, attempt);
   const ok = await copyText(snippet);
+  if (latestCopy.get(button) !== attempt || !button.isConnected) return;
 
   const original = button.dataset.copyLabel || button.textContent;
   button.dataset.copyLabel = original;
 
+  button.classList.toggle("is-copied", ok);
   if (ok) {
     button.textContent = "Copied ✓";
-    button.classList.add("is-copied");
     announce(`Copied ${label} embed code.`);
   } else {
     button.textContent = "Failed";
@@ -1058,7 +1061,8 @@ async function handleGalleryClick(event) {
 
   // A filter change may have removed this card before the label resets.
   window.setTimeout(() => {
-    if (!button.isConnected) return;
+    if (latestCopy.get(button) !== attempt || !button.isConnected) return;
+    latestCopy.delete(button);
     button.textContent = button.dataset.copyLabel || "Copy";
     button.classList.remove("is-copied");
   }, 1500);

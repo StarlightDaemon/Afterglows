@@ -15,6 +15,11 @@ trail some of these entries reference.
 
 ## [Unreleased]
 
+### Fixed — 2026-12-19
+- Kept keyboard focus and pointer interaction inside the Concepts filter dialog. Repeated copy attempts now show the latest result.
+- Tightened Pages packaging and checks for production links, canonical URLs and social preview images.
+- Made local preview filesystem errors distinguishable from missing pages without logging request URLs or local paths.
+
 ### Fixed — animation audit, 2026-12-10
 - Restored motion that was silently missing because a version's stylesheet named keyframes defined only in an earlier version: Sonar (default sweep), Cell Cluster, Cursor Prompt, Music Box v2 (was fully static), Swan v2 and Cash Register v2.
 - Restored motion cancelled by two animations writing the same property: Hologram, Beaker, Neuron, Hex v1 and Caterpillar v1.
