@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import promises from "node:fs/promises";
+import { mock } from "node:test";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
@@ -88,6 +90,22 @@ try {
     assert.equal(response.body, "<p>custom 404</p>", `${probe} answers with the custom 404 page`);
     assert.equal(response.headers.location, undefined, `${probe} must not redirect`);
   }
+
+  // Simulate a filesystem fault even when tests run with elevated privileges.
+  const stat = mock.method(promises, "stat", async () => {
+    throw Object.assign(new Error("private fixture path"), { code: "EIO" });
+  });
+  const diagnostic = mock.method(console, "error", () => {});
+  try {
+    const fault = await request("/index.html?private=query");
+    assert.equal(fault.status, 500);
+    assert.equal(fault.body, "");
+    assert.deepEqual(diagnostic.mock.calls.map(call => call.arguments), [["Preview request failed (EIO)"]]);
+  } finally {
+    stat.mock.restore();
+    diagnostic.mock.restore();
+  }
+  assert.equal((await request("/")).status, 200);
 
   const post = await request("/", "POST");
   assert.equal(post.status, 405);

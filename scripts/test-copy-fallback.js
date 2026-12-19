@@ -42,3 +42,51 @@ for (const outcome of [true, false, "throw"]) {
   assert.deepEqual(events, ["select", "remove", "focus"]);
 }
 console.log("SUCCESS: clipboard fallback cleans up and restores focus on success, refusal, and exceptions.");
+
+// Settle writes and reset timers independently to exercise overlapping clicks.
+const pending = [];
+const timers = [];
+const messages = [];
+const classes = new Set();
+const button = {
+  dataset: { tag: "example" }, textContent: "Copy", isConnected: true,
+  closest: () => ({ querySelector: () => null }),
+  classList: {
+    add: name => classes.add(name),
+    remove: name => classes.delete(name),
+    toggle: (name, value) => value ? classes.add(name) : classes.delete(name),
+  },
+};
+const context = vm.createContext({
+  CONCEPT_BY_TAG: new Map([["example", {}]]),
+  buildSnippet: () => "snippet",
+  copyText: () => new Promise(resolve => pending.push(resolve)),
+  announce: message => messages.push(message),
+  window: { setTimeout: fn => timers.push(fn) },
+});
+vm.runInContext(source.slice(source.indexOf("// Delegated click handler"), source.indexOf("// Attach the delegated copy listener")), context);
+const click = () => context.handleGalleryClick({
+  target: { closest: selector => selector === ".concept-copy" ? button : null },
+});
+const first = click();
+pending.shift()(true);
+await first;
+assert.equal(classes.has("is-copied"), true);
+const second = click();
+pending.shift()(false);
+await second;
+assert.equal(classes.has("is-copied"), false);
+timers.shift()();
+assert.equal(button.textContent, "Failed");
+timers.shift()();
+assert.equal(button.textContent, "Copy");
+const slow = click();
+const fast = click();
+pending.pop()(true);
+await fast;
+pending.shift()(false);
+await slow;
+assert.equal(button.textContent, "Copied ✓");
+assert.equal(messages.length, 3);
+assert.equal(timers.length, 1);
+console.log("SUCCESS: overlapping copy responses and timers preserve the latest result.");

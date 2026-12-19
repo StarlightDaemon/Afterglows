@@ -4,6 +4,13 @@
 
 ## Active
 
+- **LOOP-013 · open · gate: owner** · December 19 review of `fba7ca7`.
+  Local fixes on `codex/review` cover modal isolation, repeated copy feedback,
+  nested Pages entries, URL and social image checks, and preview error reporting.
+  Regression coverage is in the gallery browser, copy, site policy and preview
+  tests. Next, verify PR checks and obtain publication approval. Coordinate the pending release
+  and Concepts sitemap date before publishing. See the December 19 work log.
+
 - **LOOP-012 · open · gate: owner** · Animation gallery audit of 2026-12-09 and
   its fix wave (D-020). Done on branch `claude/audit-fixes`: 37 sources fixed in wave 1,
   recorded in `SNAPSHOTS/gallery-audit-2026-12/` and checked by rendering each
@@ -33,7 +40,12 @@
   DNA Transcription and Zipper Merge (still frames, medium). The full report is kept outside the repository in the workspace
   `docs/audit-reports/animation-audit-2026-12-09/`.
 
-- **LOOP-011 · held: owner** · Confirm the intended GitHub publication permissions and record the owner’s decision. The December 3 workspace handoff holds the evidence.
+- **LOOP-011 · accepted · gate: owner** · Temporary operating decision on 2026-12-19.
+  The owner removed the ruleset. GitHub reports no rules on main or codex/review.
+  Keep using review branches, check CI and obtain approval before publishing.
+  Revisit default-branch protection if access changes or the owner requests it.
+  The proposed policy would require a PR and the GitHub Actions `verify` check,
+  block deletion and force pushes, and leave review branches unrestricted.
 
 - **LOOP-009 · open · gate: owner** · Visual-standard campaign remainder. Restarted
   2026-11-24 with the nocturnal dial. Its v2 is rewritten (D-018).
