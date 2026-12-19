@@ -4,10 +4,10 @@ Current facts only. Dated history is in `WORK_LOG.md`; decisions in `DECISIONS.m
 
 ## Release and deployment
 
-- **Release:** v2.0.0 (2026-11-10), annotated tag on `ad75ba9`, published as the GitHub Release "v2.0.0 — Unified 1,000-study gallery" (marked Latest).
+- **Latest published release:** v2.0.0 (2026-11-10), annotated tag on `ad75ba9`, published as the GitHub Release "v2.0.0 — Unified 1,000-study gallery" (marked Latest).
 - **Live site:** https://afterglows.starlightdaemon.dev/, deployed by the allowlisted GitHub Actions Pages workflow. **Every push to `main` deploys.** HTTPS is enforced on the custom domain.
-- **Last recorded deployment:** `fba7ca7` on 2026-12-11 (LOOP-012, D-020). [Pages run 48751099367](https://github.com/StarlightDaemon/Afterglows/actions/runs/48751099367) succeeded.
-- **Local maintenance:** LOOP-013 tracks the December 19 gallery, packaging and preview fixes pending review. No published release is implied.
+- **Last recorded deployment:** [PR #9](https://github.com/StarlightDaemon/Afterglows/pull/9) reached Pages on 2026-12-19 at `a5e13ef` (LOOP-013). [Pages run 50529604137](https://github.com/StarlightDaemon/Afterglows/actions/runs/50529604137) succeeded.
+- **Release preparation:** v2.0.1 includes the December 11 animation repairs and December 19 maintenance. Publication requires an approved merge, an annotated tag on the merge commit and a GitHub Release.
 - **Evidence:** release and closeout reports in `SNAPSHOTS/gallery-live-release/report.md` and `SNAPSHOTS/gallery-final-thousand/closeout-report.md`, the GitHub Release, and the dated entries in `WORK_LOG.md` (the 2.0 closeout audit, production health and GitHub checks are in its 2026-11-10 and 2026-11-23 entries).
 - **Engagement:** the 2.0 work is closed out. LOOP-009 (visual-standard remainder) restarted 2026-11-24 with the nocturnal dial: a rewritten v2, owner-approved, is live (D-018). Octant, heliograph and six others stay deferred.
 - **Audit fix wave (LOOP-012, D-020):** the 2026-12-09 animation audit's confirmed high and medium defects are fixed in 37 sources on branch `claude/audit-fixes`. Wave 2 on the same branch fixes three repeated geometry mistakes from the second reviewer pass in 48 more sources. Wave 3 gives 20 more sources a resting pose so the still frame with motion off shows the subject, and slows the Stroboscope flash below three per second (104 sources in total). The owner reviewed the changes live and approved the merge; the branch was merged into `main` by fast-forward push on 2026-12-11, which deploys. One high finding (Peaucellier Linkage), 31 one-off medium defects and the low-severity findings remain open and are on hold at the owner's request.
